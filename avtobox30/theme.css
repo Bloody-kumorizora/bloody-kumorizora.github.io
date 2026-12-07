@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «охра», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #8F550B; --key-hi: #F4C96B; --key-dark: #744408; --key-rgb: 143 85 11;
+  --alloy: #EBE8DF; --alloy-hi: #F7F5EF; --iron: #27251F; --iron-2: #33302A;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 6px; --r-lg: 10px;
+}

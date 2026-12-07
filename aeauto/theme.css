@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «синька», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #2A4BA8; --key-hi: #9DB0F0; --key-dark: #213D8C; --key-rgb: 42 75 168;
+  --alloy: #E4E7EA; --alloy-hi: #F3F4F5; --iron: #23282E; --iron-2: #2E343B;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 14px; --r-lg: 24px;
+}

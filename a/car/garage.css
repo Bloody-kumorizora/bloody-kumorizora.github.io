@@ -1,0 +1,63 @@
+/* Раздел «примерочная» с 3D-машиной. Цвета раздела — из темы сайта (--iron, --key). Исходник: tools/car3d/garage.css */
+.garage { background: var(--iron); color: var(--on-iron); padding: clamp(64px, 9vw, 120px) 0; }
+.garage-head { display: grid; gap: 14px; max-width: 46rem; margin-bottom: clamp(28px, 4vw, 44px); }
+.garage-head p { color: var(--on-iron-2); font-size: 1.0625rem; max-width: 40rem; }
+.g-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(20px, 3vw, 36px); align-items: start; }
+
+.g-stage { position: relative; aspect-ratio: 16 / 10; min-height: 340px; border-radius: var(--r-lg); overflow: hidden;
+  background: color-mix(in srgb, var(--iron) 68%, #000); }
+.g-stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.g-stage canvas:active { cursor: grabbing; }
+.g-load { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--on-iron-2); font-size: .9375rem; }
+.g-load div { display: grid; gap: 10px; justify-items: center; max-width: 22rem; }
+.g-load b { font-weight: 600; color: var(--on-iron); font-variant-numeric: tabular-nums; }
+.g-load s { display: block; width: 160px; height: 2px; background: var(--line-iron); border-radius: 2px; overflow: hidden; }
+.g-load i { display: block; height: 100%; background: var(--key-hi); transform: scaleX(0); transform-origin: left; transition: transform .2s linear; }
+.g-note { margin-top: 12px; color: var(--on-iron-2); font-size: .875rem; }
+.garage.g-off .g-stage { aspect-ratio: auto; min-height: 140px; }
+.garage.g-off .g-note { display: none; }
+
+.g-panel { display: grid; gap: 20px; }
+.g-panel fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.g-panel legend { padding: 0; margin-bottom: 10px; font-size: .9375rem; color: var(--on-iron-2); }
+.g-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.g-row input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+
+/* круглые образцы цвета */
+.sw { position: relative; display: block; width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 -8px 12px rgba(0, 0, 0, .28), inset 0 6px 10px rgba(255, 255, 255, .16);
+  transition: transform .12s ease-out; }
+.sw:active { transform: scale(.92); }
+.sw::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid transparent; transition: border-color .15s; }
+input:checked + .sw::after { border-color: var(--on-iron); }
+input:focus-visible + .sw::after { border-color: var(--key-hi); }
+.sw-graphite { background: #5d636a; } .sw-white { background: #e9e9e5; } .sw-black { background: #0d0e10; }
+.sw-red { background: #9c1119; } .sw-blue { background: #1d3d8c; } .sw-green { background: #2c5739; } .sw-sand { background: #b39a74; }
+.sw-silver { background: linear-gradient(135deg, #f1f3f5, #a9afb5); } .sw-rgraphite { background: linear-gradient(135deg, #5b6168, #2c3035); }
+.sw-rblack { background: linear-gradient(135deg, #34363a, #0b0c0d); } .sw-bronze { background: linear-gradient(135deg, #b48a52, #6c4f2c); }
+.sw-cred { background: #c0141f; } .sw-cyellow { background: #e9b300; } .sw-cblue { background: #2453c4; } .sw-cgrey { background: #8f969d; }
+
+/* кнопки-переключатели: покрытие, тонировка, вид, двери, фары */
+.pill { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-iron); background: transparent; color: var(--on-iron); font: 500 .9375rem/1 inherit;
+  transition: background-color .15s, border-color .15s, transform .12s ease-out; }
+.pill:hover { border-color: color-mix(in srgb, var(--on-iron) 40%, transparent); }
+.pill:active { transform: scale(.97); }
+input:checked + .pill, .pill[aria-pressed="true"] { background: var(--on-iron); border-color: var(--on-iron); color: var(--iron); }
+input:focus-visible + .pill { outline: 2px solid var(--key-hi); outline-offset: 2px; }
+.g-send { display: grid; gap: 10px; padding-top: 4px; }
+.g-send .btn { width: 100%; justify-content: center; }
+.g-sent { min-height: 1.4em; color: var(--key-hi); font-size: .9375rem; }
+
+@media (max-width: 980px) {
+  .g-grid { grid-template-columns: 1fr; }
+  .g-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
+  .g-panel .g-wide { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .g-stage { aspect-ratio: 1 / 1; min-height: 320px; max-height: 70vh; border-radius: var(--r); margin: 0 calc(var(--side) * -1 + 8px); }
+  .g-panel { grid-template-columns: 1fr; }
+  .sw { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) { .sw, .pill, .g-load i { transition: none; } }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

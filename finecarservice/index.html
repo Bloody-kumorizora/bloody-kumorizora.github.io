@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru" data-site="finecarservice" data-flip>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FineCarservice — автосервис в Астрахани</title>
+<meta name="description" content="FineCarservice, Астрахань, Медногорская улица, 121. Двигатели и ГБЦ, ходовая, развал-схождение, сцепление, рулевые рейки, выхлоп. Работаем без выходных.">
+<meta name="theme-color" content="#EAE5E8">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/a/fonts/fonts.css">
+<link rel="stylesheet" href="/a/style.css?v=5">
+<link rel="stylesheet" href="/a/car/garage.css?v=3">
+<link rel="stylesheet" href="theme.css?v=c3a4cb4d">
+<script src="/a/anim-init.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" aria-label="FineCarservice, на главную"><img src="logo.svg" alt="" width="36" height="36"><span>FineCarservice</span></a>
+    <nav aria-label="Разделы">
+      <a href="#prices">Цены</a>
+      <a href="#how">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="top-call" href="tel:+79064563639">+7 906 456-36-39</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="heroH">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="where">Астрахань, Медногорская улица, 121</p>
+        <h1 id="heroH">Ремонт двигателей и&nbsp;ходовой</h1>
+        <p class="sub">Двигатели и&nbsp;ГБЦ, ходовая, развал-схождение, сцепление, рулевые рейки, выхлоп. Работаем без выходных.</p>
+        <div class="cta">
+          <a class="btn btn-key" href="tel:+79064563639">Позвонить</a>
+          <a class="btn btn-line" href="#book">Записаться</a>
+        </div>
+      </div>
+
+      <figure class="engine" id="engine">
+        <svg viewBox="0 0 400 500" id="engineSvg" tabindex="0" role="slider" aria-label="Коленвал: потяните или нажимайте стрелки, чтобы провернуть"
+             aria-valuemin="0" aria-valuemax="720" aria-valuenow="0" aria-valuetext="Цилиндр 1, впуск">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" class="hatch-line"/>
+            </pattern>
+            <clipPath id="bore"><rect x="122" y="118" width="156" height="240"/></clipPath>
+          </defs>
+          <!-- блок: чугун в разрезе -->
+          <path class="iron" d="M86 118H122V350H86ZM278 118H314V350H278Z"/>
+          <path class="iron" d="M86 350H122L104 372H70ZM278 350H314L330 372H296Z"/>
+          <!-- головка блока -->
+          <path class="iron" d="M70 64H330V118H278L262 102H230V118H170V102H138L122 118H70Z"/>
+          <rect class="cover" x="78" y="36" width="244" height="28" rx="8"/>
+          <!-- камера сгорания -->
+          <path class="chamber" id="chamber" d="M122 118L138 102H262L278 118Z"/>
+          <!-- клапаны: впуск слева, выпуск справа -->
+          <g id="valveIn"><rect class="stem" x="153" y="42" width="6" height="58"/><path class="valve" d="M138 106H174L162 98H150Z"/></g>
+          <g id="valveEx"><rect class="stem" x="241" y="42" width="6" height="58"/><path class="valve" d="M226 106H262L250 98H238Z"/></g>
+          <rect class="plug" x="195" y="30" width="10" height="72" rx="2"/>
+          <circle class="spark" id="spark" cx="200" cy="108" r="11"/>
+          <!-- поршень -->
+          <g clip-path="url(#bore)">
+            <rect class="gas" id="gas" x="122" y="118" width="156" height="40"/>
+          </g>
+          <g id="piston">
+            <rect class="piston" x="124" y="0" width="152" height="86" rx="4"/>
+            <rect class="ring" x="124" y="10" width="152" height="3"/>
+            <rect class="ring" x="124" y="19" width="152" height="3"/>
+            <rect class="ring" x="124" y="28" width="152" height="3"/>
+            <circle class="pin" cx="200" cy="52" r="10"/>
+          </g>
+          <!-- шатун и коленвал -->
+          <g id="rod"><path class="rod" d="M-9 0L-15 0L-22 170H22L15 0Z"/><circle class="rod-eye" cx="0" cy="170" r="26"/><circle class="rod-eye-in" cx="0" cy="170" r="13"/><circle class="rod-eye" cx="0" cy="0" r="17"/><circle class="pin" cx="0" cy="0" r="10"/></g>
+          <g id="crank" transform="translate(200 410)">
+            <path class="web" d="M-30 -70A30 30 0 0 1 30 -70L58 18A64 64 0 0 1 -58 18Z"/>
+            <path class="counter" d="M-78 16A80 80 0 0 0 78 16L58 18A64 64 0 0 1 -58 18Z"/>
+            <circle class="journal" cx="0" cy="0" r="22"/>
+            <circle class="journal-in" cx="0" cy="0" r="6"/>
+          </g>
+          <circle class="crankpin" id="crankpin" cx="200" cy="348" r="13"/>
+          <!-- картер -->
+          <path class="sump" d="M70 372H330L316 488H84Z"/>
+          <line class="axis" x1="200" y1="398" x2="200" y2="422"/>
+          <line class="axis" x1="188" y1="410" x2="212" y2="410"/>
+        </svg>
+        <figcaption>
+          <ol class="phases" id="phases" aria-label="Такты по цилиндрам, порядок работы 1-3-4-2">
+            <li data-off="0"><b>1</b><span>Впуск</span></li>
+            <li data-off="180"><b>2</b><span>Сжатие</span></li>
+            <li data-off="540"><b>3</b><span>Выпуск</span></li>
+            <li data-off="360"><b>4</b><span>Рабочий ход</span></li>
+          </ol>
+          <p class="hint" id="hint">Покрутите коленвал: тяните мышью или пальцем. В разрезе первый цилиндр, порядок работы 1-3-4-2.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="prices" id="prices" aria-labelledby="pricesH">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="pricesH">Цены</h2>
+        <p>Цены из&nbsp;карточки 2ГИС, минимальные. Точную сумму назовём после осмотра машины.</p>
+      </div>
+      <ul class="list">
+        <li><span>Замена масла</span><span>1&nbsp;000&nbsp;₽</span></li>
+        <li><span>Развал-схождение</span><span>от&nbsp;1&nbsp;200&nbsp;₽</span></li>
+        <li><span>Замена ГРМ на&nbsp;иномарке</span><span>от&nbsp;4&nbsp;000&nbsp;₽</span></li>
+        <li><span>Замена сцепления</span><span>от&nbsp;5&nbsp;000&nbsp;₽</span></li>
+        <li><span>Замена рычагов</span><span>от&nbsp;1&nbsp;400&nbsp;₽</span></li>
+        <li><span>Замена амортизатора</span><span>1&nbsp;500&nbsp;₽</span></li>
+        <li><span>Замена шаровой опоры</span><span>от&nbsp;500&nbsp;₽</span></li>
+        <li><span>Ремонт ГБЦ</span><span>от&nbsp;8&nbsp;000&nbsp;₽</span></li>
+        <li><span>Ремонт двигателя</span><span>от&nbsp;40&nbsp;000&nbsp;₽</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="howH">
+    <div class="wrap">
+      <h2 id="howH">Как работаем</h2>
+      <ol class="steps">
+        <li><h3>Договариваемся о&nbsp;дне</h3><p>Звоните или пишете в&nbsp;WhatsApp или Telegram, договариваемся, когда привезти машину.</p></li>
+        <li><h3>Ищем причину</h3><p>Разбираемся, откуда неисправность, и&nbsp;говорим, что менять обязательно, а&nbsp;что может подождать.</p></li>
+        <li><h3>Согласуем цену и&nbsp;срок</h3><p>Цена и&nbsp;срок известны заранее. Нашли что-то по&nbsp;ходу работы&nbsp;— звоним и&nbsp;спрашиваем.</p></li>
+        <li><h3>Отдаём машину</h3><p>Проверяем результат вместе с&nbsp;вами и&nbsp;подсказываем, когда заехать в&nbsp;следующий раз.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="garage" id="garage" aria-labelledby="garageH">
+    <div class="wrap">
+      <div class="garage-head">
+        <h2 id="garageH">Примерьте диски</h2>
+        <p>Поменяйте цвет дисков и&nbsp;суппортов, посмотрите колесо вблизи. Кузов и&nbsp;тонировку тоже можно поменять. Понравилось&nbsp;— добавьте выбор в&nbsp;заявку, мастер скажет, сколько это стоит.</p>
+      </div>
+      <div class="g-grid">
+        <div>
+          <div class="g-stage" id="gStage">
+            <div class="g-load" id="gLoading" role="status"><div><span>Загружаем машину</span><b>0%</b><s><i></i></s></div></div>
+          </div>
+          <p class="g-note">Тяните, чтобы покрутить. Нажмите на&nbsp;дверь, чтобы открыть. Модель условная, она показывает идею, а&nbsp;не&nbsp;вашу машину.</p>
+        </div>
+        <div class="g-panel">
+          <fieldset><legend>Диски</legend><div class="g-row"><label><input type="radio" data-opt name="g-rims" value="silver" data-label="серебристые" checked><span class="sw sw-silver" title="Серебристые"><span class="vh">Серебристые</span></span></label><label><input type="radio" data-opt name="g-rims" value="graphite" data-label="графитовые"><span class="sw sw-rgraphite" title="Графитовые"><span class="vh">Графитовые</span></span></label><label><input type="radio" data-opt name="g-rims" value="black" data-label="чёрные"><span class="sw sw-rblack" title="Чёрные"><span class="vh">Чёрные</span></span></label><label><input type="radio" data-opt name="g-rims" value="bronze" data-label="бронзовые"><span class="sw sw-bronze" title="Бронзовые"><span class="vh">Бронзовые</span></span></label></div></fieldset><fieldset><legend>Суппорты</legend><div class="g-row"><label><input type="radio" data-opt name="g-calipers" value="#c0141f" data-label="красные" checked><span class="sw sw-cred" title="Красные"><span class="vh">Красные</span></span></label><label><input type="radio" data-opt name="g-calipers" value="#e9b300" data-label="жёлтые"><span class="sw sw-cyellow" title="Жёлтые"><span class="vh">Жёлтые</span></span></label><label><input type="radio" data-opt name="g-calipers" value="#2453c4" data-label="синие"><span class="sw sw-cblue" title="Синие"><span class="vh">Синие</span></span></label><label><input type="radio" data-opt name="g-calipers" value="#8f969d" data-label="серые"><span class="sw sw-cgrey" title="Серые"><span class="vh">Серые</span></span></label></div></fieldset><fieldset class="g-wide"><legend>Цвет кузова</legend><div class="g-row"><label><input type="radio" data-opt name="g-color" value="#5d636a" data-label="графитовый" checked><span class="sw sw-graphite" title="Графитовый"><span class="vh">Графитовый</span></span></label><label><input type="radio" data-opt name="g-color" value="#e9e9e5" data-label="белый"><span class="sw sw-white" title="Белый"><span class="vh">Белый</span></span></label><label><input type="radio" data-opt name="g-color" value="#0d0e10" data-label="чёрный"><span class="sw sw-black" title="Чёрный"><span class="vh">Чёрный</span></span></label><label><input type="radio" data-opt name="g-color" value="#9c1119" data-label="красный"><span class="sw sw-red" title="Красный"><span class="vh">Красный</span></span></label><label><input type="radio" data-opt name="g-color" value="#1d3d8c" data-label="синий"><span class="sw sw-blue" title="Синий"><span class="vh">Синий</span></span></label><label><input type="radio" data-opt name="g-color" value="#2c5739" data-label="зелёный"><span class="sw sw-green" title="Зелёный"><span class="vh">Зелёный</span></span></label><label><input type="radio" data-opt name="g-color" value="#b39a74" data-label="песочный"><span class="sw sw-sand" title="Песочный"><span class="vh">Песочный</span></span></label></div></fieldset><fieldset><legend>Покрытие</legend><div class="g-row"><label><input type="radio" data-opt name="g-finish" value="gloss" data-label="глянец"><span class="pill">Глянец</span></label><label><input type="radio" data-opt name="g-finish" value="metal" data-label="металлик" checked><span class="pill">Металлик</span></label><label><input type="radio" data-opt name="g-finish" value="matte" data-label="матовый"><span class="pill">Мат</span></label></div></fieldset><fieldset><legend>Тонировка задних стёкол</legend><div class="g-row"><label><input type="radio" data-opt name="g-tint" value="none" data-label="без тонировки" checked><span class="pill">Нет</span></label><label><input type="radio" data-opt name="g-tint" value="light" data-label="лёгкая тонировка"><span class="pill">Лёгкая</span></label><label><input type="radio" data-opt name="g-tint" value="dark" data-label="тёмная тонировка"><span class="pill">Тёмная</span></label></div></fieldset><fieldset><legend>Ещё</legend><div class="g-row"><button type="button" class="pill" data-toggle="doors" aria-pressed="false">Двери</button><button type="button" class="pill" data-toggle="lights" aria-pressed="false">Фары</button></div></fieldset>
+          <fieldset class="g-wide"><legend>Вид</legend><div class="g-row"><button type="button" class="pill" data-view="front" aria-pressed="true">Спереди</button><button type="button" class="pill" data-view="side" aria-pressed="false">Сбоку</button><button type="button" class="pill" data-view="rear" aria-pressed="false">Сзади</button><button type="button" class="pill" data-view="wheel" aria-pressed="false">Колесо</button></div></fieldset>
+          <div class="g-send g-wide">
+            <button type="button" class="btn btn-key" id="gSend">Добавить в&nbsp;заявку</button>
+            <p class="g-sent" id="gSent" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="bookH">
+    <div class="wrap book-in">
+      <div class="book-copy">
+        <h2 id="bookH">Записаться</h2>
+        <p>Оставьте телефон и&nbsp;пару слов о&nbsp;машине. Перезвоним в&nbsp;рабочее время и&nbsp;договоримся о&nbsp;дне.</p>
+        <p class="or">Быстрее всего&nbsp;— позвонить: <a href="tel:+79064563639">+7&nbsp;906&nbsp;456-36-39</a></p>
+      </div>
+      <div class="form-box" id="formBox">
+        <form id="askForm" novalidate>
+          <div class="row2">
+            <label>Марка и модель<input id="fCar" name="car" autocomplete="off" maxlength="80" placeholder="Например, Kia Rio"></label>
+            <label>Год<input id="fYear" name="year" inputmode="numeric" maxlength="4" placeholder="2016"></label>
+          </div>
+          <fieldset>
+            <legend>Что нужно</legend>
+            <div class="pick" id="fPick">
+              <button type="button" aria-pressed="false">Двигатель</button>
+              <button type="button" aria-pressed="false">Ходовая</button>
+              <button type="button" aria-pressed="false">Развал-схождение</button>
+              <button type="button" aria-pressed="false">Сцепление</button>
+              <button type="button" aria-pressed="false">Рулевая рейка</button>
+              <button type="button" aria-pressed="false">Другое</button>
+            </div>
+          </fieldset>
+          <label><span class="lbl">Что происходит с&nbsp;машиной <span class="opt">необязательно</span></span><textarea id="fNote" name="note" maxlength="500" placeholder="Например, стучит спереди на кочках, тянет вправо"></textarea></label>
+          <div class="row2">
+            <label>Имя<input id="fName" name="name" autocomplete="given-name" maxlength="60"></label>
+            <label>Телефон<input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+7"></label>
+          </div>
+          <input class="hp" id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" id="fConsent"> <span>Согласен на&nbsp;обработку имени и&nbsp;телефона, чтобы со&nbsp;мной связались по&nbsp;заявке. <a href="privacy.html" target="_blank">Политика</a></span></label>
+          <p class="err" id="fErr" role="alert"></p>
+          <button class="btn btn-key" type="submit" id="fSend">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts" aria-labelledby="contactsH">
+    <div class="wrap">
+      <h2 id="contactsH">Как нас найти</h2>
+      <div class="contacts-in">
+        <div class="addr">
+          <p class="street">Медногорская улица, 121</p>
+          <p>Астрахань</p>
+          <a class="map" href="https://2gis.ru/firm/70000001097014768" target="_blank" rel="noopener">Открыть в&nbsp;2ГИС</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Часы</dt><dd><span class="nw">9:00–19:00</span>, без выходных</dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+79064563639">+7 906 456-36-39</a></dd></div>
+          <div><dt>Написать</dt><dd><a href="https://wa.me/79608555571" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/+79608555571" target="_blank" rel="noopener">Telegram</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>FineCarservice, автосервис. Астрахань</span>
+    <span>3D-модель: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, Khronos Group и&nbsp;Unity Fan, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a></span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="kabinet/" rel="nofollow">Вход для владельца</a>
+  </div>
+</footer>
+
+<script src="/a/lead.js?v=2"></script>
+<script src="/a/page.js?v=5"></script>
+<script type="module" src="/a/car/boot.js?v=3"></script>
+</body>
+</html>

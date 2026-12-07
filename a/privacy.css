@@ -1,0 +1,17 @@
+:root{--ink:#1D2230;--muted:#5F6577;--bg:#F1F3F7;--card:#fff;--accent:#2F5BEA;--line:#E1E5EE;--warn:#FFF4D6;--warn-ink:#6B4E00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.65 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.demo{background:var(--warn);color:var(--warn-ink);border-radius:14px;padding:18px 20px;margin-bottom:36px;font-size:16px}
+.demo b{display:block;margin-bottom:4px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+.lead{color:var(--muted);margin-bottom:36px}
+h2{font-size:22px;line-height:1.25;margin:34px 0 10px;text-wrap:balance}
+p,li{margin-bottom:10px;max-width:68ch;text-wrap:pretty}
+ul{padding-left:22px}
+.fill{background:#FFE7A3;border-radius:4px;padding:0 3px}
+.back{display:inline-block;margin-top:40px;font-weight:600}
+@media (max-width:600px){main{padding:36px 16px 56px}}
+.rev{color:var(--muted);margin-top:30px}

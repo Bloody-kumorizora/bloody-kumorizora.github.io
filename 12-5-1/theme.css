@@ -1,0 +1,10 @@
+/* Оформление сайта: палитра «бордо», заголовки unbounded. Сгенерировано tools/build.py. */
+:root {
+  --key: #9B2335; --key-hi: #F2A2AE; --key-dark: #7C1A2A; --key-rgb: 155 35 53;
+  --alloy: #EAE5E5; --alloy-hi: #F6F3F3; --iron: #2A2224; --iron-2: #362C2F;
+  --display: "Unbounded", "Golos Text", sans-serif;
+  --r: 6px; --r-lg: 10px;
+}
+h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(86vw / 10.80)); letter-spacing: -.02em; line-height: 1.06; overflow-wrap: break-word; }
+@media (min-width: 861px) { h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(min(35vw, 470px) / 10.80)); } }
+h2 { letter-spacing: -.015em; }

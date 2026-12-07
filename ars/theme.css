@@ -1,0 +1,10 @@
+/* Оформление сайта: палитра «асфальт», заголовки unbounded. Сгенерировано tools/build.py. */
+:root {
+  --key: #3A4450; --key-hi: #F2C94C; --key-dark: #2C343D; --key-rgb: 58 68 80;
+  --alloy: #E5E6E4; --alloy-hi: #F3F3F1; --iron: #1F2226; --iron-2: #2A2E33;
+  --display: "Unbounded", "Golos Text", sans-serif;
+  --r: 6px; --r-lg: 10px;
+}
+h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(86vw / 12.60)); letter-spacing: -.02em; line-height: 1.06; overflow-wrap: break-word; }
+@media (min-width: 861px) { h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(min(35vw, 470px) / 12.60)); } }
+h2 { letter-spacing: -.015em; }
