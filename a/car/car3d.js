@@ -37,7 +37,8 @@ const BG = "#" + RGB.map((v) => v.toString(16).padStart(2, "0")).join("");
 const bgA = (a) => `rgba(${RGB.join(",")},${a})`;
 renderer.setClearColor(BG);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+const EXPOSURE = 1.18;
+renderer.toneMappingExposure = EXPOSURE;
 renderer.shadowMap.enabled = !PHONE;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
@@ -48,18 +49,38 @@ renderer.domElement.style.touchAction = "pan-y";
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(BG);
-scene.fog = new THREE.Fog(BG, 10, 24);
+// студийная стена: у пола светлее (на неё падает свет), к потолку уходит в темноту. Пол вдали растворяется в том же тоне,
+// поэтому линии горизонта нет — машина стоит как на бесшовном фоне фотостудии
+const WALL = new THREE.Color(BG).lerp(new THREE.Color("#8fa2b6"), 0.16);
+scene.fog = new THREE.Fog(WALL, 7, 15);
+const dome = new THREE.Mesh(new THREE.SphereGeometry(22, 48, 24), new THREE.ShaderMaterial({
+  uniforms: { uWall: { value: WALL }, uTop: { value: new THREE.Color(BG).multiplyScalar(0.55) } },
+  vertexShader: "varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+  fragmentShader: `uniform vec3 uWall; uniform vec3 uTop; varying vec3 vP;
+    void main() { float h = clamp(normalize(vP).y, 0.0, 1.0); gl_FragColor = vec4(mix(uWall, uTop, pow(smoothstep(0.0, 0.55, h), 0.7)), 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
+  side: THREE.BackSide, depthWrite: false, fog: false,
+}));
+dome.renderOrder = -2; scene.add(dome);
 
-// студия: софтбоксы сверху и по бокам дают «автомобильные» блики на лаке
+// студия: широкий софтбокс сверху и длинные световые полосы по бокам — они кладут на кузов те самые
+// вытянутые блики, по которым читается форма машины; тёплый и холодный контровой свет обводят силуэт
 let pmrem = new THREE.PMREMGenerator(renderer);
 function studio() {
-  const s = new THREE.Scene(); s.background = new THREE.Color("#0c1016");
+  const s = new THREE.Scene(); s.background = new THREE.Color("#0a0d12");
   const panel = (w, h, pos, k, tint = "#ffffff") => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(0, 0, 0); s.add(m);
   };
-  panel(10, 2.2, [0, 7, 0], 5); panel(2.5, 5, [7, 2.5, 3], 2.2); panel(2.5, 5, [-7, 2.5, -3], 2.2);
-  panel(6, 1.2, [0, 1.5, 8], 1.4, "#cfe0ff"); panel(6, 1.2, [0, 1.5, -8], 1.2, "#ffe7c7");
+  panel(9, 3, [0, 7, 0], 6);                                                  // верхний софтбокс
+  panel(16, 0.5, [0, 1.6, 6.5], 7); panel(16, 0.5, [0, 1.6, -6.5], 7);        // длинные полосы вдоль бортов
+  panel(16, 0.25, [0, 3.4, 6], 4); panel(16, 0.25, [0, 3.4, -6], 4);          // вторая линия, выше: блик по плечу кузова
+  panel(3, 5, [8, 2.5, 3], 2.4, "#d8e6ff"); panel(3, 5, [-8, 2.5, -3], 2.4, "#ffe9cf");
+  panel(7, 1.4, [0, 1.2, 9], 1.2, "#cfe0ff"); panel(7, 1.4, [0, 1.2, -9], 1.0, "#ffe7c7");
+  const wall = new THREE.Mesh(new THREE.SphereGeometry(14, 32, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color("#2a3440").multiplyScalar(0.55), side: THREE.BackSide }));
+  wall.scale.y = 0.5; s.add(wall);   // тёмно-серая студия вместо чёрной: отражения в лаке не проваливаются в черноту
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: "#1a222c" }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -1; s.add(floor);
   return pmrem.fromScene(s, 0.03).texture;
@@ -87,6 +108,8 @@ controls.enableDamping = true; controls.dampingFactor = 0.08;
 controls.enablePan = false; controls.zoomSpeed = 0.8;
 controls.minDistance = 2.2; controls.maxDistance = 12;
 controls.minPolarAngle = 0.35; controls.maxPolarAngle = 1.47;
+// подиум: пока посетитель не взялся за машину сам, она медленно поворачивается, как на выставке
+controls.autoRotateSpeed = -0.45;
 
 const hemi = new THREE.HemisphereLight("#d6e0ee", "#0b0f14", 0.35); scene.add(hemi);
 const key = new THREE.DirectionalLight("#fff3e3", 1.6); key.position.set(2.5, 8, -2);
@@ -94,6 +117,9 @@ key.castShadow = true; key.shadow.mapSize.setScalar(2048);
 Object.assign(key.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5, near: 1, far: 20 });
 key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02; key.shadow.radius = 5;
 scene.add(key);
+// контровой свет сзади-сверху: светлая кромка по крыше и плечам отделяет тёмную машину от тёмного фона
+const rim = new THREE.DirectionalLight("#cfe0ff", 1.1); rim.position.set(-5, 4, 4); scene.add(rim);
+const rim2 = new THREE.DirectionalLight("#ffe2c2", 0.7); rim2.position.set(5, 3, 5); scene.add(rim2);
 
 const radial = (stops) => {
   const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
@@ -105,9 +131,12 @@ if (!SMALL) {   // глянцевый пол шоурума — только н�
   mirror = new Reflector(new THREE.PlaneGeometry(40, 40), { clipBias: 0.003, textureWidth: 1024, textureHeight: 1024, color: new THREE.Color("#7d8894") });
   mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.001; scene.add(mirror);
 }
+const FL = new THREE.Color(BG).lerp(WALL, 0.45).convertLinearToSRGB();
+const flA = (a) => `rgba(${[FL.r, FL.g, FL.b].map((v) => Math.round(v * 255)).join(",")},${a})`;
 const floorTop = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({
-  map: radial([[0, bgA(.74)], [.18, bgA(.86)], [.42, bgA(1)], [1, bgA(1)]]),
-  transparent: true, depthWrite: false, fog: false }));
+  // вдали пол светлеет к тону стены: без тёмной полосы между отражениями у машины и фоном
+  map: radial([[0, flA(.74)], [.18, flA(.86)], [.42, flA(1)], [1, flA(1)]]),
+  transparent: true, depthWrite: false }));
 floorTop.rotation.x = -Math.PI / 2; floorTop.position.y = 0.0005; floorTop.renderOrder = -1; scene.add(floorTop);
 const pool = new THREE.Mesh(new THREE.PlaneGeometry(12, 8), new THREE.MeshBasicMaterial({ map: radial([[0, "rgba(130,160,195,.34)"], [.55, "rgba(60,80,105,.14)"], [1, "rgba(0,0,0,0)"]]), transparent: true, depthWrite: false }));
 pool.rotation.x = -Math.PI / 2; pool.position.y = 0.001; scene.add(pool);
@@ -365,7 +394,7 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 
 // связь с кнопками раздела (их ведёт boot.js)
 root.addEventListener("g:set", (e) => set(e.detail.name, e.detail.value));
-root.addEventListener("g:view", (e) => goView(e.detail));
+root.addEventListener("g:view", (e) => { root.classList.add("g-touched"); goView(e.detail); });
 
 // ---------- кадр
 const clock = new THREE.Clock(); let running = false, visible = false;
@@ -408,11 +437,13 @@ function draw() {
   const L = anim.lights;
   headMats.forEach((m) => { m.emissiveIntensity = 1.2 + 6 * L; });
   beams.forEach((b) => { b.visible = L > 0.02; if (b.material.uniforms) b.material.uniforms.uStrength.value = 0.3 * L; else b.material.opacity = L; });
-  renderer.toneMappingExposure = THREE.MathUtils.lerp(1.05, 0.62, L);
+  renderer.toneMappingExposure = THREE.MathUtils.lerp(EXPOSURE, 0.62, L);
   hemi.intensity = THREE.MathUtils.lerp(0.35, 0.12, L); key.intensity = THREE.MathUtils.lerp(1.6, 0.5, L);
+  rim.intensity = THREE.MathUtils.lerp(1.1, 0.35, L); rim2.intensity = THREE.MathUtils.lerp(0.7, 0.2, L);
+  controls.autoRotate = arrived && !reduce && !camGoal && !dragging && !root.classList.contains("g-touched");
   const camMoved = controls.update();
   if (intro.on || Math.abs(anim.doors - goal.doors) > 1e-3) renderer.shadowMap.needsUpdate = true;
-  if (!(dirty > 0 || moving || camGoal || dragging || camMoved)) return;
+  if (!(dirty > 0 || moving || camGoal || dragging || camMoved || controls.autoRotate)) return;
   if (dirty > 0) dirty--;
   renderer.render(scene, camera);
 }

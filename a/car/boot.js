@@ -62,7 +62,7 @@ if (root) {
   if (!gl) off();
   else {
     let started = false;
-    const go = () => { if (started) return; started = true; import("./car3d.js?v=3").catch((e) => { console.warn(e); off(); }); };
+    const go = () => { if (started) return; started = true; import("./car3d.js?v=4").catch((e) => { console.warn(e); off(); }); };
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "700px 0px" });
       io.observe(root);
