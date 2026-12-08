@@ -503,7 +503,7 @@ function set(name, value) {
   if (name === "calipers") applyCalipers();
   if (name === "tint") applyTint();
   if (name === "doors") goal.doors = value ? 1 : 0;
-  if (name === "lights") goal.lights = value || zone.name === "elec" ? 1 : 0;
+  if (name === "lights") goal.lights = value ? 1 : 0;
   if (name === "xray") goal.xray = wantUnits(zone.name) ? 1 : 0;
   renderer.shadowMap.needsUpdate = true; invalidate();
 }
