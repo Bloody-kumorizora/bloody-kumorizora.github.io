@@ -308,3 +308,13 @@ input:not([type=checkbox]):focus, textarea:focus { box-shadow: 0 0 0 4px rgb(var
 /* ---------- оформление сайта (переменные — в /<сайт>/theme.css) */
 h1, h2 { font-family: var(--display); }
 @media (min-width: 861px) { [data-flip] .hero-copy { order: 2; } }
+
+/* шапка: вход для владельца — тихая обводка, чтобы не спорить с телефоном */
+.top-owner { flex: none; padding: 7px 14px; border: 1px solid var(--line, rgba(0,0,0,.15)); border-radius: 999px; color: var(--ink-2, inherit); font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s; }
+.top-owner:hover { border-color: currentColor; color: var(--ink, inherit); }
+.top-owner:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 760px) { .top-owner { padding: 6px 10px; font-size: .8125rem; } }
+@media (max-width: 420px) { .top-call { display: none; } }
+/* с кнопкой входа шапке тесно: подписи не переносим, на средних экранах прячем номер (на первом экране есть «Позвонить»), меню остаётся */
+.brand span, .top nav a, .top-call { white-space: nowrap; }
+@media (min-width: 761px) and (max-width: 1040px) { .top-call { display: none; } .top-in { gap: 20px; } .top nav { gap: 18px; } }

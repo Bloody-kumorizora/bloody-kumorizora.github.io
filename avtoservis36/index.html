@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=1"></script>
+<script src="/a/demo-api.js?v=2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>avtoservis_36 — автосервис в Воронеже</title>
 <meta name="description" content="avtoservis_36, Воронеж, Волгоградская улица, 43а/3. Кондиционер, ходовая и подвеска, дизельные двигатели, ремонт двигателя. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=5">
-<link rel="stylesheet" href="/a/car/garage.css?v=3">
-<link rel="stylesheet" href="/a/stage.css?v=2">
+<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/car/garage.css?v=4">
+<link rel="stylesheet" href="/a/stage.css?v=9">
 <link rel="stylesheet" href="theme.css?v=de67d2ab">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -29,6 +29,7 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <a class="top-call" href="tel:+79507739768">+7 950 773-97-68</a>
+    <a class="top-owner" href="kabinet/" rel="nofollow">Вход для владельца</a>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
 </header>
@@ -61,21 +62,36 @@
           <path class="seam" d="M426 106 L426 258 M300 166 L300 250 M590 156 Q600 210 590 258 M732 186 L768 192 M440 186 L468 186 M320 190 L344 190"/>
           <circle class="tire" cx="210" cy="248" r="46"/><circle class="rim" cx="210" cy="248" r="26"/>
           <circle class="tire" cx="612" cy="248" r="46"/><circle class="rim" cx="612" cy="248" r="26"/>
+          <g class="zone z-body" data-z="body"><path class="paint" d="M302 168 L424 164 L424 256 L302 256 Z"/><path class="mask" d="M296 162 L430 158 L430 262 L296 262 Z"/></g>
           <g class="zone z-ac" data-z="ac"><path d="M742 196 L742 238 M752 196 L752 238 M762 198 L762 238"/><path class="flow" d="M742 214 L660 200 Q600 190 560 176 L470 150"/><path d="M455 138 l0 24 M443 150 l24 0 M447 142 l16 16 M463 142 l-16 16"/></g>
-          <g class="zone z-susp" data-z="susp"><path class="ln" d="M600 166 l24 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4 M198 170 l24 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4"/><circle class="ln" cx="612" cy="248" r="54"/><circle class="ln" cx="210" cy="248" r="54"/></g>
+          <g class="zone z-tire" data-z="tire"><circle cx="612" cy="248" r="54"/><g class="spin"><circle class="tread" cx="612" cy="248" r="46"/></g></g>
           <g class="zone z-engine" data-z="engine"><rect class="ln" x="636" y="174" width="96" height="58" rx="6"/><path class="ln" d="M652 174 v-12 M676 174 v-12 M700 174 v-12 M646 196 h76 M646 212 h76"/><path class="ln pulse" d="M600 150 Q690 156 724 166"/></g>
+          <g class="zone z-susp" data-z="susp"><path class="ln" d="M600 166 l24 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4 M198 170 l24 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4"/><circle class="ln" cx="612" cy="248" r="54"/><circle class="ln" cx="210" cy="248" r="54"/></g>
+          <g class="zone z-oil" data-z="oil"><rect class="ln" x="636" y="174" width="96" height="58" rx="6"/><path class="fl drip" d="M684 268 q-9 12 0 18 q9 -6 0 -18 Z"/></g>
+          <g class="zone z-diag" data-z="diag"><rect class="ln" x="482" y="196" width="22" height="12" rx="3"/><path class="ln pulse" d="M330 136 h40 l8 -14 l10 28 l8 -14 h40"/><path class="ln dash" d="M493 196 L493 160 L440 140"/></g>
+          <g class="zone z-gear" data-z="gear"><circle class="ln" cx="580" cy="226" r="18"/><circle class="ln" cx="580" cy="226" r="7"/><path class="ln dash" d="M562 232 L228 246"/></g>
+          <g class="zone z-exhaust" data-z="exhaust"><path class="ln" d="M652 262 L560 262 L520 266 L100 266 L70 262"/><circle class="ln puff" cx="52" cy="256" r="7"/><circle class="ln puff2" cx="34" cy="246" r="10"/></g>
+          <g class="zone z-elec" data-z="elec"><rect class="ln" x="660" y="178" width="40" height="26" rx="3"/><path class="ln" d="M670 178 v-6 M690 178 v-6"/><path class="ln dash" d="M700 190 L758 196"/><path class="fl glow" d="M770 188 L812 176 L812 214 L770 204 Z"/></g>
+          <g class="zone z-glass" data-z="glass"><path class="fl tint" d="M252 160 Q296 118 344 110 L420 108 L420 160 Z M432 108 L498 108 Q540 112 578 156 L432 160 Z"/></g>
         </svg>
             <div class="g-stage sv-stage" id="gStage">
               <div class="g-load" id="gLoading" role="status"><div><span>Загружаем машину</span><b>0%</b><s><i></i></s></div></div>
             </div>
+            <div class="sv-tag" id="svTag" aria-hidden="true"></div>
+            <div class="sv-ctl" role="group" aria-label="Машина">
+              <button type="button" data-toggle="xray" aria-pressed="true">Насквозь</button>
+              <button type="button" data-toggle="doors" aria-pressed="false">Двери</button>
+              <button type="button" data-toggle="lights" aria-pressed="false">Фары</button>
+            </div>
           </div>
-          <p class="sv-note">Машину можно покрутить пальцем или мышкой.</p>
+          <p class="sv-note">Крутите машину пальцем или мышкой. Нажмите на капот, колесо или дверь.</p>
           <div class="sv-pick" role="group" aria-label="Что нужно сделать">
-            <button type="button" data-z="ac" data-text="Заправка, поиск утечки, ремонт компрессора и трубок." aria-pressed="false">Кондиционер</button>
-            <button type="button" data-z="susp" data-text="Стуки и люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники." aria-pressed="false">Ходовая</button>
-            <button type="button" data-z="engine" data-text="Плохо заводится, дымит, теряет тягу: ищем причину и чиним." aria-pressed="false">Дизель</button>
+            <button type="button" data-z="ac" data-text="Заправка, поиск утечки, ремонт компрессора и трубок." data-price="после осмотра" data-label="Кондиционер" aria-pressed="false"><span class="n">Кондиционер</span></button>
+            <button type="button" data-z="susp" data-text="Стуки и люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники." data-price="после осмотра" data-label="Ходовая" aria-pressed="false"><span class="n">Ходовая</span></button>
+            <button type="button" data-z="engine" data-text="Плохо заводится, дымит, теряет тягу: ищем причину и чиним." data-price="после осмотра" data-label="Дизель" aria-pressed="false"><span class="n">Дизель</span></button>
           </div>
           <p class="sv-what" id="svWhat" aria-live="polite"></p>
+          <p class="sv-credit">3D-модели узлов: мотор — <a href="https://sketchfab.com/3d-models/v8-engine-audi-r8-a65a75c5f60e46498a504e2600137ea7" target="_blank" rel="noopener">«V8 engine (AUDI R8)»</a>, автор Dorin.Stoica, коробка — <a href="https://sketchfab.com/3d-models/manual-transmission-gearbox-with-differential-d48d46543d844857b31475e56f941410" target="_blank" rel="noopener">«Manual Transmission Gearbox With Differential»</a>, автор avredu, генератор — <a href="https://sketchfab.com/3d-models/alternator-e94842c63e6b4557a20f5751779c7e7f" target="_blank" rel="noopener">«Alternator»</a>, автор B0bik, амортизатор — <a href="https://sketchfab.com/3d-models/free-coilover-shock-absorber-damper-92e61757780840a683abdd38c4e8a700" target="_blank" rel="noopener">«Coilover Shock Absorber Damper»</a>, автор Robert Prispilović. Лицензия <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
         </div>
     </div>
   </section>
@@ -83,14 +99,14 @@
   <section class="svc" id="svc" aria-labelledby="svcH">
     <div class="wrap">
       <h2 id="svcH">Что делаем и&nbsp;сколько стоит</h2>
-      <p class="lead">Точную сумму называем после осмотра, до&nbsp;начала работ.</p>
-      <ul class="svc-rows">
-        <li><h3>Кондиционер</h3><p>Заправка, поиск утечки, ремонт компрессора и&nbsp;трубок.</p><span class="price">после осмотра</span></li>
-        <li><h3>Ходовая и&nbsp;подвеска</h3><p>Стуки и&nbsp;люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники.</p><span class="price">после осмотра</span></li>
-        <li><h3>Дизельные двигатели</h3><p>Плохо заводится, дымит, теряет тягу: ищем причину и&nbsp;чиним.</p><span class="price">после осмотра</span></li>
-        <li><h3>Ремонт двигателя</h3><p>Троит, плавают обороты, течёт масло, ремень или цепь ГРМ, капремонт.</p><span class="price">после осмотра</span></li>
-        <li><h3>Развал-схождение</h3><p>Машину тянет в&nbsp;сторону или неровно стираются шины: выставляем углы колёс.</p><span class="price">после осмотра</span></li>
-        <li><h3>Шиномонтаж</h3><p>Сезонная переобувка, балансировка, ремонт проколов.</p><span class="price">после осмотра</span></li>
+      <p class="lead">Окончательную сумму называем после осмотра, до&nbsp;начала работ.</p>
+      <ul class="svc-rows" id="svcRows">
+        <li><h3>Кондиционер</h3><p>Заправка, поиск утечки, ремонт компрессора и&nbsp;трубок.</p><span class="price is-tbd">после осмотра</span></li>
+        <li><h3>Ходовая и&nbsp;подвеска</h3><p>Стуки и&nbsp;люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники.</p><span class="price is-tbd">после осмотра</span></li>
+        <li><h3>Дизельные двигатели</h3><p>Плохо заводится, дымит, теряет тягу: ищем причину и&nbsp;чиним.</p><span class="price is-tbd">после осмотра</span></li>
+        <li><h3>Ремонт двигателя</h3><p>Троит, плавают обороты, течёт масло, ремень или цепь ГРМ, капремонт.</p><span class="price is-tbd">после осмотра</span></li>
+        <li><h3>Развал-схождение</h3><p>Машину тянет в&nbsp;сторону или неровно стираются шины: выставляем углы колёс.</p><span class="price is-tbd">после осмотра</span></li>
+        <li><h3>Шиномонтаж</h3><p>Сезонная переобувка, балансировка, ремонт проколов.</p><span class="price is-tbd">после осмотра</span></li>
       </ul>
     </div>
   </section>
@@ -176,7 +192,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
-<script type="module" src="/a/car/boot.js?v=5"></script>
-<script src="/a/stage.js?v=2"></script>
+<script type="module" src="/a/car/boot.js?v=20"></script>
+<script src="/a/stage.js?v=6"></script>
 </body>
 </html>

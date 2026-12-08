@@ -70,11 +70,63 @@
   });
   const text = (l) => [l.name, l.phone, String(l.phone || "").replace(/\D/g, ""), l.car, l.year, l.note, l.owner_note].filter(Boolean).join(" | ").toLowerCase();
 
+  // ——— услуги и цены (как lib/catalog.js на сервере); исходный список сборка кладёт в /<сайт>/catalog.json ———
+  const CAT_KEY = "demo-catalog:" + SITE;
+  const ZONES = ["engine", "susp", "gear", "elec", "ac", "oil", "diag", "exhaust", "body", "tire", "glass"];
+  function readCatalog() {
+    try { const d = JSON.parse(localStorage.getItem(CAT_KEY)); if (d && Array.isArray(d.items)) return d; } catch (e) { /* нет или испорчено */ }
+    return null;
+  }
+  async function baseCatalog() {
+    try { const r = await realFetch("/" + SITE + "/catalog.json", { cache: "no-cache" }); if (r.ok) return await r.json(); } catch (e) { /* нет файла */ }
+    return [];
+  }
+  function catPrice(v) {
+    if (v === null || v === undefined || v === "") return null;
+    const n = Math.round(Number(String(v).replace(/[\s ]/g, "")));
+    return isFinite(n) && n >= 0 && n <= 10000000 ? n : NaN;
+  }
+  function checkCatalog(input) {
+    if (!Array.isArray(input)) return { error: "Неверный формат списка услуг" };
+    if (input.length > 20) return { error: "Не больше 20 услуг" };
+    const items = [];
+    for (let i = 0; i < input.length; i++) {
+      const raw = input[i];
+      if (!raw || typeof raw !== "object") return { error: "Неверный формат списка услуг" };
+      const title = clean(raw.title, 60);
+      if (!title) return { error: "У услуги №" + (i + 1) + " нет названия" };
+      const from = catPrice(raw.from), to = catPrice(raw.to);
+      if (isNaN(from) || isNaN(to)) return { error: "«" + title + "»: цена — целое число рублей" };
+      if (from !== null && to !== null && to < from) return { error: "«" + title + "»: цена «до» меньше, чем «от»" };
+      const zone = ZONES.indexOf(raw.zone) >= 0 ? raw.zone : "";
+      items.push({ title, text: clean(raw.text, 220), from, to, zone, label: zone ? clean(raw.label, 24) || title.slice(0, 24) : "" });
+    }
+    if (items.filter((x) => x.zone).length > 6) return { error: "На машине помещается не больше 6 кнопок" };
+    return { items };
+  }
+
   async function body(init) {
     try { return JSON.parse(init && init.body ? init.body : "{}") || {}; } catch (e) { return null; }
   }
 
   async function handle(path, method, init, url) {
+    // услуги и цены: владелец правит их в демо-кабинете, сайт на этом устройстве сразу показывает новые
+    if (path === "catalog") {
+      const limits = { zones: ZONES, max_items: 20, max_on_car: 6 };
+      if (method === "GET") {
+        const own = readCatalog();
+        return ok(Object.assign(own ? { items: own.items, updated_at: own.updated_at, custom: true } : { items: await baseCatalog(), updated_at: 0, custom: false }, limits));
+      }
+      if (method === "PUT") {
+        const b = await body(init); if (!b) return fail(400, "Не получилось прочитать список услуг");
+        const r = checkCatalog(b.items);
+        if (r.error) return fail(400, r.error);
+        const rec = { items: r.items, updated_at: Date.now() };
+        try { localStorage.setItem(CAT_KEY, JSON.stringify(rec)); } catch (e) { /* приватный режим */ }
+        return ok(Object.assign({ items: rec.items, updated_at: rec.updated_at, custom: true }, limits));
+      }
+      return fail(405, "Метод не поддерживается");
+    }
     const d = await db();
     // заявка с формы сайта — те же проверки, что на сервере
     if (path === "lead") {

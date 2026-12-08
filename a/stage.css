@@ -48,6 +48,7 @@
 .sv-pick button[aria-pressed="true"] { background: var(--on-iron); color: var(--iron); border-color: var(--on-iron); }
 .sv-what { min-height: 3.2em; margin-top: 14px; color: var(--on-iron-2); font-size: .9688rem; max-width: 36em; text-wrap: pretty; }
 .sv-what b { color: var(--on-iron); font-weight: 600; }
+.sv-what .sv-price { color: var(--on-iron); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
 /* что делаем — сразу после первого экрана */
 .svc { padding: clamp(64px, 9vw, 112px) 0 clamp(24px, 4vw, 40px); }
@@ -57,6 +58,7 @@
 .svc-rows h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.25; }
 .svc-rows p { color: var(--ink-2); }
 .svc-rows .price { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.svc-rows .price.is-tbd { font-weight: 500; color: var(--ink-2); }
 
 @media (max-width: 860px) {
   .sv-hero .hero-in { grid-template-columns: 1fr; }
@@ -119,3 +121,83 @@
 @media (prefers-reduced-motion: reduce) { .sv-view > svg, .sv-view .g-stage { transition: none; } }
 /* раскрытая примерка удлиняет правую колонку: текст слева остаётся наверху, а не съезжает к середине */
 .sv-hero .hero-in:has(.sv-tune[open]) { align-items: start; }
+
+/* поверх 3D: переключатели «Насквозь / Двери / Фары» и подпись у светящейся метки (car3d.js ставит её на место каждый кадр) */
+.sv-ctl {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: rgba(10, 13, 17, .46); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 8px 24px -12px rgba(0, 0, 0, .6);
+  opacity: 0; pointer-events: none; transition: opacity .6s ease .5s;
+}
+.sv-car.g-ready .sv-ctl { opacity: 1; pointer-events: auto; }
+.sv-car.g-off .sv-ctl, .sv-car.g-off .sv-tag { display: none; }
+.sv-ctl button {
+  height: 38px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; cursor: pointer;
+  font: 600 .8125rem/1 "Golos Text", system-ui, sans-serif; color: var(--on-iron-2); letter-spacing: .005em;
+  transition: background-color .2s ease, color .2s ease, transform .12s ease-out;
+}
+.sv-ctl button:hover { color: var(--on-iron); }
+.sv-ctl button:active { transform: scale(.95); transition-duration: 0s; }
+.sv-ctl button[aria-pressed="true"] { background: rgba(240, 243, 246, .94); color: var(--iron); }
+.sv-tag {
+  position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; display: grid; justify-items: center; gap: 2px;
+  padding: 8px 13px 9px; border-radius: 12px; white-space: nowrap; color: var(--on-iron);
+  background: rgba(10, 13, 17, .58); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  translate: -50% calc(-100% - 26px); opacity: 0; transition: opacity .25s ease; will-change: transform;
+}
+.sv-tag.on { opacity: 1; }
+.sv-tag b { font-weight: 600; font-size: .875rem; letter-spacing: -.005em; }
+.sv-tag span { font-size: .8125rem; color: var(--key-hi); font-weight: 600; font-variant-numeric: tabular-nums; }
+.sv-tag::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 22px; background: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
+@media (max-width: 600px) {
+  .sv-ctl { left: 8px; bottom: 8px; }
+  .sv-ctl button { height: 36px; padding: 0 11px; }
+  .sv-tag { padding: 6px 10px 7px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sv-ctl, .sv-tag { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0d1116; }
+}
+@media (prefers-reduced-motion: reduce) { .sv-ctl, .sv-tag { transition: none; } }
+
+/* ===== премиальная подача первого экрана =====
+   Машина больше и без «рамки»: края 3D растворяются в фоне, как в студии; на широком экране сцена уходит к правому краю.
+   Кнопки услуг — плитки с ценой: клиент сразу видит, что делаете и сколько стоит. */
+.sv-hero { overflow: clip; }
+.sv-view .g-stage { box-shadow: none; border-radius: 0; background: transparent; }
+.sv-view .g-stage canvas {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent, #000 16%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 82%, transparent);
+          mask-composite: intersect;
+}
+@media (min-width: 1100px) {
+  .sv-hero .hero-in { grid-template-columns: minmax(0, 4.3fr) minmax(0, 7.7fr); }
+  .sv-hero .sv-view { aspect-ratio: 16 / 11; margin-right: calc(-1 * min(9vw, 150px)); margin-left: -2vw; }
+  .sv-hero .sv-ctl { left: 6%; bottom: 7%; }
+}
+.sv-note { text-align: left; letter-spacing: .005em; }
+
+.sv-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; margin-top: 14px; }
+.sv-pick button {
+  display: grid; gap: 4px; align-content: start; text-align: left; padding: 13px 14px 14px; min-height: 0; border-radius: 14px;
+  border: 1px solid var(--line-iron); background: rgba(255, 255, 255, .025); color: var(--on-iron);
+  transition: background-color .2s ease, border-color .2s ease, transform .12s ease-out, box-shadow .2s ease;
+}
+.sv-pick button .n { font: 600 .9688rem/1.2 "Golos Text", system-ui, sans-serif; letter-spacing: -.005em; }
+.sv-pick button .p { font: 500 .8125rem/1.2 "Golos Text", system-ui, sans-serif; color: var(--on-iron-2); font-variant-numeric: tabular-nums; }
+.sv-pick button:hover { border-color: rgba(233, 236, 239, .32); background: rgba(255, 255, 255, .05); }
+.sv-pick button:active { transform: scale(.975); transition-duration: 0s; }
+.sv-pick button[aria-pressed="true"] { background: var(--on-iron); border-color: var(--on-iron); color: var(--iron); box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .7); }
+.sv-pick button[aria-pressed="true"] .p { color: rgb(from var(--iron) r g b / .66); }
+@supports not (color: rgb(from red r g b)) { .sv-pick button[aria-pressed="true"] .p { color: var(--iron); opacity: .66; } }
+.sv-what { margin-top: 16px; }
+@media (max-width: 600px) {
+  .sv-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* подпись авторов 3D-моделей узлов (CC BY 4.0): видна, но не спорит с машиной */
+.sv-credit { margin: 14px 0 0; color: var(--on-iron-2); font-size: .6875rem; line-height: 1.5; opacity: .7; }
+.sv-credit a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 2px; }
+.sv-credit a:hover { opacity: 1; color: var(--on-iron, inherit); }
+

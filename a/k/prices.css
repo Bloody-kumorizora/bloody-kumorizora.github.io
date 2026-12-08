@@ -1,0 +1,180 @@
+/* Кабинет: «Услуги и цены» (prices.js). Те же токены, что в kabinet.css: поверхность, «синька», лампы.
+   Строка-вход стоит над поиском заявок. Панель на телефоне выезжает справа, как карточка заявки,
+   на компьютере занимает правую часть вместо карточки. Полоса «Сохранить» появляется только при изменениях. */
+
+/* ---------- строка-вход в списке заявок */
+.pr-entry {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  width: 100%; margin-top: 20px; padding: 10px 14px 10px 10px; border: 0; border-radius: 14px; cursor: pointer;
+  background: var(--surface); text-align: left; transition: background-color 220ms ease-out, transform 160ms ease-out;
+}
+.pr-entry:active { background: var(--press); transform: scale(.99); transition-duration: 0ms; }
+.pr-entry[aria-current="true"] { background: var(--select); }
+.pr-entry-ico { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: var(--key); color: var(--on-key); }
+.pr-entry-ico svg { width: 21px; height: 21px; stroke-width: 1.9; }
+.pr-entry-t { display: grid; gap: 1px; min-width: 0; }
+.pr-entry-name { font-weight: 600; letter-spacing: -0.01em; }
+.pr-entry-sub { font-size: .875rem; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-entry.is-dirty .pr-entry-sub { color: var(--lamp-new); font-weight: 500; }
+.pr-entry .chev { margin-right: 2px; }
+
+/* ---------- панель */
+.pane-prices { z-index: 6; }
+.pane-prices .bar-back { display: inline-flex; }
+.pane-prices .scroll { padding-bottom: calc(env(safe-area-inset-bottom) + 48px); }
+.pane-prices.has-save .scroll { padding-bottom: calc(env(safe-area-inset-bottom) + 120px); }
+.pr-site { text-decoration: none; display: inline-flex; align-items: center; }
+.pr-wrap { max-width: 680px; padding: 0 16px; }
+.pr-head { padding: 4px 4px 0; }
+.pr-head h1 { font-size: 2.125rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.028em; margin: 0 0 10px; }
+.pr-head h1:focus { outline: none; }
+.pr-lead { color: var(--ink-2); font-size: .9375rem; line-height: 1.47; max-width: 46ch; text-wrap: pretty; }
+
+/* телефон: выезжает справа и уезжает туда же */
+@media (max-width: 899px) {
+  .pane-prices { transform: translateX(100%); transition: transform 340ms cubic-bezier(.2, .8, .2, 1); box-shadow: -1px 0 0 var(--sep); }
+  .pane-prices.is-in { transform: none; }
+}
+@media (min-width: 900px) {
+  .pane-prices { left: 400px; }
+  .pr-wrap { padding: 0 32px; }
+  .pr-head h1 { font-size: 2.5rem; letter-spacing: -0.03em; }
+  .pr-entry:hover:not([aria-current="true"]) { background: color-mix(in srgb, var(--surface) 88%, var(--ink) 4%); }
+}
+@media (min-width: 1280px) { .pane-prices { left: 440px; } .pr-wrap { padding: 0 48px; } }
+
+/* ---------- кнопки на машине: так их увидит клиент */
+.pr-car { margin-top: 24px; padding: 16px 16px 14px; border-radius: 16px; background: #121821; color: #E7ECF1; color-scheme: dark; }
+.pr-car-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pr-car h2 { margin: 0; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.pr-car-count { font-size: .875rem; color: #9AA6B2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr-car-text { color: #9AA6B2; font-size: .875rem; line-height: 1.45; margin-top: 4px; max-width: 52ch; }
+.pr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pr-chip {
+  display: grid; text-align: left; gap: 1px; padding: 7px 12px 8px; border: 0; border-radius: 10px; cursor: pointer;
+  background: rgba(231, 236, 241, .1); color: #E7ECF1; box-shadow: inset 0 0 0 1px rgba(231, 236, 241, .12);
+  transition: background-color 200ms ease-out, transform 160ms ease-out;
+}
+.pr-chip:hover { background: rgba(231, 236, 241, .16); }
+.pr-chip:active { transform: scale(.97); transition-duration: 0ms; }
+.pr-chip-z { font-size: .6875rem; color: #8FA6FF; letter-spacing: .01em; }
+.pr-chip-l { font-size: .9375rem; font-weight: 600; letter-spacing: -0.005em; max-width: 20ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pr-chips-empty { color: #9AA6B2; font-size: .875rem; }
+
+.pr-state { color: var(--ink-2); font-size: .9375rem; padding: 18px 4px 0; }
+.pr-state:empty { display: none; }
+
+/* ---------- карточки услуг */
+.pr-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 12px; }
+.pr-card {
+  display: grid; gap: 10px; padding: 12px 14px 6px 16px; border-radius: 16px; background: var(--surface);
+  transition: transform 380ms cubic-bezier(.2, .8, .2, 1), box-shadow 200ms ease-out;
+}
+.pr-card:focus-within { box-shadow: 0 0 0 1px var(--sep), 0 6px 20px rgba(23, 32, 42, .06); }
+.pr-card.is-bad { box-shadow: inset 0 0 0 1.5px var(--danger); }
+.pr-card.is-new { animation: pr-in 360ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes pr-in { from { opacity: 0; transform: translateY(10px) scale(.985); } }
+
+.pr-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.pr-card input, .pr-card textarea, .pr-card select {
+  font: 400 1.0625rem/1.35 "Golos Text", system-ui, sans-serif; color: var(--ink); outline: none;
+  -webkit-appearance: none; appearance: none; border: 0; min-width: 0;
+}
+.pr-title {
+  width: 100%; height: 40px; padding: 0 8px; margin-left: -8px; border-radius: 10px; background: transparent;
+  font-size: 1.1875rem !important; font-weight: 600 !important; letter-spacing: -0.015em;
+}
+.pr-title::placeholder { color: var(--ink-3); font-weight: 500; }
+.pr-title:hover { background: var(--press); }
+.pr-title:focus-visible { background: var(--fill); box-shadow: 0 0 0 2px var(--tint); }
+.pr-move { display: flex; gap: 2px; }
+.pr-icon {
+  width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none;
+  color: var(--ink-2); cursor: pointer;
+}
+.pr-icon svg { width: 20px; height: 20px; stroke-width: 2; }
+.pr-icon:hover:not(:disabled) { background: var(--press); color: var(--ink); }
+.pr-icon:active:not(:disabled) { background: var(--fill); transform: scale(.94); }
+.pr-icon:disabled { opacity: .3; cursor: default; }
+
+.pr-text {
+  width: 100%; resize: none; overflow: hidden; min-height: 64px; padding: 10px 12px; border-radius: 10px; background: var(--fill);
+  font-size: 1rem !important; line-height: 1.45 !important;
+}
+.pr-text::placeholder, .pr-f input::placeholder { color: var(--ink-3); }
+.pr-text:focus-visible, .pr-f input:focus-visible, .pr-select:focus-visible { box-shadow: 0 0 0 2px var(--tint); }
+
+.pr-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pr-f { display: grid; gap: 5px; }
+.pr-f-name { font-size: .8125rem; color: var(--ink-2); letter-spacing: .005em; }
+.pr-money { position: relative; display: block; }
+.pr-money input, .pr-label input {
+  width: 100%; height: 44px; padding: 0 30px 0 12px; border-radius: 10px; background: var(--fill);
+  font-variant-numeric: tabular-nums;
+}
+.pr-label input { padding-right: 12px; }
+.pr-money i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--ink-3); pointer-events: none; }
+.pr-shows { font-size: .875rem; color: var(--ink-2); margin-top: -2px; }
+.pr-shows b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.pr-zone { position: relative; }
+.pr-select {
+  width: 100%; height: 44px; padding: 0 36px 0 12px; border-radius: 10px; background: var(--fill); cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: calc(100% - 19px) 19px, calc(100% - 14px) 19px; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.pr-select option:disabled { color: var(--ink-3); }
+
+.pr-err { color: var(--danger); font-size: .875rem; }
+.pr-err:empty { display: none; }
+.pr-del { justify-self: start; border: 0; background: none; color: var(--danger); font-size: .9375rem; padding: 8px 0 10px; cursor: pointer; }
+.pr-del:active { opacity: .45; }
+
+.pr-add {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; margin-top: 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--tint) 45%, transparent); border-radius: 16px; background: none;
+  color: var(--tint); font-size: 1.0625rem; font-weight: 600; cursor: pointer; transition: background-color 200ms ease-out, transform 160ms ease-out;
+}
+.pr-add span { font-size: 1.5rem; font-weight: 400; line-height: 1; margin-top: -2px; }
+.pr-add:hover:not(:disabled) { background: var(--select); }
+.pr-add:active:not(:disabled) { transform: scale(.99); transition-duration: 0ms; }
+.pr-add:disabled { opacity: .4; cursor: default; }
+.pr-foot { color: var(--ink-2); font-size: .875rem; text-align: center; margin-top: 10px; }
+.pr-foot:empty { display: none; }
+
+/* ---------- полоса «Сохранить»: появляется снизу, когда есть изменения */
+.pr-save {
+  position: absolute; z-index: 4; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); max-width: 560px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; padding: 8px 8px 8px 16px; border-radius: 16px;
+  background: var(--bar-material); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 0 0 1px var(--sep), 0 12px 32px rgba(23, 32, 42, .16);
+  transform: translateY(calc(100% + 24px)); opacity: 0; pointer-events: none;
+  transition: transform 360ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease-out;
+}
+.pr-save.on { transform: none; opacity: 1; pointer-events: auto; }
+.pr-save-text { font-size: .9375rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.pr-save.is-bad .pr-save-text { color: var(--danger); }
+.pr-discard { border: 0; background: none; color: var(--tint); font-size: 1rem; height: 44px; padding: 0 10px; border-radius: 10px; cursor: pointer; }
+.pr-discard:active { opacity: .45; }
+.pr-save-btn { width: auto; padding: 0 20px; }
+.toast.pr-up { bottom: calc(env(safe-area-inset-bottom) + 84px); }
+@media (max-width: 420px) { .pr-save-text { font-size: .8125rem; } .pr-save-btn { padding: 0 16px; } }
+
+@media (prefers-color-scheme: dark) {
+  .pr-car { background: #0B1017; box-shadow: inset 0 0 0 1px rgba(231, 236, 241, .08); }
+  .pr-card:focus-within { box-shadow: 0 0 0 1px var(--sep); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pane-prices, .pr-card, .pr-save, .pr-entry, .pr-add, .pr-chip { transition: opacity 200ms ease; }
+  .pane-prices { transform: none !important; }
+  .pane-prices.is-in { animation: fade-in 200ms ease-out; }
+  .pr-card.is-new { animation: fade-in 200ms ease-out; }
+  .pr-save { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pr-save { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
+}
+@media (prefers-contrast: more) {
+  .pr-card, .pr-entry { box-shadow: inset 0 0 0 1px var(--sep); }
+  .pr-text, .pr-f input, .pr-select { box-shadow: inset 0 0 0 1px var(--sep); }
+}

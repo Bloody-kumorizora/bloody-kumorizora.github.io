@@ -13,7 +13,8 @@ if (root) {
   });
   const toggle = (b) => {
     const on = b.getAttribute("aria-pressed") !== "true";
-    b.setAttribute("aria-pressed", String(on));
+    // одна и та же кнопка может стоять и поверх 3D, и в панели примерки: держим их в одном положении
+    for (const x of root.querySelectorAll(`[data-toggle="${b.dataset.toggle}"]`)) x.setAttribute("aria-pressed", String(on));
     fire("g:set", { name: b.dataset.toggle, value: on });
   };
   root.addEventListener("click", (e) => {
@@ -65,12 +66,12 @@ if (root) {
   if (!gl || (hero && navigator.connection?.saveData)) off();   // режим экономии трафика: 3 МБ на первом экране не грузим
   else if (hero) {
     // первый экран сначала показывает нарисованную машину, 3D догружается, когда страница уже открылась
-    const go = () => import("./car3d.js?v=5").catch((e) => { console.warn(e); off(); });
+    const go = () => import("./car3d.js?v=20").catch((e) => { console.warn(e); off(); });
     const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
     if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
   } else {
     let started = false;
-    const go = () => { if (started) return; started = true; import("./car3d.js?v=5").catch((e) => { console.warn(e); off(); }); };
+    const go = () => { if (started) return; started = true; import("./car3d.js?v=20").catch((e) => { console.warn(e); off(); }); };
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "700px 0px" });
       io.observe(root);

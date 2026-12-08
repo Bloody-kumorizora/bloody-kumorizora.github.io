@@ -280,11 +280,11 @@ marker.renderOrder = 10; marker.traverse((o) => (o.renderOrder = 10));
 // где зона на машине: доли габарита. x: 0 — зад, 1 — нос; y: 0 — пол, 1 — крыша; z: 0 — ближний к камере борт.
 // cam — откуда смотреть, смещение от метки в метрах
 const ZONES = {
-  engine: { at: [0.8, 0.62, 0.5], cam: [3.1, 2.2, -2.7] },
+  engine: { at: [0.77, 0.62, 0.5], cam: [3.1, 2.2, -2.7] },
   ac: { at: [0.98, 0.36, 0.5], cam: [3.4, 1.0, -1.9] },
   oil: { at: [0.76, 0.2, 0.5], cam: [2.9, 0.75, -3.0] },
   diag: { at: [0.6, 0.6, 0.5], cam: [2.4, 1.7, -3.0] },
-  gear: { at: [0.47, 0.18, 0.5], cam: [0.6, 1.1, -4.6] },
+  gear: { at: [0.815, 0.33, 0.3], cam: [2.2, 1.7, -3.1] },
   exhaust: { at: [0.05, 0.22, 0.5], cam: [-3.2, 1.0, -2.2] },
   elec: { at: [0.96, 0.48, 0.18], cam: [3.1, 0.9, -2.7] },
   glass: { at: [0.66, 0.74, 0.5], cam: [3.3, 1.9, -2.5] },
@@ -300,12 +300,159 @@ function zonePoint(z) {
   const s = carBox.getSize(new THREE.Vector3());
   return new THREE.Vector3(carBox.min.x + d.at[0] * s.x, carBox.min.y + d.at[1] * s.y, carBox.min.z + d.at[2] * s.z);
 }
+// ---------- узлы под кузовом: кузов становится полупрозрачным, внутри светится то, с чем работает сервис.
+// В модели нет мотора и коробки — узлы собраны из простых тел по габаритам машины, как в DopAvto «узлы услуг».
+let units = new THREE.Group(); units.visible = false;    // в группе машины, но в мировых осях (см. загрузку)
+const unitParts = {};                                     // зона → список групп
+const UNIT_OF = { engine: ["engine"], diag: ["engine", "elec"], oil: ["oil", "engine"], gear: ["gear"], susp: ["susp"], elec: ["elec"], exhaust: ["exhaust"], ac: ["ac"] };
+const unitMats = [];
+const steel = (color, rough = 0.32, metal = 0.9) => {
+  const m = new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: rough, envMapIntensity: 0.9, transparent: true, opacity: 0, emissive: new THREE.Color(KEY), emissiveIntensity: 0 });
+  return m;
+};
+// настоящие модели узлов (Sketchfab, CC BY 4.0, авторы — в подписи под машиной): мотор, коробка, генератор, амортизатор.
+// Если какая-то не загрузилась, на её месте остаётся узел из простых тел.
+function adoptPart(scene) {
+  const seen = new Map();
+  scene.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    const out = mats.map((m) => {
+      if (seen.has(m)) return seen.get(m);
+      const n = m.clone(); n.transparent = true; n.opacity = 0; n.envMapIntensity = 0.9;
+      n.emissive = new THREE.Color(KEY); n.emissiveIntensity = 0; n.side = THREE.FrontSide;
+      seen.set(m, n); return n;
+    });
+    o.material = Array.isArray(o.material) ? out : out[0];
+  });
+  return scene;
+}
+// копия модели, повёрнутая (rot) и уменьшенная так, чтобы её наибольший размер был size, с центром в at
+function fitPart(src, at, size, rot) {
+  const o = src.clone(true); if (rot) o.rotation.set(...rot); o.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(o), sz = bb.getSize(new THREE.Vector3());
+  o.position.sub(bb.getCenter(new THREE.Vector3()));
+  const w = new THREE.Group(); w.add(o); w.scale.setScalar(size / Math.max(sz.x, sz.y, sz.z)); w.position.copy(at);
+  return w;
+}
+// узлы собираются в группу U (по зонам — в parts); возвращает их материалы: им draw() меняет прозрачность и подсветку
+function buildUnits(real = {}, U = units, parts = unitParts) {
+  const s = carBox.getSize(new THREE.Vector3()), b = carBox.min;
+  const P = (x, y, z) => new THREE.Vector3(b.x + x * s.x, b.y + y * s.y, b.z + z * s.z);
+  const M = { block: steel("#5f666e", 0.42), dark: steel("#2b3036", 0.5, 0.6), cover: steel("#a3342c", 0.3, 0.5), bright: steel("#aeb4ba", 0.22),
+    copper: steel("#b8743f", 0.35), red: steel("#c0392b", 0.4, 0.2), black: steel("#15181b", 0.55, 0.2), spring: steel("#d9b13b", 0.3, 0.8) };
+  const add = (zoneKey, ...objs) => { const g = new THREE.Group(); g.userData.zone = zoneKey; objs.forEach((o) => g.add(o)); U.add(g); (parts[zoneKey] ||= []).push(g); return g; };
+  const mesh = (geo, mat, pos, rot) => { const m = new THREE.Mesh(geo, mat); m.position.copy(pos); if (rot) m.rotation.set(...rot); return m; };
+  const tube = (pts, r, mat) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, r, 10, false), mat);
+
+  // мотор: блок, клапанная крышка, катушки, впуск, шкив с ремнём
+  const e = P(0.78, 0.4, 0.5);
+  if (real.engine) add("engine", fitPart(real.engine, e.clone().add(new THREE.Vector3(0, 0.04, 0)), PART_FIT.engine.size, PART_FIT.engine.rot)).userData.real = true;
+  else { const eng = [mesh(new THREE.BoxGeometry(0.42, 0.26, 0.52), M.block, e),
+    mesh(new THREE.BoxGeometry(0.36, 0.07, 0.46), M.cover, e.clone().add(new THREE.Vector3(-0.02, 0.165, 0)))];
+  for (let i = 0; i < 4; i++) {
+    const z = -0.165 + i * 0.11;
+    eng.push(mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.07, 16), M.black, e.clone().add(new THREE.Vector3(-0.02, 0.23, z))));
+    eng.push(tube([e.clone().add(new THREE.Vector3(-0.19, 0.08, z)), e.clone().add(new THREE.Vector3(-0.3, 0.2, z * 0.7)), e.clone().add(new THREE.Vector3(-0.27, 0.3, 0))], 0.022, M.bright));
+  }
+  const pul = e.clone().add(new THREE.Vector3(0.06, -0.02, 0.29));
+  eng.push(mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.035, 32), M.bright, pul, [Math.PI / 2, 0, 0]));
+  eng.push(mesh(new THREE.TorusGeometry(0.11, 0.012, 8, 40), M.black, pul, [0, 0, 0]));
+  add("engine", ...eng); }
+
+  // коробка передач: колокол сцепления и картер сбоку от мотора, приводы к передним колёсам
+  // коробка — на ближнем к зрителю борту, иначе её заслоняет мотор
+  const g0 = e.clone().add(new THREE.Vector3(-0.02, -0.06, -0.36)), gc = g0.clone().add(new THREE.Vector3(0, -0.02, -0.17));
+  // настоящая коробка — за мотором по центру машины: у колеса её закрывает шина (колёса сквозь кузов не просвечивают)
+  const gReal = e.clone().add(new THREE.Vector3(-0.56, -0.06, 0));
+  const gear = real.gearbox ? [fitPart(real.gearbox, gReal, PART_FIT.gearbox.size, PART_FIT.gearbox.rot)] : [mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.14, 40), M.block, g0, [Math.PI / 2, 0, 0]),
+    mesh(new THREE.BoxGeometry(0.3, 0.22, 0.2), M.block, gc),
+    mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 20), M.bright, gc.clone().add(new THREE.Vector3(0.05, 0.14, 0))),
+    mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 10), M.bright, gc.clone().add(new THREE.Vector3(-0.08, 0.2, 0)), [0, 0, 0.5])];
+  if (!real.gearbox) for (let i = 0; i < 4; i++) gear.push(mesh(new THREE.BoxGeometry(0.31, 0.012, 0.012), M.dark, gc.clone().add(new THREE.Vector3(0, -0.07 + i * 0.045, -0.104))));
+  const fws = wheels.slice(0, 2).map((w) => w.g.getWorldPosition(new THREE.Vector3()));
+  if (!real.gearbox) for (const w of fws) gear.push(tube([g0.clone().add(new THREE.Vector3(0, -0.06, w.z < g0.z ? -0.08 : 0.26)), new THREE.Vector3(w.x, w.y, (w.z + g0.z) / 2), new THREE.Vector3(w.x, w.y, w.z + (w.z < 0 ? 0.1 : -0.1))], 0.025, M.bright));
+  add("gear", ...gear).userData.real = !!real.gearbox;
+  if (real.gearbox) { ZONES.gear.at = [(gReal.x - b.x) / s.x, (gReal.y + 0.06 - b.y) / s.y, (gReal.z - b.z) / s.z]; ZONES.gear.cam = [0.5, 1.25, -1.95]; }
+
+  // подвеска: у каждого колеса амортизатор, пружина и рычаг
+  for (const w of wheels) {
+    const c = w.g.getWorldPosition(new THREE.Vector3()), inward = c.z < 0 ? 1 : -1, top = c.y + 0.42;
+    const base = new THREE.Vector3(c.x, c.y + 0.02, c.z + inward * 0.2);
+    const helix = []; for (let i = 0; i <= 90; i++) { const t = i / 90, a = t * Math.PI * 2 * 6; helix.push(new THREE.Vector3(c.x + Math.cos(a) * 0.06, base.y + 0.1 + t * (top - base.y - 0.16), base.z + Math.sin(a) * 0.06)); }
+    const strut = real.coilover ? [fitPart(real.coilover, new THREE.Vector3(c.x, (top + base.y) / 2, base.z), (top - base.y) * 1.1, PART_FIT.coilover.rot)]
+      : [tube(helix, 0.011, M.spring), mesh(new THREE.CylinderGeometry(0.028, 0.028, top - base.y, 16), M.bright, new THREE.Vector3(c.x, (top + base.y) / 2, base.z))];
+    add("susp", ...strut,
+      mesh(new THREE.BoxGeometry(0.12, 0.03, 0.38), M.dark, new THREE.Vector3(c.x, c.y - 0.05, c.z + inward * 0.3))).userData.real = !!real.coilover;
+  }
+
+  // электрика: аккумулятор, генератор, стартер и провода
+  const bt = P(0.93, 0.46, 0.22);
+  const alt = e.clone().add(new THREE.Vector3(0.12, 0.05, 0.32)), st = g0.clone().add(new THREE.Vector3(0.12, -0.12, 0.05));
+  add("elec", mesh(new THREE.BoxGeometry(0.24, 0.17, 0.16), M.black, bt),
+    mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 12), M.red, bt.clone().add(new THREE.Vector3(0.07, 0.1, 0.04))),
+    mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 12), M.dark, bt.clone().add(new THREE.Vector3(-0.07, 0.1, 0.04))),
+    real.alternator ? fitPart(real.alternator, alt, PART_FIT.alternator.size, PART_FIT.alternator.rot) : mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.1, 24), M.bright, alt, [Math.PI / 2, 0, 0]),
+    mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.16, 20), M.block, st, [0, 0, Math.PI / 2]),
+    tube([bt.clone().add(new THREE.Vector3(0.07, 0.12, 0.04)), bt.clone().add(new THREE.Vector3(0.02, 0.2, 0.15)), alt.clone().add(new THREE.Vector3(0, 0.08, 0))], 0.009, M.red),
+    tube([bt.clone().add(new THREE.Vector3(0.07, 0.12, 0.04)), bt.clone().add(new THREE.Vector3(-0.1, 0.0, 0.2)), st.clone().add(new THREE.Vector3(0, 0.05, 0))], 0.009, M.copper));
+
+  // масло: поддон под мотором и фильтр
+  add("oil", mesh(new THREE.BoxGeometry(0.36, 0.08, 0.44), M.dark, e.clone().add(new THREE.Vector3(0, -0.18, 0))),
+    mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.11, 24), M.copper, e.clone().add(new THREE.Vector3(0.12, -0.1, -0.29)), [Math.PI / 2, 0, 0]));
+
+  // выхлоп: от мотора под днищем назад, глушитель у заднего бампера
+  const ex = [e.clone().add(new THREE.Vector3(-0.2, -0.1, -0.12)), P(0.66, 0.08, 0.45), P(0.4, 0.07, 0.5), P(0.14, 0.08, 0.5), P(0.03, 0.1, 0.38)];
+  add("exhaust", tube(ex, 0.03, M.bright), mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.42, 28), M.block, P(0.12, 0.1, 0.48), [0, 0, Math.PI / 2]));
+
+  // кондиционер: радиатор-конденсатор перед мотором, компрессор и трубки
+  const cd = P(0.96, 0.34, 0.5);
+  const fins = mesh(new THREE.BoxGeometry(0.03, 0.26, 0.9), M.block, cd);
+  const comp = e.clone().add(new THREE.Vector3(0.14, -0.1, -0.18));
+  add("ac", fins, mesh(new THREE.BoxGeometry(0.035, 0.28, 0.06), M.dark, cd.clone().add(new THREE.Vector3(0, 0, 0.47))),
+    mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 24), M.bright, comp, [Math.PI / 2, 0, 0]),
+    tube([cd.clone().add(new THREE.Vector3(-0.02, 0.1, 0.3)), comp.clone().add(new THREE.Vector3(0.05, 0.12, 0.1)), comp.clone().add(new THREE.Vector3(0, 0.06, 0))], 0.012, M.bright));
+
+  // узлы крупнее натуральной величины: на первом экране их должно быть хорошо видно сквозь кузов
+  const GROW = { engine: 1.15, gear: 1.25, elec: 1.25, oil: 1.15, ac: 1.2, susp: 1.15, exhaust: 1 };
+  for (const g of U.children) {
+    const k = GROW[g.userData.zone] || 1; if (k === 1 || g.userData.real) continue;   // настоящие модели уже нужного размера
+    const c = new THREE.Box3().setFromObject(g).getCenter(new THREE.Vector3());
+    for (const o of g.children) { o.position.sub(c).multiplyScalar(k).add(c); o.scale.multiplyScalar(k); }
+  }
+  const mats = new Set();
+  U.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.renderOrder = 2; o.userData.unit = true; [].concat(o.material).forEach((m) => mats.add(m)); } });
+  return [...mats];
+}
+// кузов на время показа узлов: все детали, кроме колёс и тормозов
+const shellMats = new Set();
+function collectShell() {
+  const wheelSet = new Set(); for (const w of wheels) w.g.traverse((o) => wheelSet.add(o));
+  model.traverse((o) => {
+    if (!o.isMesh || wheelSet.has(o) || /^(Brake|Disc|Rim1|Rim2|Tiretread|Tireside)$/.test(o.material?.name || "")) return;
+    const m = o.material; if (shellMats.has(m)) return;
+    m.userData.op = m.transparent ? m.opacity : 1; m.userData.tr = m.transparent; m.userData.dw = m.depthWrite;
+    shellMats.add(m);
+  });
+}
+function applyXray(x) {
+  shellMats.forEach((m) => {
+    const op = THREE.MathUtils.lerp(m.userData.op, Math.min(m.userData.op, 0.1), x);
+    const t = m.userData.tr || op < 0.999;
+    if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; }
+    m.opacity = op; m.depthWrite = x > 0.5 ? false : m.userData.dw;
+  });
+}
+const wantUnits = (z) => !!(state.xray && UNIT_OF[z] && UNIT_OF[z].some((k) => unitParts[k]));
+
 function setZone(z, user) {
   zone.name = z; zone.t = 0;
   if (!model) return;
   const p = zonePoint(z);
   marker.visible = !!p; if (p) marker.position.copy(p);
-  goal.lights = state.lights || z === "elec" ? 1 : 0;
+  goal.xray = wantUnits(z) ? 1 : 0;
+  units.children.forEach((g) => (g.visible = !!UNIT_OF[z]?.includes(g.userData.zone)));
+  goal.lights = state.lights ? 1 : 0;   // луч фар проходил сквозь аккумулятор — у электрики фары только по кнопке
   if (user && p) {
     root.classList.add("g-touched");
     view = "zone"; spinWheels = (z === "tire" || z === "susp") && !reduce;
@@ -329,8 +476,8 @@ const RIMS = {
   bronze: { color: "#8c6a3f", metalness: 1, roughness: 0.32, acc: "#2a2118" },
 };
 const TINT = { none: { color: "#3a4650", opacity: 0.32 }, light: { color: "#1c242b", opacity: 0.62 }, dark: { color: "#06080a", opacity: 0.9 } };
-const state = { color: null, finish: "metal", rims: "silver", calipers: null, tint: "none", doors: false, lights: false };
-const anim = { doors: 0, lights: 0 }, goal = { doors: 0, lights: 0 };
+const state = { color: null, finish: "metal", rims: "silver", calipers: null, tint: "none", doors: false, lights: false, xray: true };
+const anim = { doors: 0, lights: 0, xray: 0 }, goal = { doors: 0, lights: 0, xray: 0 };
 const fade = { from: new THREE.Color(), to: new THREE.Color(), t: 1 };
 
 function applyFinish() {
@@ -343,7 +490,7 @@ function applyRims() {
   rimAccentMats.forEach((m) => m.color.set(r.acc));
 }
 function applyCalipers() { brakeMats.forEach((m) => m.color.set(state.calipers)); }
-function applyTint() { const t = TINT[state.tint]; tintMats.forEach((m) => { m.color.set(t.color); m.opacity = t.opacity; }); }
+function applyTint() { const t = TINT[state.tint]; tintMats.forEach((m) => { m.color.set(t.color); m.opacity = t.opacity; m.userData.op = t.opacity; }); }
 function set(name, value) {
   if (!(name in state)) return;
   state[name] = value;
@@ -355,12 +502,40 @@ function set(name, value) {
   if (name === "tint") applyTint();
   if (name === "doors") goal.doors = value ? 1 : 0;
   if (name === "lights") goal.lights = value || zone.name === "elec" ? 1 : 0;
+  if (name === "xray") goal.xray = wantUnits(zone.name) ? 1 : 0;
   renderer.shadowMap.needsUpdate = true; invalidate();
 }
 
 // ---------- загрузка
 const loader = new GLTFLoader();
 const draco = new DRACOLoader(); draco.setDecoderPath(BASE + "draco/"); draco.preload(); loader.setDRACOLoader(draco);
+// поворот и наибольший размер (в метрах сцены) для каждой модели узла
+const PART_FIT = { engine: { size: 0.62, rot: [0, Math.PI / 2, 0] }, gearbox: { size: 0.8, rot: [0, 0, 0] }, alternator: { size: 0.17, rot: [0, 0, 0] }, coilover: { rot: [0, 0, 0] } };
+// Модели узлов (~1,2 МБ) грузим после машины: она появляется сразу, сначала с узлами из простых тел.
+// Новые узлы собираем в отдельной группе и готовим шейдеры заранее (compileAsync), потом подменяем —
+// без паузы и без мигания. Не загрузилась какая-то модель — остаётся простой узел.
+function loadParts() {
+  Promise.all(Object.keys(PART_FIT).map((n) => loader.loadAsync(BASE + "parts/" + n + ".glb?v=3")
+    .then((g) => [n, adoptPart(g.scene)], () => [n, null])))
+    .then(Object.fromEntries)
+    .then(async (real) => {
+      if (!Object.values(real).some(Boolean)) return;
+      const U = new THREE.Group(), parts = {}, mats = buildUnits(real, U, parts);
+      U.rotation.y = -Math.PI / 2;
+      try { if (renderer.compileAsync) await renderer.compileAsync(U, camera, scene); } catch (e) { /* соберётся при первом показе */ }
+      const old = units, oldMats = new Set(unitMats);
+      U.visible = old.visible;
+      U.children.forEach((g) => (g.visible = !!UNIT_OF[zone.name]?.includes(g.userData.zone)));
+      mats.forEach((m) => { m.opacity = anim.xray; m.emissiveIntensity = 0; });
+      car.remove(old); car.add(U); units = U;
+      for (const k in unitParts) delete unitParts[k];
+      Object.assign(unitParts, parts);
+      unitMats.length = 0; unitMats.push(...mats);
+      old.traverse((o) => { if (o.isMesh) o.geometry.dispose(); });
+      oldMats.forEach((m) => { if (!mats.includes(m)) m.dispose(); });
+    })
+    .catch((e) => console.warn(e));
+}
 loader.load(MODEL_URL, async (gltf) => {
   model = gltf.scene; car.add(model);
   model.traverse((o) => { if (o.name) N[o.name] = o; });
@@ -395,14 +570,23 @@ loader.load(MODEL_URL, async (gltf) => {
   buildBeams();
   carBox = new THREE.Box3().setFromObject(model);
   if (fw) frontWheel = fw.clone();
+  if (HERO) {
+    unitMats.push(...buildUnits()); units.rotation.y = -Math.PI / 2; car.add(units);   // в группе машины едут при въезде и качаются вместе с ней
+    for (const el of root.querySelectorAll("[data-toggle]")) state[el.dataset.toggle] = el.getAttribute("aria-pressed") === "true";
+  }
   // начальные значения — из отмеченных кнопок
   for (const el of root.querySelectorAll("[data-opt]:checked")) state[el.name.slice(2)] = el.value;
   paintMats.forEach((m) => m.color.set(state.color)); fade.to.set(state.color);
   applyFinish(); applyRims(); applyCalipers(); applyTint();
+  if (HERO) collectShell();
   // все варианты шейдеров собираем сейчас, на экране загрузки: иначе первое нажатие — заметная пауза на телефоне
-  beams.forEach((b) => (b.visible = true)); renderer.compile(scene, camera); beams.forEach((b) => (b.visible = false));
+  // и прозрачный кузов с узлами тоже: первое нажатие на услугу без паузы
+  beams.forEach((b) => (b.visible = true)); units.visible = true; applyXray(1);
+  renderer.compile(scene, camera);
+  beams.forEach((b) => (b.visible = false)); units.visible = false; applyXray(0);
   loading.remove();
   root.classList.add("g-ready");
+  if (HERO) loadParts();
   if (!reduce) { intro.wait = true; car.position.x = -INTRO_DIST; camera.position.set(3.6, 1.0, -5.4); }
   else arrived = true;
   resize();
@@ -417,7 +601,7 @@ loader.load(MODEL_URL, async (gltf) => {
 }, (e) => fail(e));
 
 // ---------- камера: облёт по дуге к выбранному виду
-let camGoal = null, dragging = false, spinWheels = false;
+let camGoal = null, dragging = false, spinWheels = false, xrayShown = 0, arrivedAt = 0;
 const sA = new THREE.Spherical(), sB = new THREE.Spherical(), tmpV = new THREE.Vector3();
 function fit(v) {   // узкий кадр (телефон) — отъезжаем, чтобы машина целиком влезла по ширине
   const pos = new THREE.Vector3(...v.pos), target = new THREE.Vector3(...v.target);
@@ -441,14 +625,29 @@ controls.addEventListener("start", () => { camGoal = null; dragging = true; });
 controls.addEventListener("end", () => { dragging = false; });
 // клик по двери — открыть или закрыть
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+const want = (zs) => root.dispatchEvent(new CustomEvent("g:want", { detail: zs }));   // stage.js выберет первую услугу, у которой есть кнопка
 renderer.domElement.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; });
 renderer.domElement.addEventListener("pointerup", (e) => {
   if (!down || !model || !arrived || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
   const r = renderer.domElement.getBoundingClientRect();
   ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
+  // сначала узлы под прозрачным кузовом, потом сам кузов
+  const hu = units.visible ? ray.intersectObject(units, true).find((x) => x.object.parent.visible) : null;
+  if (hu) return want([hu.object.parent.userData.zone]);
   const h = ray.intersectObject(model, true).find((x) => x.object.visible);
-  if (h && /^BodyDoor/.test(partName(h.object))) root.dispatchEvent(new CustomEvent("g:toggle", { detail: "doors" }));
+  if (!h) return;
+  const name = partName(h.object);
+  if (/^BodyDoor/.test(name)) return root.dispatchEvent(new CustomEvent("g:toggle", { detail: "doors" }));
+  if (!HERO || !carBox) return;
+  // куда нажали на машине → какая услуга: колесо, капот и нос, днище и зад, стёкла, бока
+  const s = carBox.getSize(new THREE.Vector3()), fxp = (h.point.x - car.position.x - carBox.min.x) / s.x, fyp = (h.point.y - carBox.min.y) / s.y;
+  if (/^Wheel/.test(name) || wheels.some((w) => { let o = h.object; while (o) { if (o === w.g) return true; o = o.parent; } return false; })) return want(["susp", "tire", "gear"]);
+  if (h.object.material?.name === "Glass") return want(["glass", "body"]);
+  if (fxp > 0.68) return want(fyp > 0.32 ? ["engine", "diag", "oil", "ac", "elec"] : ["ac", "oil", "engine", "elec"]);
+  if (fxp < 0.2) return want(["exhaust", "body"]);
+  if (fyp < 0.3) return want(["gear", "exhaust", "susp", "oil"]);
+  want(["body", "diag"]);
 });
 
 // связь с кнопками раздела (их ведёт boot.js)
@@ -495,10 +694,23 @@ function draw() {
     d.quaternion.copy(u.restQ).premultiply(qA.setFromAxisAngle(u.axisZ, -0.14 * u.side * Math.sin(a * Math.PI / 2))).premultiply(qB.setFromAxisAngle(u.axisX, 1.22 * a));
   }
   fx.position.x = car.position.x;
+  // узлы показываем, когда машина встала: сначала посетитель видит её целиком, потом кузов «просвечивает»
+  if (arrived && !arrivedAt) arrivedAt = performance.now();
+  goal.xray = wantUnits(zone.name) && arrived && (performance.now() - arrivedAt > 1200 || root.classList.contains("g-touched")) ? 1 : 0;
+  if (anim.xray > 0 || xrayShown > 0) {
+    applyXray(anim.xray); xrayShown = anim.xray;
+    units.visible = anim.xray > 0.01;
+    const pulse = 0.05 + 0.05 * Math.sin(zone.t * 3);   // лёгкое дыхание подсветки: металл должен читаться как металл
+    unitMats.forEach((m) => { m.opacity = anim.xray; m.emissiveIntensity = pulse * anim.xray; });
+    if (anim.xray > 0 && anim.xray < 1) renderer.shadowMap.needsUpdate = true;
+  }
   if (marker.visible) {
     zone.t += dt; const ph = (zone.t % 1.6) / 1.6;
     ring.scale.setScalar(0.14 + ph * 0.5); ring.material.opacity = 0.9 * (1 - ph);
-    glow.material.opacity = 0.75 + 0.25 * Math.sin(zone.t * 4); moving = true;
+    // когда узел виден сквозь кузов, метка не должна его засвечивать: остаётся тонкое кольцо
+    const quiet = 1 - 0.85 * anim.xray;
+    glow.material.opacity = (0.75 + 0.25 * Math.sin(zone.t * 4)) * quiet; core.material.opacity = quiet;
+    ring.material.opacity *= 0.6 + 0.4 * quiet; moving = true;
   }
   if (zone.name === "susp" && arrived && !reduce) {   // подвеска: машину покачивает, как на стенде
     const k = zone.t % 2.4; car.rotation.x = 0.022 * Math.sin(k * 7) * Math.exp(-k * 1.6); moving = true;
@@ -515,6 +727,33 @@ function draw() {
   if (!(dirty > 0 || moving || camGoal || dragging || camMoved || controls.autoRotate)) return;
   if (dirty > 0) dirty--;
   renderer.render(scene, camera);
+  placeTag();
+  tune();
+}
+// подпись у метки: название услуги и цена, в HTML поверх 3D (текст ставит stage.js)
+const tag = document.getElementById("svTag"), tagV = new THREE.Vector3();
+let tagOn = false;
+function placeTag() {
+  if (!tag) return;
+  const show = marker.visible && arrived && !!tag.textContent.trim();
+  if (show) {
+    marker.getWorldPosition(tagV).project(camera);
+    const w = box.clientWidth, h = box.clientHeight, x = (tagV.x * 0.5 + 0.5) * w, y = (-tagV.y * 0.5 + 0.5) * h;
+    const inside = tagV.z < 1 && x > 40 && x < w - 40 && y > 30 && y < h - 20;
+    tag.style.transform = `translate3d(${Math.round(Math.min(Math.max(x, 90), w - 90))}px, ${Math.round(y)}px, 0)`;
+    if (inside !== tagOn) { tagOn = inside; tag.classList.toggle("on", inside); }
+  } else if (tagOn) { tagOn = false; tag.classList.remove("on"); }
+}
+// плавность важнее резкости: если кадры не успевают, снижаем разрешение картинки; запас есть — возвращаем
+const PR_MAX = pixelRatio, perf = { last: 0, sum: 0, n: 0 };
+function tune() {
+  const now = performance.now(), d = now - perf.last; perf.last = now;
+  if (d > 100 || document.hidden) return;   // после паузы в отрисовке интервал не показателен
+  perf.sum += d; perf.n++;
+  if (perf.n < 45) return;
+  const avg = perf.sum / perf.n; perf.sum = perf.n = 0;
+  const next = avg > 24 ? Math.max(1, pixelRatio - 0.25) : avg < 12 ? Math.min(PR_MAX, pixelRatio + 0.25) : pixelRatio;
+  if (next !== pixelRatio) { pixelRatio = next; renderer.setPixelRatio(pixelRatio); resize(); }
 }
 function frame() { if (!running) return; requestAnimationFrame(frame); if (visible) draw(); }
 function begin() {
@@ -530,4 +769,5 @@ function resize() {
 }
 new ResizeObserver(resize).observe(box);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { invalidate(); if (model) begin(); } }, { threshold: 0.15 }).observe(box);
-window.__garage = () => ({ car, intro, zone, marker, fx, beams, anim, N, model, state, camera, controls, renderer, scene, paintMats, tintMats, VIEWS });
+// отладочный доступ — только на локальной машине разработчика, на сайте внутренности сцены не видны
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__garage = () => ({ units, unitParts, shellMats, pixelRatio, car, intro, zone, marker, fx, beams, anim, N, model, state, camera, controls, renderer, scene, paintMats, tintMats, VIEWS });
