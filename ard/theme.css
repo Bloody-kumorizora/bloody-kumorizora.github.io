@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «сигнальный», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #B8430F; --key-hi: #F5B27A; --key-dark: #933409; --key-rgb: 184 67 15;
+  --alloy: #ECE8E3; --alloy-hi: #F7F5F2; --iron: #2A2622; --iron-2: #36312C;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 6px; --r-lg: 10px;
+}

@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «олива», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #4F6B1A; --key-hi: #C3DE7A; --key-dark: #3E5514; --key-rgb: 79 107 26;
+  --alloy: #E6E9E1; --alloy-hi: #F4F6F0; --iron: #20241C; --iron-2: #2B3026;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 6px; --r-lg: 10px;
+}

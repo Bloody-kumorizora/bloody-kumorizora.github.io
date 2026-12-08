@@ -67,3 +67,20 @@
   .sv-car .zone { transition: none; }
 }
 .sv-car .floor { fill: #000; opacity: .32; filter: blur(8px); }
+
+/* общие линии зон: двигатель, подвеска, масло, диагностика, коробка, выхлоп, электрика, стёкла */
+.sv-car .zone .ln { fill: none; stroke: var(--key-hi); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sv-car .zone .fl { fill: var(--key-hi); stroke: none; }
+.sv-car .zone .dash { stroke-dasharray: 6 8; animation: sv-flow 1.2s linear infinite; }
+.sv-car .zone .pulse { stroke-dasharray: 6 8; animation: sv-flow 1.6s linear infinite; }
+.sv-car .zone .drip { animation: sv-drip 1.8s ease-in infinite; }
+.sv-car .zone .glow { opacity: .35; }
+.sv-car .zone .tint { opacity: .55; }
+.sv-car .zone .puff { animation: sv-puff 2.4s ease-out infinite; }
+.sv-car .zone .puff2 { animation: sv-puff 2.4s ease-out .8s infinite; }
+@keyframes sv-drip { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+@keyframes sv-puff { 0% { opacity: .9; transform: translateX(0); } 100% { opacity: 0; transform: translateX(-14px); } }
+@media (prefers-reduced-motion: reduce) { .sv-car .zone :is(.dash, .pulse, .drip, .puff, .puff2) { animation: none; } }
+
+/* Заголовок: колонка уже, чем в шаблоне, а в заголовке три услуги. :where — чтобы правило из theme.css (Unbounded) оставалось главным. */
+:where(.sv-hero) h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; letter-spacing: -.03em; overflow-wrap: break-word; }

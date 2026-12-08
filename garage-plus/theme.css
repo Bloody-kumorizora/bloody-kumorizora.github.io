@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «бордо», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #9B2335; --key-hi: #F2A2AE; --key-dark: #7C1A2A; --key-rgb: 155 35 53;
+  --alloy: #EAE5E5; --alloy-hi: #F6F3F3; --iron: #2A2224; --iron-2: #362C2F;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 14px; --r-lg: 24px;
+}

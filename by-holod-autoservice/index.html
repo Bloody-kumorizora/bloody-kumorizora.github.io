@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru" data-site="by-holod-autoservice">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>By Holod autoservice — автосервис в Астрахани</title>
+<meta name="description" content="By Holod autoservice, Астрахань, Бакинская улица, 79. Ходовая и подвеска, компьютерная диагностика, дизельные двигатели, замена масла и фильтров. Сначала смотрим машину и называем цену, потом чиним.">
+<meta name="theme-color" content="#E6E6E6">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/a/fonts/fonts.css">
+<link rel="stylesheet" href="/a/style.css?v=5">
+<link rel="stylesheet" href="/a/stage.css?v=1">
+<link rel="stylesheet" href="theme.css?v=ac3bd7a1">
+<script src="/a/anim-init.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" aria-label="By Holod autoservice, на главную"><img src="logo.svg" alt="" width="36" height="36"><span>By Holod autoservice</span></a>
+    <nav aria-label="Разделы">
+      <a href="#svc">Услуги</a>
+      <a href="#how">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="top-call" href="tel:+79996002888">+7 999 600-28-88</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="hero sv-hero" aria-labelledby="heroH">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="where">Астрахань, Бакинская улица, 79</p>
+        <h1 id="heroH">Ходовая, диагностика, дизели</h1>
+        <p class="sub">Ходовая и&nbsp;подвеска, компьютерная диагностика, дизельные двигатели, замена масла и&nbsp;фильтров. Сначала смотрим машину и&nbsp;называем цену, потом чиним.</p>
+        <dl class="sv-facts">
+          <div><dt>Часы</dt><dd><span class="nw">пн–сб 9:00–18:00, вс выходной</span></dd></div>
+          <div><dt>Цена</dt><dd>до&nbsp;начала ремонта</dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn btn-key" href="tel:+79996002888">Позвонить</a>
+          <a class="btn btn-line" href="#book">Записаться</a>
+        </div>
+      </div>
+
+      <div class="sv-car" id="svBox">
+        <svg viewBox="40 60 760 260" aria-hidden="true" focusable="false">
+          <ellipse class="floor" cx="410" cy="298" rx="360" ry="20"/>
+          <path class="shell" d="M78 262 L74 214 Q76 186 108 178 L228 160 Q282 112 340 100 L500 96 Q552 98 598 146 L724 166 Q764 174 770 210 L772 262 L668 262 A58 58 0 0 0 556 262 L266 262 A58 58 0 0 0 154 262 Z"/>
+          <path class="glass" d="M252 160 Q296 118 344 110 L420 108 L420 160 Z"/>
+          <path class="glass" d="M432 108 L498 108 Q540 112 578 156 L432 160 Z"/>
+          <path class="seam" d="M426 106 L426 258 M300 166 L300 250 M590 156 Q600 210 590 258 M732 186 L768 192 M440 186 L468 186 M320 190 L344 190"/>
+          <circle class="tire" cx="210" cy="248" r="46"/><circle class="rim" cx="210" cy="248" r="26"/>
+          <circle class="tire" cx="612" cy="248" r="46"/><circle class="rim" cx="612" cy="248" r="26"/>
+          <g class="zone z-susp" data-z="susp"><path class="ln" d="M600 166 l24 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4 M198 170 l24 6 l-24 6 l24 6 l-24 6 l24 6 l-12 4"/><circle class="ln" cx="612" cy="248" r="54"/><circle class="ln" cx="210" cy="248" r="54"/></g>
+          <g class="zone z-diag" data-z="diag"><rect class="ln" x="482" y="196" width="22" height="12" rx="3"/><path class="ln pulse" d="M330 136 h40 l8 -14 l10 28 l8 -14 h40"/><path class="ln dash" d="M493 196 L493 160 L440 140"/></g>
+          <g class="zone z-engine" data-z="engine"><rect class="ln" x="636" y="174" width="96" height="58" rx="6"/><path class="ln" d="M652 174 v-12 M676 174 v-12 M700 174 v-12 M646 196 h76 M646 212 h76"/><path class="ln pulse" d="M600 150 Q690 156 724 166"/></g>
+        </svg>
+          <div class="sv-pick" role="group" aria-label="Что нужно сделать">
+            <button type="button" data-z="susp" data-text="Стуки и люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники." aria-pressed="false">Ходовая</button>
+            <button type="button" data-z="diag" data-text="Считываем ошибки, смотрим датчики и объясняем, что сломалось." aria-pressed="false">Диагностика</button>
+            <button type="button" data-z="engine" data-text="Плохо заводится, дымит, теряет тягу: ищем причину и чиним." aria-pressed="false">Дизель</button>
+          </div>
+          <p class="sv-what" id="svWhat" aria-live="polite"></p>
+        </div>
+    </div>
+  </section>
+
+  <section class="svc" id="svc" aria-labelledby="svcH">
+    <div class="wrap">
+      <h2 id="svcH">Что делаем и&nbsp;сколько стоит</h2>
+      <p class="lead">Точную сумму называем после осмотра, до&nbsp;начала работ.</p>
+      <ul class="svc-rows">
+        <li><h3>Ходовая и&nbsp;подвеска</h3><p>Стуки и&nbsp;люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники.</p><span class="price">после осмотра</span></li>
+        <li><h3>Компьютерная диагностика</h3><p>Считываем ошибки, смотрим датчики и&nbsp;объясняем, что сломалось.</p><span class="price">после осмотра</span></li>
+        <li><h3>Дизельные двигатели</h3><p>Плохо заводится, дымит, теряет тягу: ищем причину и&nbsp;чиним.</p><span class="price">после осмотра</span></li>
+        <li><h3>Замена масла и&nbsp;фильтров</h3><p>Масло в&nbsp;двигателе, масляный и&nbsp;воздушный фильтры, технические жидкости.</p><span class="price">после осмотра</span></li>
+        <li><h3>Ремонт двигателя</h3><p>Троит, плавают обороты, течёт масло, ремень или цепь ГРМ, капремонт.</p><span class="price">после осмотра</span></li>
+        <li><h3>Инжектор и&nbsp;топливная система</h3><p>Проверка и&nbsp;чистка форсунок, топливный насос.</p><span class="price">после осмотра</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="how" id="how" aria-labelledby="howH">
+    <div class="wrap">
+      <h2 id="howH">Как работаем</h2>
+      <ol class="steps">
+        <li><h3>Договариваемся о&nbsp;дне</h3><p>Звоните или пишете в&nbsp;WhatsApp, договариваемся, когда привезти машину.</p></li>
+        <li><h3>Ищем причину</h3><p>Смотрим машину, показываем, где проблема и&nbsp;что с&nbsp;ней делать.</p></li>
+        <li><h3>Согласуем цену и&nbsp;срок</h3><p>Называем сумму до&nbsp;ремонта. Без вашего согласия лишнего не&nbsp;делаем.</p></li>
+        <li><h3>Отдаём машину</h3><p>Рассказываем, что сделали и&nbsp;какие детали поменяли.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="bookH">
+    <div class="wrap book-in">
+      <div class="book-copy">
+        <h2 id="bookH">Записаться</h2>
+        <p>Оставьте телефон и&nbsp;пару слов о&nbsp;машине. Перезвоним в&nbsp;рабочее время и&nbsp;договоримся о&nbsp;дне.</p>
+        <p class="or">Быстрее всего&nbsp;— позвонить: <a href="tel:+79996002888">+7&nbsp;999&nbsp;600-28-88</a></p>
+      </div>
+      <div class="form-box" id="formBox">
+        <form id="askForm" novalidate>
+          <div class="row2">
+            <label>Марка и модель<input id="fCar" name="car" autocomplete="off" maxlength="80" placeholder="Например, Kia Rio"></label>
+            <label>Год<input id="fYear" name="year" inputmode="numeric" maxlength="4" placeholder="2016"></label>
+          </div>
+          <fieldset>
+            <legend>Что нужно</legend>
+            <div class="pick" id="fPick">
+              <button type="button" aria-pressed="false">Ходовая</button>
+              <button type="button" aria-pressed="false">Диагностика</button>
+              <button type="button" aria-pressed="false">Дизель</button>
+              <button type="button" aria-pressed="false">Замена масла</button>
+              <button type="button" aria-pressed="false">Двигатель</button>
+              <button type="button" aria-pressed="false">Инжектор</button>
+              <button type="button" aria-pressed="false">Другое</button>
+            </div>
+          </fieldset>
+          <label><span class="lbl">Что происходит с&nbsp;машиной <span class="opt">необязательно</span></span><textarea id="fNote" name="note" maxlength="500" placeholder="Например, стучит спереди на кочках, тянет вправо"></textarea></label>
+          <div class="row2">
+            <label>Имя<input id="fName" name="name" autocomplete="given-name" maxlength="60"></label>
+            <label>Телефон<input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+7"></label>
+          </div>
+          <input class="hp" id="fHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" id="fConsent"> <span>Согласен на&nbsp;обработку имени и&nbsp;телефона, чтобы со&nbsp;мной связались по&nbsp;заявке. <a href="privacy.html" target="_blank">Политика</a></span></label>
+          <p class="err" id="fErr" role="alert"></p>
+          <button class="btn btn-key" type="submit" id="fSend">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts" aria-labelledby="contactsH">
+    <div class="wrap">
+      <h2 id="contactsH">Как нас найти</h2>
+      <div class="contacts-in">
+        <div class="addr">
+          <p class="street">Бакинская улица, 79</p>
+          <p>Астрахань</p>
+          <a class="map" href="https://2gis.ru/firm/70000001103841963" target="_blank" rel="noopener">Открыть в&nbsp;2ГИС</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Часы</dt><dd><span class="nw">пн–сб 9:00–18:00, вс выходной</span></dd></div>
+          <div><dt>Телефон</dt><dd><a href="tel:+79996002888">+7 999 600-28-88</a></dd></div>
+          <div><dt>Написать</dt><dd><a href="https://wa.me/79996002888" target="_blank" rel="noopener">WhatsApp</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>By Holod autoservice, автосервис. Астрахань</span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="kabinet/" rel="nofollow">Вход для владельца</a>
+  </div>
+</footer>
+
+<script src="/a/lead.js?v=2"></script>
+<script src="/a/page.js?v=5"></script>
+<script src="/a/stage.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* Оформление сайта: палитра «тосол», заголовки unbounded. Сгенерировано tools/build.py. */
+:root {
+  --key: #0E6B6B; --key-hi: #6FD6CF; --key-dark: #0A5555; --key-rgb: 14 107 107;
+  --alloy: #E2E8E8; --alloy-hi: #F1F5F5; --iron: #1E2829; --iron-2: #293435;
+  --display: "Unbounded", "Golos Text", sans-serif;
+  --r: 6px; --r-lg: 10px;
+}
+h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(86vw / 14.40)); letter-spacing: -.02em; line-height: 1.06; overflow-wrap: break-word; }
+@media (min-width: 861px) { h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(min(35vw, 470px) / 14.40)); } }
+h2 { letter-spacing: -.015em; }

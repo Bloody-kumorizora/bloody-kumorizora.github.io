@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «асфальт», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #3A4450; --key-hi: #F2C94C; --key-dark: #2C343D; --key-rgb: 58 68 80;
+  --alloy: #E5E6E4; --alloy-hi: #F3F3F1; --iron: #1F2226; --iron-2: #2A2E33;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 14px; --r-lg: 24px;
+}

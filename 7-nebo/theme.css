@@ -1,0 +1,10 @@
+/* Оформление сайта: палитра «сигнальный», заголовки unbounded. Сгенерировано tools/build.py. */
+:root {
+  --key: #B8430F; --key-hi: #F5B27A; --key-dark: #933409; --key-rgb: 184 67 15;
+  --alloy: #ECE8E3; --alloy-hi: #F7F5F2; --iron: #2A2622; --iron-2: #36312C;
+  --display: "Unbounded", "Golos Text", sans-serif;
+  --r: 14px; --r-lg: 24px;
+}
+h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(86vw / 9.90)); letter-spacing: -.02em; line-height: 1.06; overflow-wrap: break-word; }
+@media (min-width: 861px) { h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(min(35vw, 470px) / 9.90)); } }
+h2 { letter-spacing: -.015em; }

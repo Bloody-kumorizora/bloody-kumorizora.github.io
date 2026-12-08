@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «морская», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #1F5F8B; --key-hi: #8CC4E8; --key-dark: #184C70; --key-rgb: 31 95 139;
+  --alloy: #E1E7EC; --alloy-hi: #F0F4F7; --iron: #1B2530; --iron-2: #26313D;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 6px; --r-lg: 10px;
+}

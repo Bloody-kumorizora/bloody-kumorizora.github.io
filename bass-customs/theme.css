@@ -1,0 +1,7 @@
+/* Оформление сайта: палитра «тосол», заголовки golos. Сгенерировано tools/build.py. */
+:root {
+  --key: #0E6B6B; --key-hi: #6FD6CF; --key-dark: #0A5555; --key-rgb: 14 107 107;
+  --alloy: #E2E8E8; --alloy-hi: #F1F5F5; --iron: #1E2829; --iron-2: #293435;
+  --display: "Golos Text", system-ui, sans-serif;
+  --r: 14px; --r-lg: 24px;
+}

@@ -1,0 +1,10 @@
+/* Оформление сайта: палитра «синька», заголовки unbounded. Сгенерировано tools/build.py. */
+:root {
+  --key: #2A4BA8; --key-hi: #9DB0F0; --key-dark: #213D8C; --key-rgb: 42 75 168;
+  --alloy: #E4E7EA; --alloy-hi: #F3F4F5; --iron: #23282E; --iron-2: #2E343B;
+  --display: "Unbounded", "Golos Text", sans-serif;
+  --r: 14px; --r-lg: 24px;
+}
+h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(86vw / 9.90)); letter-spacing: -.02em; line-height: 1.06; overflow-wrap: break-word; }
+@media (min-width: 861px) { h1 { font-size: min(clamp(1.9rem, 4.4vw, 3.5rem), calc(min(35vw, 470px) / 9.90)); } }
+h2 { letter-spacing: -.015em; }
