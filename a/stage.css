@@ -1,0 +1,69 @@
+/* Первый экран «машина по зонам» (tools/build.py → stage_hero). Тёмный, как бокс под лампами;
+   на машине подсвечивается то, что делает сервис. Цвета — из theme.css сайта. */
+.sv-hero { background: radial-gradient(120% 90% at 72% 40%, var(--iron-2) 0%, var(--iron) 62%); color: var(--on-iron); padding-bottom: clamp(48px, 7vw, 88px); }
+.sv-hero .hero-in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+[data-flip] .sv-hero .hero-copy { order: 0; }
+.sv-hero .where, .sv-hero .sub { color: var(--on-iron-2); }
+.sv-hero .btn-key { background: var(--key-hi); color: var(--iron); }
+.sv-hero .btn-key:hover { background: var(--on-iron); }
+.sv-hero .btn-line { box-shadow: inset 0 0 0 1.5px rgba(233, 236, 239, .4); color: var(--on-iron); }
+.sv-hero .btn-line:hover { background: rgba(233, 236, 239, .08); }
+.sv-hero :focus-visible { outline-color: var(--key-hi); }
+
+.sv-facts { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 26px 0 0; padding-top: 22px; border-top: 1px solid var(--line-iron); max-width: 34em; }
+.sv-facts div { display: grid; gap: 2px; }
+.sv-facts dt { color: var(--on-iron-2); font-size: .8125rem; }
+.sv-facts dd { margin: 0; font-weight: 600; }
+.sv-facts .star { color: var(--key-hi); }
+.sv-facts a { color: inherit; text-decoration: none; }
+.sv-facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.sv-car { margin: 0; }
+.sv-car svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sv-car .shell { fill: var(--iron-2); stroke: rgba(233, 236, 239, .38); stroke-width: 1.5; }
+.sv-car .glass { fill: var(--iron); stroke: rgba(233, 236, 239, .3); stroke-width: 1.2; }
+.sv-car .seam { fill: none; stroke: rgba(233, 236, 239, .2); stroke-width: 1.2; }
+.sv-car .tire { fill: #121410; stroke: rgba(233, 236, 239, .25); stroke-width: 2; }
+.sv-car .rim { fill: var(--iron-2); stroke: rgba(233, 236, 239, .45); stroke-width: 1.5; }
+.sv-car .zone { opacity: 0; transition: opacity .35s ease; }
+.sv-car .zone.on { opacity: 1; }
+.z-body .paint { fill: var(--key-hi); }
+.z-body .mask { fill: none; stroke: var(--on-iron); stroke-width: 1.2; stroke-dasharray: 5 5; opacity: .7; }
+.z-ac path { stroke: #8FD3F0; fill: none; stroke-width: 2; stroke-linecap: round; }
+.z-ac .flow { stroke-dasharray: 6 10; animation: sv-flow 1.2s linear infinite; }
+.z-tire circle { fill: none; stroke: var(--key-hi); stroke-width: 3; }
+.z-tire .tread { stroke-width: 6; stroke-dasharray: 4 8; opacity: .6; }
+.z-tire .spin { transform-box: view-box; transform-origin: 612px 248px; animation: sv-spin 3s linear infinite; }
+@keyframes sv-flow { to { stroke-dashoffset: -32; } }
+@keyframes sv-spin { to { transform: rotate(360deg); } }
+
+.sv-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sv-pick button {
+  font: 600 .9375rem/1 "Golos Text", system-ui, sans-serif; color: var(--on-iron-2); background: transparent;
+  border: 1px solid var(--line-iron); border-radius: 999px; padding: 12px 16px; min-height: 44px; cursor: pointer;
+  transition: background-color .15s, color .15s, transform .1s ease-out;
+}
+.sv-pick button:hover { color: var(--on-iron); }
+.sv-pick button:active { transform: scale(.97); }
+.sv-pick button[aria-pressed="true"] { background: var(--on-iron); color: var(--iron); border-color: var(--on-iron); }
+.sv-what { min-height: 3.2em; margin-top: 14px; color: var(--on-iron-2); font-size: .9688rem; max-width: 36em; text-wrap: pretty; }
+.sv-what b { color: var(--on-iron); font-weight: 600; }
+
+/* что делаем — сразу после первого экрана */
+.svc { padding: clamp(64px, 9vw, 112px) 0 clamp(24px, 4vw, 40px); }
+.svc .lead { margin-top: 12px; color: var(--ink-2); max-width: 34em; }
+.svc-rows { list-style: none; margin: clamp(32px, 5vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.svc-rows li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.svc-rows h3 { font-size: 1.25rem; letter-spacing: -.015em; line-height: 1.25; }
+.svc-rows p { color: var(--ink-2); }
+.svc-rows .price { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 860px) {
+  .sv-hero .hero-in { grid-template-columns: 1fr; }
+  .svc-rows li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .z-ac .flow, .z-tire .spin { animation: none; }
+  .sv-car .zone { transition: none; }
+}
+.sv-car .floor { fill: #000; opacity: .32; filter: blur(8px); }

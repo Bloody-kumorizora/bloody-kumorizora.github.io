@@ -6,13 +6,14 @@
 <script src="/a/demo-api.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30 регион — автосервис в Астрахани</title>
-<meta name="description" content="30 регион, Астрахань, Звёздная улица, 61Б. Кузовной ремонт, заправка и ремонт кондиционеров, шиномонтаж.">
+<meta name="description" content="30 регион, Астрахань, Звёздная улица, 61Б. Кузовщик-маляр, автоэлектрик и слесари в одном боксе. Сначала смотрим машину и называем цену, потом чиним.">
 <meta name="theme-color" content="#E6E9E1">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
 <link rel="stylesheet" href="/a/style.css?v=5">
 <link rel="stylesheet" href="/a/car/garage.css?v=3">
+<link rel="stylesheet" href="/a/stage.css?v=1">
 <link rel="stylesheet" href="theme.css?v=7e46a916">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -23,6 +24,7 @@
   <div class="wrap top-in">
     <a class="brand" href="#main" aria-label="30 регион, на главную"><img src="logo.svg" alt="" width="36" height="36"><span>30 регион</span></a>
     <nav aria-label="Разделы">
+      <a href="#svc">Услуги</a>
       <a href="#how">Как работаем</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -32,75 +34,56 @@
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="heroH">
+  <section class="hero sv-hero" aria-labelledby="heroH">
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="where">Астрахань, Звёздная улица, 61Б</p>
         <h1 id="heroH">Кузов, кондиционеры, шиномонтаж</h1>
-        <p class="sub">Кузовной ремонт, заправка и&nbsp;ремонт кондиционеров, шиномонтаж.</p>
+        <p class="sub">Кузовщик-маляр, автоэлектрик и&nbsp;слесари в&nbsp;одном боксе. Сначала смотрим машину и&nbsp;называем цену, потом чиним.</p>
+        <dl class="sv-facts">
+          <div><dt>2ГИС</dt><dd><a href="https://2gis.ru/firm/1126428187834402" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span> 4,5 · 60 оценок</a></dd></div>
+          <div><dt>Открываемся</dt><dd>в&nbsp;9:00</dd></div>
+          <div><dt>Цена</dt><dd>до&nbsp;начала ремонта</dd></div>
+        </dl>
         <div class="cta">
           <a class="btn btn-key" href="tel:+79086117145">Позвонить</a>
           <a class="btn btn-line" href="#book">Записаться</a>
         </div>
       </div>
 
-      <figure class="engine" id="engine">
-        <svg viewBox="0 0 400 500" id="engineSvg" tabindex="0" role="slider" aria-label="Коленвал: потяните или нажимайте стрелки, чтобы провернуть"
-             aria-valuemin="0" aria-valuemax="720" aria-valuenow="0" aria-valuetext="Цилиндр 1, впуск">
-          <defs>
-            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="7" class="hatch-line"/>
-            </pattern>
-            <clipPath id="bore"><rect x="122" y="118" width="156" height="240"/></clipPath>
-          </defs>
-          <!-- блок: чугун в разрезе -->
-          <path class="iron" d="M86 118H122V350H86ZM278 118H314V350H278Z"/>
-          <path class="iron" d="M86 350H122L104 372H70ZM278 350H314L330 372H296Z"/>
-          <!-- головка блока -->
-          <path class="iron" d="M70 64H330V118H278L262 102H230V118H170V102H138L122 118H70Z"/>
-          <rect class="cover" x="78" y="36" width="244" height="28" rx="8"/>
-          <!-- камера сгорания -->
-          <path class="chamber" id="chamber" d="M122 118L138 102H262L278 118Z"/>
-          <!-- клапаны: впуск слева, выпуск справа -->
-          <g id="valveIn"><rect class="stem" x="153" y="42" width="6" height="58"/><path class="valve" d="M138 106H174L162 98H150Z"/></g>
-          <g id="valveEx"><rect class="stem" x="241" y="42" width="6" height="58"/><path class="valve" d="M226 106H262L250 98H238Z"/></g>
-          <rect class="plug" x="195" y="30" width="10" height="72" rx="2"/>
-          <circle class="spark" id="spark" cx="200" cy="108" r="11"/>
-          <!-- поршень -->
-          <g clip-path="url(#bore)">
-            <rect class="gas" id="gas" x="122" y="118" width="156" height="40"/>
-          </g>
-          <g id="piston">
-            <rect class="piston" x="124" y="0" width="152" height="86" rx="4"/>
-            <rect class="ring" x="124" y="10" width="152" height="3"/>
-            <rect class="ring" x="124" y="19" width="152" height="3"/>
-            <rect class="ring" x="124" y="28" width="152" height="3"/>
-            <circle class="pin" cx="200" cy="52" r="10"/>
-          </g>
-          <!-- шатун и коленвал -->
-          <g id="rod"><path class="rod" d="M-9 0L-15 0L-22 170H22L15 0Z"/><circle class="rod-eye" cx="0" cy="170" r="26"/><circle class="rod-eye-in" cx="0" cy="170" r="13"/><circle class="rod-eye" cx="0" cy="0" r="17"/><circle class="pin" cx="0" cy="0" r="10"/></g>
-          <g id="crank" transform="translate(200 410)">
-            <path class="web" d="M-30 -70A30 30 0 0 1 30 -70L58 18A64 64 0 0 1 -58 18Z"/>
-            <path class="counter" d="M-78 16A80 80 0 0 0 78 16L58 18A64 64 0 0 1 -58 18Z"/>
-            <circle class="journal" cx="0" cy="0" r="22"/>
-            <circle class="journal-in" cx="0" cy="0" r="6"/>
-          </g>
-          <circle class="crankpin" id="crankpin" cx="200" cy="348" r="13"/>
-          <!-- картер -->
-          <path class="sump" d="M70 372H330L316 488H84Z"/>
-          <line class="axis" x1="200" y1="398" x2="200" y2="422"/>
-          <line class="axis" x1="188" y1="410" x2="212" y2="410"/>
+      <div class="sv-car" id="svBox">
+        <svg viewBox="40 60 760 260" aria-hidden="true" focusable="false">
+          <ellipse class="floor" cx="410" cy="298" rx="360" ry="20"/>
+          <path class="shell" d="M78 262 L74 214 Q76 186 108 178 L228 160 Q282 112 340 100 L500 96 Q552 98 598 146 L724 166 Q764 174 770 210 L772 262 L668 262 A58 58 0 0 0 556 262 L266 262 A58 58 0 0 0 154 262 Z"/>
+          <path class="glass" d="M252 160 Q296 118 344 110 L420 108 L420 160 Z"/>
+          <path class="glass" d="M432 108 L498 108 Q540 112 578 156 L432 160 Z"/>
+          <path class="seam" d="M426 106 L426 258 M300 166 L300 250 M590 156 Q600 210 590 258 M732 186 L768 192 M440 186 L468 186 M320 190 L344 190"/>
+          <circle class="tire" cx="210" cy="248" r="46"/><circle class="rim" cx="210" cy="248" r="26"/>
+          <circle class="tire" cx="612" cy="248" r="46"/><circle class="rim" cx="612" cy="248" r="26"/>
+          <g class="zone z-body" data-z="body"><path class="paint" d="M302 168 L424 164 L424 256 L302 256 Z"/><path class="mask" d="M296 162 L430 158 L430 262 L296 262 Z"/></g>
+          <g class="zone z-ac" data-z="ac"><path d="M742 196 L742 238 M752 196 L752 238 M762 198 L762 238"/><path class="flow" d="M742 214 L660 200 Q600 190 560 176 L470 150"/><path d="M455 138 l0 24 M443 150 l24 0 M447 142 l16 16 M463 142 l-16 16"/></g>
+          <g class="zone z-tire" data-z="tire"><circle cx="612" cy="248" r="54"/><g class="spin"><circle class="tread" cx="612" cy="248" r="46"/></g></g>
         </svg>
-        <figcaption>
-          <ol class="phases" id="phases" aria-label="Такты по цилиндрам, порядок работы 1-3-4-2">
-            <li data-off="0"><b>1</b><span>Впуск</span></li>
-            <li data-off="180"><b>2</b><span>Сжатие</span></li>
-            <li data-off="540"><b>3</b><span>Выпуск</span></li>
-            <li data-off="360"><b>4</b><span>Рабочий ход</span></li>
-          </ol>
-          <p class="hint" id="hint">Покрутите коленвал: тяните мышью или пальцем. В разрезе первый цилиндр, порядок работы 1-3-4-2.</p>
-        </figcaption>
-      </figure>
+          <div class="sv-pick" role="group" aria-label="Что нужно сделать">
+            <button type="button" data-z="body" data-text="Правим вмятины и сколы, красим деталь или кузов, полируем. Какие детали затронуты и сколько это стоит, говорим до начала работ." aria-pressed="false">Кузов и покраска</button>
+            <button type="button" data-z="ac" data-text="Проверяем давление и ищем утечку, заправляем, чиним компрессор и трубки." aria-pressed="false">Кондиционер</button>
+            <button type="button" data-z="tire" data-text="Переобуваем, балансируем, ремонтируем проколы. Время лучше заранее согласовать по телефону." aria-pressed="false">Шиномонтаж</button>
+          </div>
+          <p class="sv-what" id="svWhat" aria-live="polite"></p>
+        </div>
+    </div>
+  </section>
+
+  <section class="svc" id="svc" aria-labelledby="svcH">
+    <div class="wrap">
+      <h2 id="svcH">Что делаем и&nbsp;сколько стоит</h2>
+      <p class="lead">Точную сумму называем после осмотра, до&nbsp;начала работ.</p>
+      <ul class="svc-rows">
+        <li><h3>Кузовной ремонт и&nbsp;покраска</h3><p>Вмятины, сколы, царапины, покраска детали или кузова, полировка.</p><span class="price">после осмотра</span></li>
+        <li><h3>Кондиционер</h3><p>Заправка, поиск утечки, ремонт компрессора и&nbsp;трубок.</p><span class="price">после осмотра</span></li>
+        <li><h3>Шиномонтаж</h3><p>Сезонная переобувка, балансировка, ремонт проколов.</p><span class="price">после осмотра</span></li>
+        <li><h3>Автоэлектрика и&nbsp;диагностика</h3><p>Ошибки на&nbsp;панели, проводка, свет, стартер и&nbsp;генератор.</p><span class="price">после осмотра</span></li>
+      </ul>
     </div>
   </section>
 
@@ -187,7 +170,7 @@
           <a class="map" href="https://2gis.ru/firm/1126428187834402" target="_blank" rel="noopener">Открыть в&nbsp;2ГИС</a>
         </div>
         <dl class="facts">
-          <div><dt>Часы</dt><dd>Уточните по телефону</dd></div>
+          <div><dt>Часы</dt><dd>Открываемся в 9:00. Время уточните по телефону</dd></div>
           <div><dt>Телефон</dt><dd><a href="tel:+79086117145">+7 908 611-71-45</a></dd></div>
           <div><dt>Написать</dt><dd><a href="https://t.me/+79086117145" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
@@ -208,5 +191,6 @@
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
 <script type="module" src="/a/car/boot.js?v=3"></script>
+<script src="/a/stage.js?v=1"></script>
 </body>
 </html>

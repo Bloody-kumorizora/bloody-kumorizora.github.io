@@ -51,8 +51,9 @@
   if (anim && "IntersectionObserver" in window) {
     // первый экран — одна собранная последовательность сразу после загрузки
     const hero = [[".where", 0], ["h1", 0], [".sub", 420], [".cta", 540], [".engine", 200], [".engine figcaption", 900]];
-    for (const [sel, d] of hero) { const el = document.querySelector(sel); el.style.setProperty("--d", d + "ms"); }
-    requestAnimationFrame(() => requestAnimationFrame(() => hero.forEach(([sel]) => document.querySelector(sel).classList.add("in"))));
+    const heroEls = hero.map(([sel, d]) => [document.querySelector(sel), d]).filter(([el]) => el);
+    for (const [el, d] of heroEls) el.style.setProperty("--d", d + "ms");
+    requestAnimationFrame(() => requestAnimationFrame(() => heroEls.forEach(([el]) => el.classList.add("in"))));
     // остальное — когда доезжает до экрана; соседи по группе идут с шагом 80 мс.
     // Проверяем по положению, а не по пересечению: при быстрой прокрутке или переходе по якорю
     // блок мог проскочить экран целиком, и он всё равно должен появиться.
@@ -85,6 +86,7 @@
 
   // ---------- двигатель: кривошипно-шатунный механизм первого цилиндра
   const svg = $("engineSvg");
+  if (svg) {
   const C = { x: 200, y: 410 }, R = 62, L = 170, PIN = 52, HEAD = 118;
   const STROKES = ["впуск", "сжатие", "рабочий ход", "выпуск"];
   const el = {
@@ -221,6 +223,8 @@
       intro = { from: angle, t0: performance.now(), dur: 2600 }; run();
     }, { threshold: 0.5 });
     io.observe(svg);
+  }
+
   }
 
   // ---------- форма записи
