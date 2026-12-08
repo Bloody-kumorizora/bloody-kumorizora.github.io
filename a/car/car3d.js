@@ -387,7 +387,9 @@ function buildUnits(real = {}, U = units, parts = unitParts) {
   }
 
   // электрика: аккумулятор, генератор, стартер и провода
-  const bt = P(0.93, 0.46, 0.22);
+  // аккумулятор — рядом с мотором, под капотом: у самого носа он торчал сквозь бампер
+  const bt = e.clone().add(new THREE.Vector3(0.06, 0.04, -0.5));
+  ZONES.elec.at = [(bt.x - b.x) / s.x, (bt.y + 0.14 - b.y) / s.y, (bt.z - b.z) / s.z];
   const alt = e.clone().add(new THREE.Vector3(0.12, 0.05, 0.32)), st = g0.clone().add(new THREE.Vector3(0.12, -0.12, 0.05));
   add("elec", mesh(new THREE.BoxGeometry(0.24, 0.17, 0.16), M.black, bt),
     mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.03, 12), M.red, bt.clone().add(new THREE.Vector3(0.07, 0.1, 0.04))),
