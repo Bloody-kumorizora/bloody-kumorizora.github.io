@@ -8,7 +8,9 @@ import { DRACOLoader } from "./DRACOLoader.js";
 import { OrbitControls } from "./OrbitControls.js";
 import { Reflector } from "./Reflector.js";
 
-const root = document.getElementById("garage");
+// два места: отдельный раздел #garage (старые сайты) или первый экран #svBox, где машина ещё и показывает зоны услуг
+const root = document.getElementById("garage") || document.getElementById("svBox");
+const HERO = root.id === "svBox";
 const box = document.getElementById("gStage");
 const loading = document.getElementById("gLoading");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -19,6 +21,7 @@ const MODEL_BYTES = 2063088;
 function fail(msg) {
   console.warn("3D недоступно:", msg);
   root.classList.add("g-off");
+  if (HERO) { box.remove(); return; }   // на первом экране остаётся нарисованная машина
   loading.querySelector("span").textContent = "На этом устройстве 3D не открылась. Цвет и диски можно обсудить по телефону.";
   loading.querySelector("s")?.remove(); loading.querySelector("b")?.remove();
 }
@@ -260,6 +263,59 @@ function buildBeams() {
   }
 }
 
+// ---------- зоны услуг (первый экран): камера подлетает к месту работы, там светится метка
+const KEY = getComputedStyle(root).getPropertyValue("--key-hi").trim() || "#7fd4c1";
+const marker = new THREE.Group(); marker.visible = false; fx.add(marker);
+const glowTex = radial([[0, "rgba(255,255,255,1)"], [.22, "rgba(255,255,255,.55)"], [.5, "rgba(255,255,255,.12)"], [1, "rgba(255,255,255,0)"]]);
+const ringTex = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.strokeStyle = "#fff"; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 110, 0, Math.PI * 2); g.stroke();
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx;
+})();
+const spriteMat = (map) => new THREE.SpriteMaterial({ map, color: new THREE.Color(KEY), transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+const glow = new THREE.Sprite(spriteMat(glowTex)); glow.scale.setScalar(0.55); marker.add(glow);
+const core = new THREE.Sprite(spriteMat(glowTex)); core.material.color.set("#ffffff"); core.scale.setScalar(0.12); marker.add(core);
+const ring = new THREE.Sprite(spriteMat(ringTex)); marker.add(ring);
+marker.renderOrder = 10; marker.traverse((o) => (o.renderOrder = 10));
+// где зона на машине: доли габарита. x: 0 — зад, 1 — нос; y: 0 — пол, 1 — крыша; z: 0 — ближний к камере борт.
+// cam — откуда смотреть, смещение от метки в метрах
+const ZONES = {
+  engine: { at: [0.8, 0.62, 0.5], cam: [3.1, 2.2, -2.7] },
+  ac: { at: [0.98, 0.36, 0.5], cam: [3.4, 1.0, -1.9] },
+  oil: { at: [0.76, 0.2, 0.5], cam: [2.9, 0.75, -3.0] },
+  diag: { at: [0.6, 0.6, 0.5], cam: [2.4, 1.7, -3.0] },
+  gear: { at: [0.47, 0.18, 0.5], cam: [0.6, 1.1, -4.6] },
+  exhaust: { at: [0.05, 0.22, 0.5], cam: [-3.2, 1.0, -2.2] },
+  elec: { at: [0.96, 0.48, 0.18], cam: [3.1, 0.9, -2.7] },
+  glass: { at: [0.66, 0.74, 0.5], cam: [3.3, 1.9, -2.5] },
+  body: { at: [0.5, 0.52, 0.0], cam: [0.9, 0.9, -4.4] },
+  tire: { wheel: true, cam: [1.2, 0.35, -2.3] },
+  susp: { wheel: true, up: 0.3, cam: [1.6, 0.9, -3.1] },
+};
+const zone = { name: null, t: 0 };
+let carBox = null, frontWheel = null;
+function zonePoint(z) {
+  const d = ZONES[z]; if (!d || !carBox) return null;
+  if (d.wheel) return frontWheel ? frontWheel.clone().add(new THREE.Vector3(0, d.up || 0, 0)) : null;
+  const s = carBox.getSize(new THREE.Vector3());
+  return new THREE.Vector3(carBox.min.x + d.at[0] * s.x, carBox.min.y + d.at[1] * s.y, carBox.min.z + d.at[2] * s.z);
+}
+function setZone(z, user) {
+  zone.name = z; zone.t = 0;
+  if (!model) return;
+  const p = zonePoint(z);
+  marker.visible = !!p; if (p) marker.position.copy(p);
+  goal.lights = state.lights || z === "elec" ? 1 : 0;
+  if (user && p) {
+    root.classList.add("g-touched");
+    view = "zone"; spinWheels = (z === "tire" || z === "susp") && !reduce;
+    const c = ZONES[z].cam, pos = p.clone().add(new THREE.Vector3(...c));
+    camGoal = { ...fit({ pos: pos.toArray(), target: p.toArray() }), slow: false };
+    if (reduce) { camera.position.copy(camGoal.pos); controls.target.copy(camGoal.target); camGoal = null; }
+  }
+  invalidate();
+}
+
 // ---------- варианты (значения кнопок в разметке → материалы)
 const FINISH = {
   gloss: { metalness: 0.15, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03, env: 1.25 },
@@ -298,7 +354,7 @@ function set(name, value) {
   if (name === "calipers") applyCalipers();
   if (name === "tint") applyTint();
   if (name === "doors") goal.doors = value ? 1 : 0;
-  if (name === "lights") goal.lights = value ? 1 : 0;
+  if (name === "lights") goal.lights = value || zone.name === "elec" ? 1 : 0;
   renderer.shadowMap.needsUpdate = true; invalidate();
 }
 
@@ -337,6 +393,8 @@ loader.load(MODEL_URL, async (gltf) => {
   const fw = wheels.slice(0, 2).map((w) => w.g.getWorldPosition(new THREE.Vector3())).sort((a, b) => a.z - b.z)[0];
   if (fw) VIEWS.wheel = { pos: [fw.x + 1.2, fw.y + 0.35, fw.z - 2.3], target: [fw.x, fw.y, fw.z] };
   buildBeams();
+  carBox = new THREE.Box3().setFromObject(model);
+  if (fw) frontWheel = fw.clone();
   // начальные значения — из отмеченных кнопок
   for (const el of root.querySelectorAll("[data-opt]:checked")) state[el.name.slice(2)] = el.value;
   paintMats.forEach((m) => m.color.set(state.color)); fade.to.set(state.color);
@@ -349,6 +407,7 @@ loader.load(MODEL_URL, async (gltf) => {
   else arrived = true;
   resize();
   goView(view, !reduce);
+  if (zone.name) setZone(zone.name, false);
   if (visible) begin();
 }, (p) => {
   const pct = Math.min(99, Math.round(p.loaded / Math.max(p.total || 0, MODEL_BYTES) * 100));
@@ -395,6 +454,8 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 // связь с кнопками раздела (их ведёт boot.js)
 root.addEventListener("g:set", (e) => set(e.detail.name, e.detail.value));
 root.addEventListener("g:view", (e) => { root.classList.add("g-touched"); goView(e.detail); });
+root.addEventListener("g:zone", (e) => setZone(e.detail.z, e.detail.user));
+root.dispatchEvent(new CustomEvent("g:ready"));   // stage.js пришлёт выбранную зону ещё раз: первое событие было до загрузки этого файла
 
 // ---------- кадр
 const clock = new THREE.Clock(); let running = false, visible = false;
@@ -434,6 +495,14 @@ function draw() {
     d.quaternion.copy(u.restQ).premultiply(qA.setFromAxisAngle(u.axisZ, -0.14 * u.side * Math.sin(a * Math.PI / 2))).premultiply(qB.setFromAxisAngle(u.axisX, 1.22 * a));
   }
   fx.position.x = car.position.x;
+  if (marker.visible) {
+    zone.t += dt; const ph = (zone.t % 1.6) / 1.6;
+    ring.scale.setScalar(0.14 + ph * 0.5); ring.material.opacity = 0.9 * (1 - ph);
+    glow.material.opacity = 0.75 + 0.25 * Math.sin(zone.t * 4); moving = true;
+  }
+  if (zone.name === "susp" && arrived && !reduce) {   // подвеска: машину покачивает, как на стенде
+    const k = zone.t % 2.4; car.rotation.x = 0.022 * Math.sin(k * 7) * Math.exp(-k * 1.6); moving = true;
+  } else if (car.rotation.x) car.rotation.x = 0;
   const L = anim.lights;
   headMats.forEach((m) => { m.emissiveIntensity = 1.2 + 6 * L; });
   beams.forEach((b) => { b.visible = L > 0.02; if (b.material.uniforms) b.material.uniforms.uStrength.value = 0.3 * L; else b.material.opacity = L; });
@@ -456,9 +525,9 @@ function resize() {
   const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 600 ? 33 : 30; camera.updateProjectionMatrix();
   if (mirror) { const pr = renderer.getPixelRatio(); mirror.getRenderTarget().setSize(Math.round(w * pr * 0.6), Math.round(h * pr * 0.6)); }
-  if (!camGoal && !dragging && model && !root.classList.contains("g-touched")) { const g = fit(VIEWS[view]); camera.position.copy(g.pos); controls.target.copy(g.target); }
+  if (!camGoal && !dragging && model && VIEWS[view] && !root.classList.contains("g-touched")) { const g = fit(VIEWS[view]); camera.position.copy(g.pos); controls.target.copy(g.target); }
   invalidate();
 }
 new ResizeObserver(resize).observe(box);
 new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { invalidate(); if (model) begin(); } }, { threshold: 0.15 }).observe(box);
-window.__garage = () => ({ fx, beams, anim, N, model, state, camera, controls, renderer, scene, paintMats, tintMats, VIEWS });
+window.__garage = () => ({ car, intro, zone, marker, fx, beams, anim, N, model, state, camera, controls, renderer, scene, paintMats, tintMats, VIEWS });

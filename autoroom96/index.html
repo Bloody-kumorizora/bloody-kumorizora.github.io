@@ -12,7 +12,8 @@
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
 <link rel="stylesheet" href="/a/style.css?v=5">
-<link rel="stylesheet" href="/a/stage.css?v=1">
+<link rel="stylesheet" href="/a/car/garage.css?v=3">
+<link rel="stylesheet" href="/a/stage.css?v=2">
 <link rel="stylesheet" href="theme.css?v=0b097137">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -51,6 +52,7 @@
       </div>
 
       <div class="sv-car" id="svBox">
+          <div class="sv-view">
         <svg viewBox="40 60 760 260" aria-hidden="true" focusable="false">
           <ellipse class="floor" cx="410" cy="298" rx="360" ry="20"/>
           <path class="shell" d="M78 262 L74 214 Q76 186 108 178 L228 160 Q282 112 340 100 L500 96 Q552 98 598 146 L724 166 Q764 174 770 210 L772 262 L668 262 A58 58 0 0 0 556 262 L266 262 A58 58 0 0 0 154 262 Z"/>
@@ -63,6 +65,11 @@
           <g class="zone z-oil" data-z="oil"><rect class="ln" x="636" y="174" width="96" height="58" rx="6"/><path class="fl drip" d="M684 268 q-9 12 0 18 q9 -6 0 -18 Z"/></g>
           <g class="zone z-ac" data-z="ac"><path d="M742 196 L742 238 M752 196 L752 238 M762 198 L762 238"/><path class="flow" d="M742 214 L660 200 Q600 190 560 176 L470 150"/><path d="M455 138 l0 24 M443 150 l24 0 M447 142 l16 16 M463 142 l-16 16"/></g>
         </svg>
+            <div class="g-stage sv-stage" id="gStage">
+              <div class="g-load" id="gLoading" role="status"><div><span>Загружаем машину</span><b>0%</b><s><i></i></s></div></div>
+            </div>
+          </div>
+          <p class="sv-note">Машину можно покрутить пальцем или мышкой.</p>
           <div class="sv-pick" role="group" aria-label="Что нужно сделать">
             <button type="button" data-z="susp" data-text="Стуки и люфты, амортизаторы, рычаги, сайлентблоки, ступичные подшипники." aria-pressed="false">Ходовая</button>
             <button type="button" data-z="oil" data-text="Масло в двигателе, масляный и воздушный фильтры, технические жидкости." aria-pressed="false">Замена масла</button>
@@ -162,6 +169,7 @@
 <footer>
   <div class="wrap foot-in">
     <span>Auto_room96, автосервис. Екатеринбург</span>
+    <span>3D-модель: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, Khronos Group и&nbsp;Unity Fan, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a></span>
     <a href="privacy.html">Политика конфиденциальности</a>
     <a href="kabinet/" rel="nofollow">Вход для владельца</a>
   </div>
@@ -169,6 +177,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
-<script src="/a/stage.js?v=1"></script>
+<script type="module" src="/a/car/boot.js?v=5"></script>
+<script src="/a/stage.js?v=2"></script>
 </body>
 </html>

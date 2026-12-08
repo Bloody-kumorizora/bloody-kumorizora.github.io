@@ -84,3 +84,38 @@
 
 /* Заголовок: колонка уже, чем в шаблоне, а в заголовке три услуги. :where — чтобы правило из theme.css (Unbounded) оставалось главным. */
 :where(.sv-hero) h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.05; letter-spacing: -.03em; overflow-wrap: break-word; }
+
+/* 3D-машина на первом экране (car3d.js). Пока она грузится, на её месте нарисованная машина с теми же зонами;
+   если 3D на устройстве не открылась (класс g-off), рисунок так и остаётся */
+.sv-view { position: relative; aspect-ratio: 16 / 10; display: grid; align-items: center; }
+.sv-view > svg { grid-area: 1 / 1; transition: opacity .6s ease; }
+.sv-view .g-stage { position: absolute; inset: 0; aspect-ratio: auto; min-height: 0; max-height: none; margin: 0;
+  border-radius: var(--r-lg); opacity: 0; pointer-events: none; transition: opacity .8s ease;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); }
+.sv-view .g-load { display: none; }
+.sv-car.g-ready .sv-view .g-stage { opacity: 1; pointer-events: auto; }
+.sv-car.g-ready .sv-view > svg { opacity: 0; }
+.sv-note { display: none; margin: 10px 0 6px; color: var(--on-iron-2); font-size: .8125rem; }
+.sv-car.g-ready .sv-note { display: block; }
+.sv-car.g-ready.g-touched .sv-note { visibility: hidden; }
+
+/* примерка под машиной: раскрывается по нажатию, первый экран остаётся коротким */
+.sv-tune { margin-top: 18px; border-top: 1px solid var(--line-iron); }
+.sv-tune summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer;
+  list-style: none; font-weight: 600; color: var(--on-iron); }
+.sv-tune summary::-webkit-details-marker { display: none; }
+.sv-tune summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg); transition: transform .2s ease; flex: none; }
+.sv-tune[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.sv-tune .g-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 6px 0 4px; }
+.sv-tune .g-panel .g-wide { grid-column: 1 / -1; }
+.sv-car.g-off .sv-tune { display: none; }   /* без 3D примерять не на чем */
+
+@media (max-width: 600px) {
+  .sv-view { aspect-ratio: 4 / 3; }
+  .sv-view .g-stage { border-radius: var(--r); }
+  .sv-tune .g-panel { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .sv-view > svg, .sv-view .g-stage { transition: none; } }
+/* раскрытая примерка удлиняет правую колонку: текст слева остаётся наверху, а не съезжает к середине */
+.sv-hero .hero-in:has(.sv-tune[open]) { align-items: start; }

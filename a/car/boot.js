@@ -1,6 +1,7 @@
 // Раздел «примерочная»: кнопки работают сразу, а тяжёлая 3D (three.js + модель, ~3 МБ) грузится,
 // только когда раздел подходит к экрану. Кнопки шлют события в car3d.js; «Добавить в заявку» пишет выбор в форму.
-const root = document.getElementById("garage");
+// раздел #garage на старых сайтах или первый экран #svBox: там же кнопки зон услуг и примерка под машиной
+const root = document.getElementById("garage") || document.getElementById("svBox");
 if (root) {
   const fire = (type, detail) => root.dispatchEvent(new CustomEvent(type, { detail }));
   const initial = {};
@@ -55,14 +56,21 @@ if (root) {
 
   // 3D: без WebGL не грузим вовсе
   const gl = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+  const hero = root.id === "svBox";
   const off = () => {
     root.classList.add("g-off");
+    if (hero) { document.getElementById("gStage")?.remove(); return; }   // остаётся нарисованная машина
     const s = document.querySelector("#gLoading span"); if (s) s.textContent = "На этом устройстве 3D не открылась. Цвет и диски можно обсудить по телефону.";
   };
-  if (!gl) off();
-  else {
+  if (!gl || (hero && navigator.connection?.saveData)) off();   // режим экономии трафика: 3 МБ на первом экране не грузим
+  else if (hero) {
+    // первый экран сначала показывает нарисованную машину, 3D догружается, когда страница уже открылась
+    const go = () => import("./car3d.js?v=5").catch((e) => { console.warn(e); off(); });
+    const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
+    if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
+  } else {
     let started = false;
-    const go = () => { if (started) return; started = true; import("./car3d.js?v=4").catch((e) => { console.warn(e); off(); }); };
+    const go = () => { if (started) return; started = true; import("./car3d.js?v=5").catch((e) => { console.warn(e); off(); }); };
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "700px 0px" });
       io.observe(root);
