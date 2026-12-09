@@ -9,6 +9,7 @@
   const what = document.getElementById("svWhat");
   const tag = document.getElementById("svTag");
   let buttons = [];
+  let active = null;   // услуга, которую выбрал сам посетитель: повторное нажатие на неё снимает выбор
 
   const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   function priceText(it) {   // так же считает tools/build.py → price_text
@@ -21,6 +22,7 @@
 
   function pick(btn, user) {
     const z = btn.dataset.z;
+    active = user ? btn : null;
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     box.querySelectorAll(".zone").forEach((g) => g.classList.toggle("on", g.dataset.z === z));
     const b = document.createElement("b"); b.textContent = btn.dataset.label + ".";
@@ -37,12 +39,24 @@
     // 3D-машина (car3d.js) подлетает камерой к зоне; без нажатия — только метка, машина продолжает поворачиваться
     box.dispatchEvent(new CustomEvent("g:zone", { detail: { z, user: !!user } }));
   }
-  // отклик на нажатие, а не на отпускание; click — для клавиатуры
+  // второе нажатие на ту же услугу: выбор снимается, машина возвращается к общему виду
+  function unpick() {
+    active = null;
+    buttons.forEach((b) => b.setAttribute("aria-pressed", "false"));
+    box.querySelectorAll(".zone").forEach((g) => g.classList.remove("on"));
+    what.textContent = "Выберите услугу, и машина покажет, где мы это делаем.";
+    if (tag) tag.replaceChildren();
+    box.dispatchEvent(new CustomEvent("g:zone", { detail: { z: null, user: true } }));
+  }
+  // новая услуга — сразу на нажатии (pointerdown); снятие выбора и клавиатура — на click
   function bind() {
     buttons = [...pickBox.querySelectorAll("button")];
     buttons.forEach((b) => {
-      b.addEventListener("pointerdown", (e) => { if (e.button === 0) pick(b, true); });
-      b.addEventListener("click", () => { if (b.getAttribute("aria-pressed") !== "true" || !box.classList.contains("g-touched")) pick(b, true); });
+      b.addEventListener("pointerdown", (e) => { if (e.button === 0 && b !== active) { pick(b, true); b.dataset.pd = "1"; } });
+      b.addEventListener("click", () => {
+        if (b.dataset.pd) { delete b.dataset.pd; return; }
+        if (b === active) unpick(); else pick(b, true);
+      });
     });
     pickBox.hidden = !buttons.length;
     if (buttons.length) pick(buttons[0], false); else what.replaceChildren();
@@ -70,7 +84,7 @@
     }));
     bind();
     const again = buttons.find((b) => b.dataset.z + "|" + b.dataset.label === wasKey);
-    if (again && again !== buttons[0]) pick(again, false);
+    if (again && (was === active || again !== buttons[0])) pick(again, was === active && !!was);
 
     const rows = document.getElementById("svcRows");
     if (rows) {

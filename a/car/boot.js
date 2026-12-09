@@ -66,12 +66,12 @@ if (root) {
   if (!gl || (hero && navigator.connection?.saveData)) off();   // режим экономии трафика: 3 МБ на первом экране не грузим
   else if (hero) {
     // первый экран сначала показывает нарисованную машину, 3D догружается, когда страница уже открылась
-    const go = () => import("./car3d.js?v=22").catch((e) => { console.warn(e); off(); });
+    const go = () => import("./car3d.js?v=23").catch((e) => { console.warn(e); off(); });
     const later = () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300));
     if (document.readyState === "complete") later(); else addEventListener("load", later, { once: true });
   } else {
     let started = false;
-    const go = () => { if (started) return; started = true; import("./car3d.js?v=22").catch((e) => { console.warn(e); off(); }); };
+    const go = () => { if (started) return; started = true; import("./car3d.js?v=23").catch((e) => { console.warn(e); off(); }); };
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: "700px 0px" });
       io.observe(root);

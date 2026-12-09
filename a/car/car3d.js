@@ -455,6 +455,11 @@ function setZone(z, user) {
   goal.xray = wantUnits(z) ? 1 : 0;
   units.children.forEach((g) => (g.visible = !!UNIT_OF[z]?.includes(g.userData.zone)));
   goal.lights = state.lights ? 1 : 0;   // луч фар проходил сквозь аккумулятор — у электрики фары только по кнопке
+  if (user && !z) {   // выбор услуги сняли: общий вид, машина снова медленно поворачивается
+    root.classList.remove("g-touched");
+    goView("front", true);
+    return;
+  }
   if (user && p) {
     root.classList.add("g-touched");
     view = "zone"; spinWheels = (z === "tire" || z === "susp") && !reduce;
