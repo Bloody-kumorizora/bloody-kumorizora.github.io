@@ -2,8 +2,8 @@
 <html lang="ru" data-site="avto-reviz">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avto Reviz — автосервис в Воронеже</title>
 <meta name="description" content="Avto Reviz, Воронеж, улица Хользунова, 91а. Ремонт двигателя, стартеры и генераторы, автоэлектрика, ходовая и подвеска. Расскажите, что с машиной, и договоримся о дне.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=0f1713af">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -178,6 +178,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/auto_reviz_vrn" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.171962,51.702138" data-title="Avto Reviz на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="967" y="295" width="176" height="92" rx="6" transform="rotate(6 967 295)"/><rect class="geo-blk" x="549" y="387" width="116" height="124" rx="6" transform="rotate(4 549 387)"/><rect class="geo-blk" x="1091" y="413" width="162" height="126" rx="6" transform="rotate(4 1091 413)"/><rect class="geo-blk" x="1006" y="410" width="121" height="93" rx="6" transform="rotate(-3 1006 410)"/><rect class="geo-blk" x="321" y="512" width="182" height="101" rx="6" transform="rotate(-13 321 512)"/><rect class="geo-blk" x="296" y="76" width="179" height="63" rx="6" transform="rotate(-13 296 76)"/><rect class="geo-blk" x="66" y="254" width="180" height="86" rx="6" transform="rotate(-9 66 254)"/><rect class="geo-blk" x="318" y="349" width="124" height="64" rx="6" transform="rotate(-12 318 349)"/><rect class="geo-blk" x="272" y="226" width="167" height="74" rx="6" transform="rotate(-4 272 226)"/><rect class="geo-blk" x="626" y="382" width="140" height="110" rx="6" transform="rotate(-8 626 382)"/><rect class="geo-blk" x="122" y="468" width="172" height="62" rx="6" transform="rotate(3 122 468)"/><rect class="geo-blk" x="242" y="245" width="174" height="102" rx="6" transform="rotate(-6 242 245)"/><rect class="geo-blk" x="786" y="177" width="122" height="75" rx="6" transform="rotate(7 786 177)"/><ellipse class="geo-park" cx="1040" cy="420" rx="124" ry="74"/><path class="geo-st" d="M567 -628 L273 1148"/><path class="geo-st" d="M1299 -482 L281 1002"/><path class="geo-st geo-st-s" d="M-277 -111 L1477 291"/><path id="st-avto-reviz" class="geo-st geo-st-m" d="M-253 7 L1453 581"/><text class="geo-st-name" dy="-24"><textPath href="#st-avto-reviz" startOffset="27%" text-anchor="middle">улица Хользунова</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AR</b></span>
+          <span class="geo-label">Avto Reviz здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.702138%2C39.171962&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.171962%2C51.702138%3B70000001038242268" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.702138%2C39.171962" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -193,6 +206,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

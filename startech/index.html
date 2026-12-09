@@ -2,8 +2,8 @@
 <html lang="ru" data-site="startech">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StarTech — автосервис в Великом Новгороде</title>
 <meta name="description" content="StarTech, Великий Новгород, Хутынская улица, 10 к3а. Стартеры и генераторы, ремонт двигателя, дизельные двигатели, замена масла и фильтров. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=94eb03ad">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -172,6 +172,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79992849769" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="31.308253,58.535372" data-title="StarTech на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1182" y="217" width="137" height="119" rx="6" transform="rotate(14 1182 217)"/><rect class="geo-blk" x="750" y="49" width="103" height="71" rx="6" transform="rotate(3 750 49)"/><rect class="geo-blk" x="153" y="236" width="168" height="120" rx="6" transform="rotate(-3 153 236)"/><rect class="geo-blk" x="172" y="63" width="187" height="89" rx="6" transform="rotate(-7 172 63)"/><rect class="geo-blk" x="750" y="199" width="138" height="83" rx="6" transform="rotate(-12 750 199)"/><rect class="geo-blk" x="759" y="355" width="145" height="62" rx="6" transform="rotate(-14 759 355)"/><rect class="geo-blk" x="136" y="292" width="172" height="86" rx="6" transform="rotate(6 136 292)"/><rect class="geo-blk" x="238" y="103" width="138" height="79" rx="6" transform="rotate(1 238 103)"/><rect class="geo-blk" x="598" y="506" width="91" height="102" rx="6" transform="rotate(-2 598 506)"/><rect class="geo-blk" x="440" y="455" width="177" height="92" rx="6" transform="rotate(9 440 455)"/><rect class="geo-blk" x="18" y="240" width="139" height="77" rx="6" transform="rotate(-6 18 240)"/><rect class="geo-blk" x="793" y="485" width="127" height="88" rx="6" transform="rotate(-6 793 485)"/><rect class="geo-blk" x="621" y="143" width="163" height="60" rx="6" transform="rotate(12 621 143)"/><ellipse class="geo-park" cx="1040" cy="420" rx="129" ry="63"/><path class="geo-st" d="M-57 -503 L899 1023"/><path class="geo-st" d="M446 -534 L1292 1054"/><path class="geo-st geo-st-s" d="M-200 503 L1400 -323"/><path id="st-startech" class="geo-st geo-st-m" d="M-231 641 L1431 -53"/><text class="geo-st-name" dy="-24"><textPath href="#st-startech" startOffset="27%" text-anchor="middle">Хутынская улица</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>ST</b></span>
+          <span class="geo-label">StarTech здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~58.535372%2C31.308253&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C31.308253%2C58.535372%3B70000001041184484" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=58.535372%2C31.308253" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -187,6 +200,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

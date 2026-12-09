@@ -2,8 +2,8 @@
 <html lang="ru" data-site="bibika-net">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bibika.Net — автосервис в Волгограде</title>
 <meta name="description" content="Bibika.Net, Волгоград, адрес уточните по телефону. Механическая коробка и сцепление, автоматическая коробка, ходовая и подвеска, стартеры и генераторы. Цену и срок называем до начала работ. Запчасти можно подобрать у нас. Берём и легковые, и грузовые машины.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=ef3892ef">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -177,6 +177,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79297853355" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="44.428426,48.564743" data-title="Bibika.Net на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="254" y="134" width="164" height="121" rx="6" transform="rotate(-1 254 134)"/><rect class="geo-blk" x="804" y="271" width="105" height="125" rx="6" transform="rotate(3 804 271)"/><rect class="geo-blk" x="1184" y="122" width="144" height="121" rx="6" transform="rotate(-4 1184 122)"/><rect class="geo-blk" x="18" y="359" width="188" height="67" rx="6" transform="rotate(8 18 359)"/><rect class="geo-blk" x="29" y="499" width="165" height="125" rx="6" transform="rotate(13 29 499)"/><rect class="geo-blk" x="28" y="248" width="120" height="92" rx="6" transform="rotate(-7 28 248)"/><rect class="geo-blk" x="978" y="334" width="119" height="103" rx="6" transform="rotate(-12 978 334)"/><rect class="geo-blk" x="30" y="176" width="98" height="122" rx="6" transform="rotate(5 30 176)"/><rect class="geo-blk" x="125" y="460" width="178" height="126" rx="6" transform="rotate(5 125 460)"/><rect class="geo-blk" x="329" y="449" width="161" height="65" rx="6" transform="rotate(-6 329 449)"/><rect class="geo-blk" x="803" y="122" width="173" height="88" rx="6" transform="rotate(-1 803 122)"/><rect class="geo-blk" x="-18" y="416" width="116" height="110" rx="6" transform="rotate(-1 -18 416)"/><rect class="geo-blk" x="96" y="171" width="162" height="86" rx="6" transform="rotate(-4 96 171)"/><ellipse class="geo-park" cx="160" cy="400" rx="170" ry="66"/><path class="geo-st" d="M125 -589 L723 1109"/><path class="geo-st" d="M982 -632 L740 1152"/><path class="geo-st geo-st-s" d="M-291 557 L1491 303"/><path id="st-bibika-net" class="geo-st geo-st-m" d="M-298 347 L1498 241"/><text class="geo-st-name" dy="-24"><textPath href="#st-bibika-net" startOffset="27%" text-anchor="middle">адрес уточните по телефону</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>BN</b></span>
+          <span class="geo-label">Bibika.Net здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~48.564743%2C44.428426&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C44.428426%2C48.564743%3B70000001089279929" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.564743%2C44.428426" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -192,6 +205,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

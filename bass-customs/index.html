@@ -2,8 +2,8 @@
 <html lang="ru" data-site="bass-customs" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bass customs — автосервис в Волгограде</title>
 <meta name="description" content="Bass customs, Волгоград, Автотранспортная улица, 29а. Автозвук, ходовая и подвеска, механическая коробка и сцепление, автоматическая коробка. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=4f762972">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -175,6 +175,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/bass_customs_34" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="44.435159,48.693287" data-title="Bass customs на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="724" y="463" width="104" height="108" rx="6" transform="rotate(7 724 463)"/><rect class="geo-blk" x="391" y="267" width="117" height="105" rx="6" transform="rotate(10 391 267)"/><rect class="geo-blk" x="-35" y="29" width="141" height="96" rx="6" transform="rotate(2 -35 29)"/><rect class="geo-blk" x="727" y="17" width="129" height="109" rx="6" transform="rotate(11 727 17)"/><rect class="geo-blk" x="536" y="396" width="168" height="129" rx="6" transform="rotate(-6 536 396)"/><rect class="geo-blk" x="397" y="419" width="183" height="79" rx="6" transform="rotate(9 397 419)"/><rect class="geo-blk" x="368" y="268" width="157" height="84" rx="6" transform="rotate(-12 368 268)"/><rect class="geo-blk" x="704" y="94" width="155" height="113" rx="6" transform="rotate(9 704 94)"/><rect class="geo-blk" x="285" y="-34" width="144" height="93" rx="6" transform="rotate(-13 285 -34)"/><rect class="geo-blk" x="10" y="33" width="129" height="62" rx="6" transform="rotate(-7 10 33)"/><rect class="geo-blk" x="311" y="200" width="177" height="84" rx="6" transform="rotate(0 311 200)"/><rect class="geo-blk" x="246" y="208" width="161" height="107" rx="6" transform="rotate(13 246 208)"/><ellipse class="geo-park" cx="1040" cy="420" rx="169" ry="90"/><path class="geo-st" d="M82 -594 L650 1114"/><path class="geo-st" d="M879 -640 L859 1160"/><path class="geo-st geo-st-s" d="M-299 472 L1499 388"/><path id="st-bass-customs" class="geo-st geo-st-m" d="M-282 474 L1482 114"/><text class="geo-st-name" dy="-24"><textPath href="#st-bass-customs" startOffset="27%" text-anchor="middle">Автотранспортная улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>BC</b></span>
+          <span class="geo-label">Bass customs здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~48.693287%2C44.435159&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C44.435159%2C48.693287%3B70000001077529508" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.693287%2C44.435159" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -190,6 +203,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="cpc" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CPC Performance Workshop — автосервис в Астрахани</title>
 <meta name="description" content="CPC Performance Workshop, Астрахань, улица Космонавта Комарова, 94д. Чип-тюнинг, кодирование BMW и Mercedes, компьютерная диагностика, замена масла в АКПП, ремонт двигателей и ходовой.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=d103d34d">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -190,6 +190,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/chippower" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.110833,46.356052" data-title="CPC Performance Workshop на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="0" y="11" width="151" height="73" rx="6" transform="rotate(-4 0 11)"/><rect class="geo-blk" x="1190" y="290" width="178" height="130" rx="6" transform="rotate(3 1190 290)"/><rect class="geo-blk" x="315" y="161" width="123" height="109" rx="6" transform="rotate(-6 315 161)"/><rect class="geo-blk" x="921" y="244" width="149" height="80" rx="6" transform="rotate(-12 921 244)"/><rect class="geo-blk" x="436" y="123" width="90" height="113" rx="6" transform="rotate(12 436 123)"/><rect class="geo-blk" x="370" y="156" width="125" height="129" rx="6" transform="rotate(-14 370 156)"/><rect class="geo-blk" x="761" y="470" width="98" height="125" rx="6" transform="rotate(6 761 470)"/><rect class="geo-blk" x="1189" y="36" width="100" height="116" rx="6" transform="rotate(-11 1189 36)"/><rect class="geo-blk" x="761" y="-20" width="113" height="124" rx="6" transform="rotate(6 761 -20)"/><rect class="geo-blk" x="1192" y="300" width="129" height="115" rx="6" transform="rotate(-11 1192 300)"/><rect class="geo-blk" x="58" y="512" width="130" height="100" rx="6" transform="rotate(0 58 512)"/><rect class="geo-blk" x="486" y="-20" width="91" height="81" rx="6" transform="rotate(10 486 -20)"/><ellipse class="geo-park" cx="170" cy="90" rx="135" ry="86"/><path class="geo-st" d="M585 -627 L283 1147"/><path class="geo-st" d="M1115 -584 L489 1104"/><path class="geo-st geo-st-s" d="M-268 -147 L1468 327"/><path id="st-cpc" class="geo-st geo-st-m" d="M-225 -65 L1425 653"/><text class="geo-st-name" dy="-24"><textPath href="#st-cpc" startOffset="27%" text-anchor="middle">улица Космонавта Комарова</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>CPC</b></span>
+          <span class="geo-label">CPC Performance Workshop здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.356052%2C48.110833&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.110833%2C46.356052%3B70000001021460487" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.356052%2C48.110833" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -204,5 +217,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

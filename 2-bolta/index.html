@@ -2,8 +2,8 @@
 <html lang="ru" data-site="2-bolta" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2 болта — автосервис в Астрахани</title>
 <meta name="description" content="2 болта, Астрахань, Украинская улица, 3 лит Е3. Компьютерная диагностика, эндоскопия двигателя, поиск утечек дымогенератором, замена масла в двигателе и АКПП, обслуживание кондиционеров. Работаем по записи.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=87efcd5c">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -186,6 +186,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79673353344" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.118583,46.359674" data-title="2 болта на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="21" y="28" width="111" height="118" rx="6" transform="rotate(-7 21 28)"/><rect class="geo-blk" x="-7" y="-5" width="106" height="82" rx="6" transform="rotate(-6 -7 -5)"/><rect class="geo-blk" x="448" y="220" width="142" height="85" rx="6" transform="rotate(-13 448 220)"/><rect class="geo-blk" x="422" y="224" width="125" height="102" rx="6" transform="rotate(4 422 224)"/><rect class="geo-blk" x="583" y="60" width="190" height="127" rx="6" transform="rotate(-12 583 60)"/><rect class="geo-blk" x="149" y="415" width="90" height="65" rx="6" transform="rotate(14 149 415)"/><rect class="geo-blk" x="167" y="117" width="157" height="116" rx="6" transform="rotate(-8 167 117)"/><rect class="geo-blk" x="778" y="104" width="113" height="109" rx="6" transform="rotate(-14 778 104)"/><rect class="geo-blk" x="607" y="-27" width="128" height="67" rx="6" transform="rotate(-5 607 -27)"/><rect class="geo-blk" x="965" y="-35" width="136" height="120" rx="6" transform="rotate(-8 965 -35)"/><rect class="geo-blk" x="907" y="54" width="129" height="100" rx="6" transform="rotate(-5 907 54)"/><rect class="geo-blk" x="158" y="395" width="157" height="80" rx="6" transform="rotate(5 158 395)"/><ellipse class="geo-park" cx="1020" cy="110" rx="167" ry="61"/><path class="geo-st" d="M345 -639 L419 1159"/><path class="geo-st" d="M776 -640 L816 1160"/><path class="geo-st geo-st-s" d="M-291 300 L1491 560"/><path id="st-2-bolta" class="geo-st geo-st-m" d="M-300 272 L1500 316"/><text class="geo-st-name" dy="-24"><textPath href="#st-2-bolta" startOffset="27%" text-anchor="middle">Украинская улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>2Б</b></span>
+          <span class="geo-label">2 болта здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.359674%2C48.118583&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.118583%2C46.359674%3B70000001029571597" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.359674%2C48.118583" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -200,5 +213,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

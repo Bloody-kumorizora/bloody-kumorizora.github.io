@@ -2,8 +2,8 @@
 <html lang="ru" data-site="avtomatik-vrn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avtomatik vrn — автосервис в Семилуках</title>
 <meta name="description" content="Avtomatik vrn, Семилуки, 2-я Заречная улица, 38а. Ходовая и подвеска, компьютерная диагностика, автоматическая коробка, шиномонтаж. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=87efcd5c">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -175,6 +175,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/avtomatikvrn" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.064109,51.659346" data-title="Avtomatik vrn на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="338" y="380" width="136" height="104" rx="6" transform="rotate(-7 338 380)"/><rect class="geo-blk" x="180" y="463" width="157" height="124" rx="6" transform="rotate(-3 180 463)"/><rect class="geo-blk" x="218" y="433" width="122" height="114" rx="6" transform="rotate(10 218 433)"/><rect class="geo-blk" x="535" y="436" width="180" height="98" rx="6" transform="rotate(0 535 436)"/><rect class="geo-blk" x="1098" y="246" width="188" height="122" rx="6" transform="rotate(-11 1098 246)"/><rect class="geo-blk" x="844" y="428" width="123" height="66" rx="6" transform="rotate(12 844 428)"/><rect class="geo-blk" x="665" y="441" width="144" height="89" rx="6" transform="rotate(3 665 441)"/><rect class="geo-blk" x="913" y="309" width="120" height="118" rx="6" transform="rotate(12 913 309)"/><rect class="geo-blk" x="79" y="217" width="167" height="115" rx="6" transform="rotate(-14 79 217)"/><rect class="geo-blk" x="930" y="10" width="104" height="120" rx="6" transform="rotate(-12 930 10)"/><rect class="geo-blk" x="-23" y="345" width="100" height="114" rx="6" transform="rotate(6 -23 345)"/><rect class="geo-blk" x="746" y="445" width="160" height="124" rx="6" transform="rotate(12 746 445)"/><ellipse class="geo-park" cx="1020" cy="110" rx="116" ry="62"/><path class="geo-st" d="M669 -597 L119 1117"/><path class="geo-st" d="M1293 -515 L379 1035"/><path class="geo-st geo-st-s" d="M-258 -182 L1458 362"/><path id="st-avtomatik-vrn" class="geo-st geo-st-m" d="M-267 52 L1467 536"/><text class="geo-st-name" dy="-24"><textPath href="#st-avtomatik-vrn" startOffset="27%" text-anchor="middle">2-я Заречная улица</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AV</b></span>
+          <span class="geo-label">Avtomatik vrn здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.659346%2C39.064109&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.064109%2C51.659346%3B70000001059929003" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.659346%2C39.064109" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -190,6 +203,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

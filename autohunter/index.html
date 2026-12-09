@@ -2,8 +2,8 @@
 <html lang="ru" data-site="autohunter" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Autohunter — автосервис в Воронеже</title>
 <meta name="description" content="Autohunter, Воронеж, Планетная улица, 6. Шиномонтаж, замена масла и фильтров, развал-схождение, ремонт двигателя. Сначала смотрим машину и называем цену, потом чиним. Запчасти можно подобрать у нас.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=dcbc43c0">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -183,6 +183,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79507633220" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/+79507633220" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.292999,51.740178" data-title="Autohunter на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="872" y="52" width="102" height="60" rx="6" transform="rotate(-9 872 52)"/><rect class="geo-blk" x="186" y="42" width="117" height="73" rx="6" transform="rotate(6 186 42)"/><rect class="geo-blk" x="703" y="-30" width="188" height="117" rx="6" transform="rotate(5 703 -30)"/><rect class="geo-blk" x="174" y="32" width="90" height="125" rx="6" transform="rotate(-8 174 32)"/><rect class="geo-blk" x="236" y="298" width="147" height="67" rx="6" transform="rotate(11 236 298)"/><rect class="geo-blk" x="585" y="121" width="104" height="127" rx="6" transform="rotate(-7 585 121)"/><rect class="geo-blk" x="345" y="53" width="119" height="92" rx="6" transform="rotate(-14 345 53)"/><rect class="geo-blk" x="437" y="465" width="131" height="93" rx="6" transform="rotate(-1 437 465)"/><rect class="geo-blk" x="244" y="1" width="129" height="117" rx="6" transform="rotate(5 244 1)"/><rect class="geo-blk" x="503" y="113" width="91" height="113" rx="6" transform="rotate(-5 503 113)"/><rect class="geo-blk" x="104" y="102" width="127" height="98" rx="6" transform="rotate(-14 104 102)"/><rect class="geo-blk" x="893" y="255" width="105" height="127" rx="6" transform="rotate(14 893 255)"/><rect class="geo-blk" x="48" y="46" width="166" height="65" rx="6" transform="rotate(14 48 46)"/><ellipse class="geo-park" cx="1020" cy="110" rx="121" ry="75"/><path class="geo-st" d="M767 -549 L-23 1069"/><path class="geo-st" d="M1034 -620 L658 1140"/><path class="geo-st geo-st-s" d="M-251 -202 L1451 382"/><path id="st-autohunter" class="geo-st geo-st-m" d="M-267 52 L1467 536"/><text class="geo-st-name" dy="-24"><textPath href="#st-autohunter" startOffset="27%" text-anchor="middle">Планетная улица</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AU</b></span>
+          <span class="geo-label">Autohunter здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.740178%2C39.292999&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.292999%2C51.740178%3B70000001032772257" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.740178%2C39.292999" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -198,6 +211,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

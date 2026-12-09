@@ -2,8 +2,8 @@
 <html lang="ru" data-site="autoclinic">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AutoClinic — автосервис в Северодвинске</title>
 <meta name="description" content="AutoClinic, Северодвинск, Архангельское шоссе, 29 к1. Замена масла, ремонт ходовой и механических коробок, заправка и ремонт кондиционеров. Запчасти подберём.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=c7970c06">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -170,6 +170,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/club111753491" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.868695,64.57847" data-title="AutoClinic на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="948" y="60" width="122" height="86" rx="6" transform="rotate(-11 948 60)"/><rect class="geo-blk" x="19" y="50" width="112" height="127" rx="6" transform="rotate(-3 19 50)"/><rect class="geo-blk" x="982" y="22" width="149" height="122" rx="6" transform="rotate(2 982 22)"/><rect class="geo-blk" x="243" y="90" width="108" height="79" rx="6" transform="rotate(11 243 90)"/><rect class="geo-blk" x="768" y="228" width="150" height="74" rx="6" transform="rotate(6 768 228)"/><rect class="geo-blk" x="630" y="4" width="110" height="64" rx="6" transform="rotate(-7 630 4)"/><rect class="geo-blk" x="42" y="210" width="103" height="129" rx="6" transform="rotate(12 42 210)"/><rect class="geo-blk" x="1183" y="520" width="174" height="112" rx="6" transform="rotate(-14 1183 520)"/><rect class="geo-blk" x="248" y="186" width="167" height="116" rx="6" transform="rotate(-11 248 186)"/><rect class="geo-blk" x="1179" y="325" width="134" height="107" rx="6" transform="rotate(-1 1179 325)"/><rect class="geo-blk" x="106" y="312" width="112" height="108" rx="6" transform="rotate(0 106 312)"/><rect class="geo-blk" x="896" y="449" width="188" height="89" rx="6" transform="rotate(5 896 449)"/><rect class="geo-blk" x="446" y="269" width="182" height="85" rx="6" transform="rotate(8 446 269)"/><rect class="geo-blk" x="800" y="182" width="144" height="77" rx="6" transform="rotate(1 800 182)"/><ellipse class="geo-park" cx="1020" cy="110" rx="124" ry="77"/><path class="geo-st" d="M22 -579 L674 1099"/><path class="geo-st" d="M858 -640 L896 1160"/><path class="geo-st geo-st-s" d="M-299 139 L1499 41"/><path id="st-autoclinic" class="geo-st geo-st-m" d="M-300 322 L1500 266"/><text class="geo-st-name" dy="-24"><textPath href="#st-autoclinic" startOffset="27%" text-anchor="middle">Архангельское шоссе</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AC</b></span>
+          <span class="geo-label">AutoClinic здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.57847%2C39.868695&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.868695%2C64.57847%3B70000001033301888" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.57847%2C39.868695" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -184,5 +197,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

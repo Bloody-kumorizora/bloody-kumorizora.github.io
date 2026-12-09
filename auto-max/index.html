@@ -2,8 +2,8 @@
 <html lang="ru" data-site="auto-max">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auto Max — автосервис в Великом Новгороде</title>
 <meta name="description" content="Auto Max, Великий Новгород, Черепичная улица, 10а. Восстановление геометрии, покраска, полировка, ремонт вмятин и сварка. Ремонт ходовой, автооптики и стёкол.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=69eda472">
 <script src="/a/anim-init.js?v=1"></script>
@@ -195,6 +195,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79216926414" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="31.269854,58.544869" data-title="Auto Max на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="643" y="84" width="123" height="119" rx="6" transform="rotate(-10 643 84)"/><rect class="geo-blk" x="0" y="416" width="101" height="107" rx="6" transform="rotate(12 0 416)"/><rect class="geo-blk" x="1024" y="26" width="116" height="85" rx="6" transform="rotate(-6 1024 26)"/><rect class="geo-blk" x="257" y="245" width="163" height="107" rx="6" transform="rotate(-7 257 245)"/><rect class="geo-blk" x="930" y="238" width="112" height="104" rx="6" transform="rotate(-14 930 238)"/><rect class="geo-blk" x="647" y="423" width="179" height="70" rx="6" transform="rotate(-4 647 423)"/><rect class="geo-blk" x="261" y="65" width="103" height="70" rx="6" transform="rotate(-4 261 65)"/><rect class="geo-blk" x="771" y="371" width="168" height="120" rx="6" transform="rotate(12 771 371)"/><rect class="geo-blk" x="797" y="202" width="98" height="98" rx="6" transform="rotate(-6 797 202)"/><rect class="geo-blk" x="946" y="82" width="163" height="72" rx="6" transform="rotate(6 946 82)"/><rect class="geo-blk" x="135" y="-9" width="152" height="61" rx="6" transform="rotate(-10 135 -9)"/><rect class="geo-blk" x="33" y="13" width="180" height="115" rx="6" transform="rotate(7 33 13)"/><ellipse class="geo-park" cx="170" cy="90" rx="169" ry="60"/><path class="geo-st" d="M752 -582 L114 1102"/><path class="geo-st" d="M949 -630 L687 1150"/><path class="geo-st geo-st-s" d="M-293 320 L1493 540"/><path id="st-auto-max" class="geo-st geo-st-m" d="M-298 233 L1498 355"/><text class="geo-st-name" dy="-24"><textPath href="#st-auto-max" startOffset="27%" text-anchor="middle">Черепичная улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AX</b></span>
+          <span class="geo-label">Auto Max здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~58.544869%2C31.269854&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C31.269854%2C58.544869%3B70000001034852526" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=58.544869%2C31.269854" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +223,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

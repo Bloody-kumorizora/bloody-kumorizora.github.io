@@ -2,8 +2,8 @@
 <html lang="ru" data-site="carservise" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carservise — автосервис в Астрахани</title>
 <meta name="description" content="Carservise, Астрахань, Минусинская улица, 8 к1. Капитальный ремонт и диагностика двигателя, ходовая, развал-схождение, АКПП и МКПП, выхлоп, регулировка фар.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=4ed7294e">
 <script src="/a/anim-init.js?v=1"></script>
@@ -195,6 +195,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79021111211" target="_blank" rel="noopener">WhatsApp +7 902 111-12-11</a>, <a href="https://wa.me/79064599478" target="_blank" rel="noopener">WhatsApp +7 906 459-94-78</a>, <a href="https://wa.me/79293810003" target="_blank" rel="noopener">WhatsApp +7 929 381-00-03</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.072746,46.359913" data-title="Carservise на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="20" y="289" width="157" height="121" rx="6" transform="rotate(-8 20 289)"/><rect class="geo-blk" x="674" y="149" width="115" height="65" rx="6" transform="rotate(5 674 149)"/><rect class="geo-blk" x="160" y="262" width="172" height="93" rx="6" transform="rotate(8 160 262)"/><rect class="geo-blk" x="316" y="491" width="160" height="70" rx="6" transform="rotate(-13 316 491)"/><rect class="geo-blk" x="321" y="315" width="117" height="130" rx="6" transform="rotate(-13 321 315)"/><rect class="geo-blk" x="-37" y="80" width="167" height="107" rx="6" transform="rotate(5 -37 80)"/><rect class="geo-blk" x="143" y="395" width="92" height="84" rx="6" transform="rotate(-12 143 395)"/><rect class="geo-blk" x="1014" y="96" width="92" height="100" rx="6" transform="rotate(-4 1014 96)"/><rect class="geo-blk" x="1187" y="66" width="135" height="127" rx="6" transform="rotate(-5 1187 66)"/><rect class="geo-blk" x="919" y="6" width="166" height="129" rx="6" transform="rotate(3 919 6)"/><rect class="geo-blk" x="773" y="417" width="105" height="92" rx="6" transform="rotate(9 773 417)"/><rect class="geo-blk" x="138" y="107" width="190" height="107" rx="6" transform="rotate(-2 138 107)"/><ellipse class="geo-park" cx="160" cy="400" rx="159" ry="67"/><path class="geo-st" d="M348 -637 L500 1157"/><path class="geo-st" d="M899 -640 L851 1160"/><path class="geo-st geo-st-s" d="M-257 704 L1457 156"/><path id="st-carservise" class="geo-st geo-st-m" d="M-288 442 L1488 146"/><text class="geo-st-name" dy="-24"><textPath href="#st-carservise" startOffset="27%" text-anchor="middle">Минусинская улица</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>CR</b></span>
+          <span class="geo-label">Carservise здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.359913%2C48.072746&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.072746%2C46.359913%3B70000001077488470" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.359913%2C48.072746" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +223,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

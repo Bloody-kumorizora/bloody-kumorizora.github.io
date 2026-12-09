@@ -2,8 +2,8 @@
 <html lang="ru" data-site="auto-gas">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auto gas service — автосервис в Северодвинске</title>
 <meta name="description" content="Auto gas service, Северодвинск, Никольская улица, 5 ст2. Установка и обслуживание ГБО, ремонт двигателей и пневмоподвески.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=70bf62f0">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -167,6 +167,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79214809291" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.781611,64.567122" data-title="Auto gas service на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1101" y="312" width="167" height="100" rx="6" transform="rotate(8 1101 312)"/><rect class="geo-blk" x="-38" y="380" width="152" height="61" rx="6" transform="rotate(11 -38 380)"/><rect class="geo-blk" x="576" y="461" width="175" height="115" rx="6" transform="rotate(-11 576 461)"/><rect class="geo-blk" x="664" y="145" width="96" height="96" rx="6" transform="rotate(-10 664 145)"/><rect class="geo-blk" x="1044" y="346" width="155" height="96" rx="6" transform="rotate(10 1044 346)"/><rect class="geo-blk" x="233" y="169" width="121" height="85" rx="6" transform="rotate(-13 233 169)"/><rect class="geo-blk" x="170" y="207" width="156" height="124" rx="6" transform="rotate(-4 170 207)"/><rect class="geo-blk" x="56" y="56" width="133" height="109" rx="6" transform="rotate(-2 56 56)"/><rect class="geo-blk" x="194" y="74" width="185" height="127" rx="6" transform="rotate(-13 194 74)"/><rect class="geo-blk" x="346" y="394" width="113" height="76" rx="6" transform="rotate(-14 346 394)"/><rect class="geo-blk" x="169" y="421" width="130" height="101" rx="6" transform="rotate(8 169 421)"/><rect class="geo-blk" x="848" y="422" width="137" height="84" rx="6" transform="rotate(3 848 422)"/><rect class="geo-blk" x="166" y="184" width="190" height="72" rx="6" transform="rotate(-14 166 184)"/><ellipse class="geo-park" cx="1040" cy="420" rx="117" ry="67"/><path class="geo-st" d="M456 -633 L232 1153"/><path class="geo-st" d="M853 -638 L745 1158"/><path class="geo-st geo-st-s" d="M-300 64 L1500 116"/><path id="st-auto-gas" class="geo-st geo-st-m" d="M-299 261 L1499 327"/><text class="geo-st-name" dy="-24"><textPath href="#st-auto-gas" startOffset="27%" text-anchor="middle">Никольская улица</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AG</b></span>
+          <span class="geo-label">Auto gas service здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.567122%2C39.781611&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.781611%2C64.567122%3B6896665210702154" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.567122%2C39.781611" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -181,5 +194,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

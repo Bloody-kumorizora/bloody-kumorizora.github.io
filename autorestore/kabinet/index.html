@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru" data-site="autorestore" data-brand="Autorestore" data-tz="Asia/Yekaterinburg">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<script src="/a/demo-api.js?v=3"></script>
+<link rel="stylesheet" href="/a/demo.css?v=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кабинет — Autorestore</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E9EBEC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121821" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/a/fonts/fonts.css">
+<link rel="stylesheet" href="/a/k/kabinet.css?v=17">
+<script src="/a/k/kabinet.js?v=20" defer></script>
+<link rel="stylesheet" href="/a/k/prices.css?v=2">
+<script src="/a/k/prices.js?v=2" defer></script>
+</head>
+<body>
+
+<!-- Вход -->
+<main class="login" id="loginView" hidden>
+  <form class="login-body" id="loginForm" novalidate>
+    <a class="mark" href="../"><img src="../logo.svg" alt="" width="40" height="40"><span>Autorestore</span></a>
+    <h1>Вход в кабинет</h1>
+    <p class="login-lead">Здесь собираются заявки с сайта: кто написал, на какой машине и что нужно сделать.</p>
+    <div class="fields" id="lFields">
+      <label class="field"><span>Почта</span><input id="lEmail" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" required spellcheck="false"></label>
+      <label class="field"><span>Пароль</span><input id="lPass" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+        <button type="button" class="eye" id="lEye" aria-label="Показать пароль" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        </button>
+      </label>
+    </div>
+    <p class="login-err" id="lErr" role="alert"></p>
+    <button class="btn-primary" type="submit" id="lSend">Войти</button>
+    <p class="login-foot">Забыли пароль? Напишите тому, кто делал сайт: он пришлёт ссылку, по которой вы зададите новый.</p>
+  </form>
+</main>
+
+<!-- Первый вход по ссылке-приглашению: владелец сам придумывает почту и пароль -->
+<main class="login" id="setupView" hidden>
+  <form class="login-body" id="setupForm" novalidate>
+    <a class="mark" href="../"><img src="../logo.svg" alt="" width="40" height="40"><span>Autorestore</span></a>
+    <h1 id="sTitle">Придумайте вход</h1>
+    <p class="login-lead" id="sLead">Почту и пароль будете знать только вы. По ним входите в кабинет с телефона и с компьютера.</p>
+    <div class="fields" id="sFields">
+      <label class="field"><span>Почта</span><input id="sEmail" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" required spellcheck="false"></label>
+      <label class="field"><span>Пароль</span><input id="sPass" name="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="200" required aria-describedby="sHint">
+        <button type="button" class="eye" id="sEye" aria-label="Показать пароль" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+        </button>
+      </label>
+    </div>
+    <p class="field-hint" id="sHint">Не короче 10 знаков. Проще всего запомнить три слова и число.</p>
+    <button type="button" class="link link-night" id="sGen">Придумать пароль за меня</button>
+    <p class="login-err" id="sErr" role="alert"></p>
+    <button class="btn-primary" type="submit" id="sSend">Сохранить и войти</button>
+  </form>
+  <div class="login-body" id="setupDead" hidden>
+    <a class="mark" href="../"><img src="../logo.svg" alt="" width="40" height="40"><span>Autorestore</span></a>
+    <h1>Ссылка не работает</h1>
+    <p class="login-lead" id="deadText">Она устарела или по ней уже входили. Попросите новую у того, кто делал сайт.</p>
+    <a class="btn-primary btn-link" href="./" id="deadLogin">Ко входу по паролю</a>
+  </div>
+</main>
+
+<!-- Кабинет -->
+<div class="app" id="appView" hidden>
+
+  <!-- Список -->
+  <section class="pane pane-list" id="listPane" aria-label="Заявки">
+    <header class="bar" id="listBar">
+      <a class="bar-mark" href="../" aria-label="Открыть сайт Autorestore"><img src="../logo.svg" alt="" width="26" height="26"></a>
+      <span class="bar-title" id="listBarTitle" aria-hidden="true">Заявки</span>
+      <button class="bar-avatar" type="button" id="accountBtn" aria-haspopup="dialog" aria-controls="sheet"><span id="avatarLetter" aria-hidden="true"></span><span class="sr">Аккаунт и выход</span></button>
+    </header>
+
+    <div class="scroll" id="listScroll">
+      <div class="head">
+        <h1 id="bigTitle">Заявки</h1>
+        <p class="summary" id="summary" aria-live="polite"></p>
+        <p class="summary-sub" id="summarySub"></p>
+
+        <label class="search">
+          <span class="sr">Поиск по заявкам</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+          <input id="q" type="search" placeholder="Имя, телефон или машина" maxlength="80" autocomplete="off" enterkeyhint="search">
+        </label>
+
+        <div class="seg" role="group" aria-label="Показать заявки" id="seg">
+          <span class="seg-thumb" id="segThumb" aria-hidden="true"></span>
+          <button type="button" data-status="" aria-pressed="true">Все</button>
+          <button type="button" data-status="new" aria-pressed="false">Новые</button>
+          <button type="button" data-status="work" aria-pressed="false">В работе</button>
+          <button type="button" data-status="done" aria-pressed="false">Готово</button>
+          <button type="button" data-status="cancelled" aria-pressed="false">Отменены</button>
+        </div>
+      </div>
+
+      <div class="groups" id="groups"></div>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title" id="emptyTitle"></p>
+        <p class="empty-text" id="emptyText"></p>
+      </div>
+
+      <button class="more" type="button" id="moreBtn" hidden>Показать ещё</button>
+    </div>
+  </section>
+
+  <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+  <!-- Карточка заявки -->
+  <section class="pane pane-detail" id="detailPane" aria-label="Заявка">
+    <header class="bar" id="detailBar">
+      <button class="bar-back" type="button" id="backBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 7.5 12l7 7"/></svg><span>Заявки</span>
+      </button>
+      <span class="bar-title" id="dBarTitle" aria-hidden="true"></span>
+    </header>
+
+    <div class="scroll" id="detailScroll">
+      <div class="placeholder" id="placeholder">
+        <p>Выберите заявку в списке</p>
+      </div>
+
+      <article class="lead" id="lead" hidden>
+        <p class="lead-when" id="dWhen"></p>
+        <h2 id="dName" tabindex="-1"></h2>
+        <p class="lead-car" id="dCar"></p>
+
+        <a class="call" id="dCall" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
+          <span class="call-text"><span class="call-label">Позвонить</span><span class="call-number" id="dPhone"></span></span>
+        </a>
+        <button class="link" type="button" id="dCopy">Скопировать номер</button>
+
+        <div class="status" id="statusBox">
+          <div class="track" id="track">
+            <div class="rail" aria-hidden="true"><span class="rail-fill" id="railFill"></span></div>
+            <span class="thumb" id="thumb" aria-hidden="true"><i></i></span>
+            <div class="stops" role="radiogroup" aria-label="Статус заявки" id="stops">
+              <button type="button" role="radio" data-status="new" aria-checked="false"><span>Новая</span></button>
+              <button type="button" role="radio" data-status="work" aria-checked="false"><span>В работе</span></button>
+              <button type="button" role="radio" data-status="done" aria-checked="false"><span>Готово</span></button>
+            </div>
+          </div>
+          <p class="cancelled-note" id="cancelNote" hidden>Заявка отменена. Чтобы вернуть её, выберите статус выше.</p>
+          <button class="link link-danger" type="button" id="dCancel">Отменить заявку</button>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Что нужно</dt><dd id="dServices"></dd></div>
+          <div><dt>Комментарий клиента</dt><dd id="dNote"></dd></div>
+        </dl>
+
+        <div class="memo">
+          <div class="memo-head">
+            <label for="dOwnerNote">Заметка для себя</label>
+            <span class="memo-state" id="dSaved" role="status"></span>
+          </div>
+          <textarea id="dOwnerNote" maxlength="1000" rows="3" placeholder="Клиент её не увидит. Например: перезвонить в четверг, заказать рамку"></textarea>
+        </div>
+
+        <p class="lead-foot" id="dFoot"></p>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- Аккаунт: шторка снизу. Тянется пальцем вниз, закрывается кнопкой «Готово», клавишей Esc или нажатием мимо -->
+<dialog class="sheet-host" id="sheetHost" aria-labelledby="shTitle">
+  <div class="sheet-scrim" id="sheetScrim"></div>
+  <section class="sheet" id="sheet">
+    <div class="sheet-top" id="sheetTop">
+      <span class="sheet-grab" aria-hidden="true"></span>
+      <h2 id="shTitle">Аккаунт</h2>
+      <button class="bar-btn sheet-done" type="button" id="shDone">Готово</button>
+    </div>
+    <div class="sheet-body" id="sheetBody">
+      <p class="sheet-who"><span class="sheet-avatar" id="shAvatar" aria-hidden="true"></span><span><span class="sheet-name" id="shName"></span><span class="sheet-mail" id="shMail"></span></span></p>
+
+      <ul class="rows sheet-rows">
+        <li>
+          <button class="act" type="button" id="actEmail" aria-expanded="false" aria-controls="formEmail"><span>Сменить почту</span><i class="chev" aria-hidden="true"></i></button>
+          <form class="act-form" id="formEmail" novalidate hidden>
+            <label class="sf"><span>Новая почта</span><input id="eNew" type="email" autocomplete="username" inputmode="email" maxlength="254" spellcheck="false" required></label>
+            <label class="sf"><span>Текущий пароль</span><input id="eCur" type="password" autocomplete="current-password" maxlength="200" required></label>
+            <p class="sf-err" id="eErr" role="alert"></p>
+            <button class="btn-primary btn-small" type="submit" id="eSave">Сменить почту</button>
+          </form>
+        </li>
+        <li>
+          <button class="act" type="button" id="actPass" aria-expanded="false" aria-controls="formPass"><span>Сменить пароль</span><i class="chev" aria-hidden="true"></i></button>
+          <form class="act-form" id="formPass" novalidate hidden>
+            <label class="sf"><span>Текущий пароль</span><input id="pCur" type="password" autocomplete="current-password" maxlength="200" required></label>
+            <label class="sf"><span>Новый пароль</span><input id="pNew" type="password" autocomplete="new-password" minlength="10" maxlength="200" required aria-describedby="pHint"></label>
+            <p class="sf-hint" id="pHint">Не короче 10 знаков. <button type="button" class="link link-inline" id="pGen">Придумать за меня</button></p>
+            <p class="sf-err" id="pErr" role="alert"></p>
+            <button class="btn-primary btn-small" type="submit" id="pSave">Сменить пароль</button>
+          </form>
+        </li>
+      </ul>
+
+      <ul class="rows sheet-rows">
+        <li><button class="act" type="button" id="actOthers"><span>Выйти на других устройствах</span><span class="act-val" id="othersVal"></span></button></li>
+      </ul>
+      <ul class="rows sheet-rows">
+        <li><button class="act act-danger" type="button" id="logoutBtn"><span>Выйти из кабинета</span></button></li>
+      </ul>
+      <p class="sheet-foot">Забыли пароль — напишите тому, кто делал сайт. Он пришлёт ссылку, по которой вы зададите новый. Старый пароль после этого перестанет работать.</p>
+    </div>
+  </section>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastAction" hidden></button></div>
+<noscript><p class="nojs">Для кабинета нужен включённый JavaScript.</p></noscript>
+</body>
+</html>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="diol">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diol service — автосервис в Астрахани</title>
 <meta name="description" content="Diol service, Астрахань, 1-я Котельная улица, 44. Ремонт ходовой, МКПП и АКПП, бензиновых двигателей, электроники и выхлопа. Сварка, кондиционеры, замена масла.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=ef07ff4a">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -170,6 +170,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/diol_service_44" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.003092,46.303162" data-title="Diol service на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="841" y="52" width="127" height="102" rx="6" transform="rotate(8 841 52)"/><rect class="geo-blk" x="240" y="-6" width="136" height="67" rx="6" transform="rotate(10 240 -6)"/><rect class="geo-blk" x="-40" y="-5" width="157" height="112" rx="6" transform="rotate(5 -40 -5)"/><rect class="geo-blk" x="287" y="472" width="107" height="96" rx="6" transform="rotate(-10 287 472)"/><rect class="geo-blk" x="34" y="452" width="173" height="67" rx="6" transform="rotate(0 34 452)"/><rect class="geo-blk" x="571" y="29" width="155" height="98" rx="6" transform="rotate(1 571 29)"/><rect class="geo-blk" x="855" y="513" width="175" height="109" rx="6" transform="rotate(6 855 513)"/><rect class="geo-blk" x="101" y="269" width="95" height="63" rx="6" transform="rotate(13 101 269)"/><rect class="geo-blk" x="138" y="452" width="120" height="85" rx="6" transform="rotate(-2 138 452)"/><ellipse class="geo-park" cx="160" cy="400" rx="111" ry="90"/><path class="geo-st" d="M-44 -511 L886 1031"/><path class="geo-st" d="M759 -632 L1001 1152"/><path class="geo-st geo-st-s" d="M-188 865 L1388 -5"/><path id="st-diol" class="geo-st geo-st-m" d="M-226 651 L1426 -63"/><text class="geo-st-name" dy="-24"><textPath href="#st-diol" startOffset="27%" text-anchor="middle">1-я Котельная улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>DS</b></span>
+          <span class="geo-label">Diol service здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.303162%2C48.003092&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.003092%2C46.303162%3B70000001058977258" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.303162%2C48.003092" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -184,5 +197,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

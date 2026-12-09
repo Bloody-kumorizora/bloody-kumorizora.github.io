@@ -2,8 +2,8 @@
 <html lang="ru" data-site="990">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>990 — автосервис в Волгограде</title>
 <meta name="description" content="990, Волгоград, улица Твардовского, 9Б ст39. Карбюраторы. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=b9366b3f">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -164,6 +164,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79023623247" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="44.46854,48.715796" data-title="990 на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="328" y="140" width="182" height="124" rx="6" transform="rotate(11 328 140)"/><rect class="geo-blk" x="636" y="-38" width="126" height="105" rx="6" transform="rotate(2 636 -38)"/><rect class="geo-blk" x="473" y="499" width="113" height="83" rx="6" transform="rotate(-8 473 499)"/><rect class="geo-blk" x="1117" y="518" width="103" height="92" rx="6" transform="rotate(-1 1117 518)"/><rect class="geo-blk" x="140" y="217" width="181" height="113" rx="6" transform="rotate(12 140 217)"/><rect class="geo-blk" x="415" y="-40" width="144" height="107" rx="6" transform="rotate(-13 415 -40)"/><rect class="geo-blk" x="232" y="98" width="168" height="91" rx="6" transform="rotate(3 232 98)"/><rect class="geo-blk" x="1005" y="518" width="159" height="90" rx="6" transform="rotate(-9 1005 518)"/><rect class="geo-blk" x="1113" y="371" width="123" height="127" rx="6" transform="rotate(1 1113 371)"/><rect class="geo-blk" x="-15" y="137" width="168" height="106" rx="6" transform="rotate(-7 -15 137)"/><rect class="geo-blk" x="1117" y="452" width="105" height="102" rx="6" transform="rotate(-5 1117 452)"/><ellipse class="geo-park" cx="1040" cy="420" rx="164" ry="64"/><path class="geo-st" d="M-155 -439 L979 959"/><path class="geo-st" d="M524 -595 L1086 1115"/><path class="geo-st geo-st-s" d="M-239 416 L1439 -236"/><path id="st-990" class="geo-st geo-st-m" d="M-243 609 L1443 -21"/><text class="geo-st-name" dy="-24"><textPath href="#st-990" startOffset="27%" text-anchor="middle">улица Твардовского</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>990</b></span>
+          <span class="geo-label">990 здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~48.715796%2C44.46854&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C44.46854%2C48.715796%3B70000001026737663" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.715796%2C44.46854" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -179,6 +192,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

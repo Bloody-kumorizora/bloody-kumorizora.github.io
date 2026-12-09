@@ -2,8 +2,8 @@
 <html lang="ru" data-site="cp-company">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>C.P.Company — автосервис в Северодвинске</title>
 <meta name="description" content="C.P.Company, Северодвинск, Никольская улица, 9. Ремонт двигателей, шлифовка и расточка, тюнинг.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=b71648b8">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -168,6 +168,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/c.p.company29" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.784125,64.567356" data-title="C.P.Company на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="11" y="86" width="95" height="126" rx="6" transform="rotate(11 11 86)"/><rect class="geo-blk" x="985" y="-30" width="140" height="67" rx="6" transform="rotate(0 985 -30)"/><rect class="geo-blk" x="90" y="520" width="139" height="126" rx="6" transform="rotate(9 90 520)"/><rect class="geo-blk" x="1120" y="392" width="178" height="112" rx="6" transform="rotate(-14 1120 392)"/><rect class="geo-blk" x="61" y="480" width="141" height="122" rx="6" transform="rotate(0 61 480)"/><rect class="geo-blk" x="368" y="344" width="138" height="96" rx="6" transform="rotate(5 368 344)"/><rect class="geo-blk" x="955" y="273" width="123" height="77" rx="6" transform="rotate(0 955 273)"/><rect class="geo-blk" x="299" y="480" width="131" height="130" rx="6" transform="rotate(-12 299 480)"/><rect class="geo-blk" x="67" y="191" width="179" height="78" rx="6" transform="rotate(3 67 191)"/><rect class="geo-blk" x="767" y="336" width="174" height="62" rx="6" transform="rotate(-6 767 336)"/><ellipse class="geo-park" cx="1020" cy="110" rx="133" ry="86"/><path class="geo-st" d="M412 -640 L446 1160"/><path class="geo-st" d="M917 -638 L787 1158"/><path class="geo-st geo-st-s" d="M-298 483 L1498 377"/><path id="st-cp-company" class="geo-st geo-st-m" d="M-298 229 L1498 359"/><text class="geo-st-name" dy="-24"><textPath href="#st-cp-company" startOffset="27%" text-anchor="middle">Никольская улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>CP</b></span>
+          <span class="geo-label">C.P.Company здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.567356%2C39.784125&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.784125%2C64.567356%3B70000001076019724" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.567356%2C39.784125" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -182,5 +195,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

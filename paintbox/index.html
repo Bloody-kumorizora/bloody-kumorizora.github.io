@@ -2,8 +2,8 @@
 <html lang="ru" data-site="paintbox" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PaintBox — автосервис в Григорове</title>
 <meta name="description" content="PaintBox, д. Григорово, Большая улица, 4. Кузовной ремонт, мойка, детейлинг, развал-схождение. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=bfeefbc5">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -184,6 +184,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/paintbox53" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="31.212202,58.551076" data-title="PaintBox на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="996" y="520" width="99" height="123" rx="6" transform="rotate(2 996 520)"/><rect class="geo-blk" x="71" y="263" width="149" height="68" rx="6" transform="rotate(-13 71 263)"/><rect class="geo-blk" x="99" y="286" width="95" height="62" rx="6" transform="rotate(3 99 286)"/><rect class="geo-blk" x="975" y="259" width="172" height="116" rx="6" transform="rotate(-11 975 259)"/><rect class="geo-blk" x="842" y="15" width="110" height="119" rx="6" transform="rotate(-10 842 15)"/><rect class="geo-blk" x="1152" y="507" width="172" height="77" rx="6" transform="rotate(-11 1152 507)"/><rect class="geo-blk" x="863" y="155" width="178" height="86" rx="6" transform="rotate(-3 863 155)"/><rect class="geo-blk" x="513" y="27" width="165" height="125" rx="6" transform="rotate(-6 513 27)"/><rect class="geo-blk" x="1145" y="71" width="122" height="72" rx="6" transform="rotate(0 1145 71)"/><rect class="geo-blk" x="124" y="310" width="190" height="118" rx="6" transform="rotate(-4 124 310)"/><rect class="geo-blk" x="442" y="286" width="101" height="99" rx="6" transform="rotate(12 442 286)"/><rect class="geo-blk" x="177" y="205" width="183" height="103" rx="6" transform="rotate(10 177 205)"/><ellipse class="geo-park" cx="1020" cy="110" rx="136" ry="71"/><path class="geo-st" d="M402 -640 L412 1160"/><path class="geo-st" d="M997 -632 L757 1152"/><path class="geo-st geo-st-s" d="M-254 -193 L1454 373"/><path id="st-paintbox" class="geo-st geo-st-m" d="M-261 33 L1461 555"/><text class="geo-st-name" dy="-24"><textPath href="#st-paintbox" startOffset="27%" text-anchor="middle">Большая улица</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>PA</b></span>
+          <span class="geo-label">PaintBox здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~58.551076%2C31.212202&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C31.212202%2C58.551076%3B70000001022728807" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=58.551076%2C31.212202" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -199,6 +212,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

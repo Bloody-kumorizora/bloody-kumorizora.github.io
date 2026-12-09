@@ -2,8 +2,8 @@
 <html lang="ru" data-site="astraproficar" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AstraProfiCar — автосервис в Астрахани</title>
 <meta name="description" content="AstraProfiCar, Астрахань, Саранская улица, 1/1. Автосервис на Саранской, без выходных с 8 до 20 по записи. Расскажите, что с машиной, и договоримся о времени.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=61c38447">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -168,6 +168,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/club219922964" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.112212,46.353948" data-title="AstraProfiCar на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="386" y="375" width="91" height="63" rx="6" transform="rotate(-9 386 375)"/><rect class="geo-blk" x="35" y="179" width="98" height="101" rx="6" transform="rotate(0 35 179)"/><rect class="geo-blk" x="987" y="37" width="166" height="128" rx="6" transform="rotate(-14 987 37)"/><rect class="geo-blk" x="-37" y="507" width="186" height="121" rx="6" transform="rotate(11 -37 507)"/><rect class="geo-blk" x="484" y="106" width="101" height="86" rx="6" transform="rotate(4 484 106)"/><rect class="geo-blk" x="70" y="332" width="130" height="98" rx="6" transform="rotate(8 70 332)"/><rect class="geo-blk" x="994" y="405" width="171" height="91" rx="6" transform="rotate(3 994 405)"/><rect class="geo-blk" x="798" y="181" width="124" height="101" rx="6" transform="rotate(2 798 181)"/><rect class="geo-blk" x="1146" y="413" width="184" height="129" rx="6" transform="rotate(0 1146 413)"/><rect class="geo-blk" x="121" y="478" width="110" height="117" rx="6" transform="rotate(3 121 478)"/><rect class="geo-blk" x="371" y="405" width="134" height="91" rx="6" transform="rotate(-10 371 405)"/><rect class="geo-blk" x="618" y="105" width="112" height="88" rx="6" transform="rotate(1 618 105)"/><rect class="geo-blk" x="1165" y="236" width="97" height="78" rx="6" transform="rotate(-4 1165 236)"/><rect class="geo-blk" x="326" y="259" width="138" height="80" rx="6" transform="rotate(-5 326 259)"/><ellipse class="geo-park" cx="170" cy="90" rx="143" ry="61"/><path class="geo-st" d="M837 -524 L-45 1044"/><path class="geo-st" d="M864 -640 L852 1160"/><path class="geo-st geo-st-s" d="M-271 202 L1471 658"/><path id="st-astraproficar" class="geo-st geo-st-m" d="M-284 124 L1484 464"/><text class="geo-st-name" dy="-24"><textPath href="#st-astraproficar" startOffset="27%" text-anchor="middle">Саранская улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>APC</b></span>
+          <span class="geo-label">AstraProfiCar здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.353948%2C48.112212&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.112212%2C46.353948%3B70000001074592952" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.353948%2C48.112212" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -182,5 +195,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

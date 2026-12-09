@@ -2,8 +2,8 @@
 <html lang="ru" data-site="aservise">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aservise — автосервис в Воронеже</title>
 <meta name="description" content="Aservise, Воронеж, улица Хользунова, 97. Замена масла и фильтров, компьютерная диагностика, ремонт двигателя, кондиционер. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=d48a22ba">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -178,6 +178,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/aservicepro36" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.165324,51.701794" data-title="Aservise на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="642" y="519" width="155" height="84" rx="6" transform="rotate(-3 642 519)"/><rect class="geo-blk" x="253" y="394" width="93" height="117" rx="6" transform="rotate(-14 253 394)"/><rect class="geo-blk" x="1018" y="178" width="94" height="107" rx="6" transform="rotate(-4 1018 178)"/><rect class="geo-blk" x="318" y="147" width="133" height="76" rx="6" transform="rotate(-13 318 147)"/><rect class="geo-blk" x="1043" y="136" width="114" height="115" rx="6" transform="rotate(14 1043 136)"/><rect class="geo-blk" x="645" y="112" width="190" height="73" rx="6" transform="rotate(13 645 112)"/><rect class="geo-blk" x="341" y="120" width="126" height="109" rx="6" transform="rotate(6 341 120)"/><rect class="geo-blk" x="1073" y="29" width="181" height="112" rx="6" transform="rotate(9 1073 29)"/><rect class="geo-blk" x="532" y="33" width="101" height="101" rx="6" transform="rotate(-1 532 33)"/><rect class="geo-blk" x="733" y="-18" width="106" height="102" rx="6" transform="rotate(-8 733 -18)"/><rect class="geo-blk" x="635" y="-35" width="132" height="66" rx="6" transform="rotate(-10 635 -35)"/><rect class="geo-blk" x="454" y="-35" width="177" height="121" rx="6" transform="rotate(-13 454 -35)"/><rect class="geo-blk" x="27" y="448" width="147" height="105" rx="6" transform="rotate(-8 27 448)"/><ellipse class="geo-park" cx="170" cy="90" rx="159" ry="85"/><path class="geo-st" d="M564 -626 L246 1146"/><path class="geo-st" d="M729 -639 L821 1159"/><path class="geo-st geo-st-s" d="M-283 602 L1483 258"/><path id="st-aservise" class="geo-st geo-st-m" d="M-299 326 L1499 262"/><text class="geo-st-name" dy="-24"><textPath href="#st-aservise" startOffset="27%" text-anchor="middle">улица Хользунова</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AS</b></span>
+          <span class="geo-label">Aservise здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.701794%2C39.165324&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.165324%2C51.701794%3B70000001060033201" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.701794%2C39.165324" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -193,6 +206,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

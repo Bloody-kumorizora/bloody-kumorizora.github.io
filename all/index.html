@@ -2,8 +2,8 @@
 <html lang="ru" data-site="all" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>All — автосервис в Северодвинске</title>
 <meta name="description" content="All, Северодвинск, Архангельское шоссе, 16г. Кузовной ремонт: покраска, полировка, сварочные работы. Посмотрим повреждения и скажем, что можно сделать.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=7ca02b68">
 <script src="/a/anim-init.js?v=1"></script>
@@ -192,6 +192,19 @@
           <div><dt>Телефон</dt><dd><a href="tel:+79992506367">+7 999 250-63-67</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.894774,64.585735" data-title="All на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="760" y="208" width="98" height="119" rx="6" transform="rotate(-2 760 208)"/><rect class="geo-blk" x="1175" y="106" width="168" height="98" rx="6" transform="rotate(2 1175 106)"/><rect class="geo-blk" x="410" y="465" width="148" height="110" rx="6" transform="rotate(-9 410 465)"/><rect class="geo-blk" x="512" y="465" width="178" height="71" rx="6" transform="rotate(-13 512 465)"/><rect class="geo-blk" x="12" y="55" width="155" height="92" rx="6" transform="rotate(1 12 55)"/><rect class="geo-blk" x="1014" y="409" width="172" height="66" rx="6" transform="rotate(-5 1014 409)"/><rect class="geo-blk" x="430" y="80" width="142" height="71" rx="6" transform="rotate(2 430 80)"/><rect class="geo-blk" x="371" y="-20" width="107" height="118" rx="6" transform="rotate(-2 371 -20)"/><rect class="geo-blk" x="1084" y="362" width="112" height="93" rx="6" transform="rotate(2 1084 362)"/><rect class="geo-blk" x="817" y="278" width="90" height="130" rx="6" transform="rotate(12 817 278)"/><rect class="geo-blk" x="526" y="428" width="137" height="77" rx="6" transform="rotate(-9 526 428)"/><rect class="geo-blk" x="912" y="237" width="173" height="80" rx="6" transform="rotate(-11 912 237)"/><rect class="geo-blk" x="140" y="14" width="164" height="117" rx="6" transform="rotate(1 140 14)"/><rect class="geo-blk" x="71" y="44" width="158" height="60" rx="6" transform="rotate(-9 71 44)"/><ellipse class="geo-park" cx="170" cy="90" rx="116" ry="89"/><path class="geo-st" d="M217 -618 L609 1138"/><path class="geo-st" d="M678 -625 L1004 1145"/><path class="geo-st geo-st-s" d="M-273 650 L1473 210"/><path id="st-all" class="geo-st geo-st-m" d="M-249 592 L1449 -4"/><text class="geo-st-name" dy="-24"><textPath href="#st-all" startOffset="27%" text-anchor="middle">Архангельское шоссе</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>ALL</b></span>
+          <span class="geo-label">All здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.585735%2C39.894774&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.894774%2C64.585735%3B70000001110201514" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.585735%2C39.894774" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -207,6 +220,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

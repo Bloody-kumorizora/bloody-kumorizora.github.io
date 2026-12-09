@@ -2,8 +2,8 @@
 <html lang="ru" data-site="bi-bi" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bi-bi — автосервис в Архангельске</title>
 <meta name="description" content="Bi-bi, Архангельск, Окружное шоссе, 9 ст6. Автокомплекс: ремонт ходовой, тюнинг, шиномонтаж и хранение шин.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=5e639110">
 <script src="/a/anim-init.js?v=1"></script>
@@ -195,6 +195,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/club219917572" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.576612,64.560566" data-title="Bi-bi на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="566" y="113" width="186" height="65" rx="6" transform="rotate(-6 566 113)"/><rect class="geo-blk" x="543" y="431" width="123" height="129" rx="6" transform="rotate(-12 543 431)"/><rect class="geo-blk" x="129" y="373" width="170" height="108" rx="6" transform="rotate(3 129 373)"/><rect class="geo-blk" x="949" y="31" width="186" height="109" rx="6" transform="rotate(4 949 31)"/><rect class="geo-blk" x="1060" y="92" width="144" height="82" rx="6" transform="rotate(-10 1060 92)"/><rect class="geo-blk" x="1097" y="351" width="96" height="103" rx="6" transform="rotate(-2 1097 351)"/><rect class="geo-blk" x="132" y="492" width="123" height="85" rx="6" transform="rotate(-10 132 492)"/><rect class="geo-blk" x="26" y="203" width="103" height="123" rx="6" transform="rotate(12 26 203)"/><rect class="geo-blk" x="1082" y="328" width="105" height="95" rx="6" transform="rotate(-9 1082 328)"/><rect class="geo-blk" x="408" y="281" width="160" height="82" rx="6" transform="rotate(1 408 281)"/><rect class="geo-blk" x="1117" y="229" width="166" height="119" rx="6" transform="rotate(2 1117 229)"/><rect class="geo-blk" x="247" y="-34" width="146" height="119" rx="6" transform="rotate(11 247 -34)"/><ellipse class="geo-park" cx="170" cy="90" rx="120" ry="66"/><path class="geo-st" d="M449 -639 L383 1159"/><path class="geo-st" d="M763 -639 L837 1159"/><path class="geo-st geo-st-s" d="M-300 62 L1500 118"/><path id="st-bi-bi" class="geo-st geo-st-m" d="M-298 353 L1498 235"/><text class="geo-st-name" dy="-24"><textPath href="#st-bi-bi" startOffset="27%" text-anchor="middle">Окружное шоссе</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>BB</b></span>
+          <span class="geo-label">Bi-bi здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.560566%2C40.576612&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.576612%2C64.560566%3B70000001070541112" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.560566%2C40.576612" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +223,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

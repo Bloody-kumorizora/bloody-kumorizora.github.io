@@ -318,3 +318,42 @@ h1, h2 { font-family: var(--display); }
 /* с кнопкой входа шапке тесно: подписи не переносим, на средних экранах прячем номер (на первом экране есть «Позвонить»), меню остаётся */
 .brand span, .top nav a, .top-call { white-space: nowrap; }
 @media (min-width: 761px) and (max-width: 1040px) { .top-call { display: none; } .top-in { gap: 20px; } .top nav { gap: 18px; } }
+
+/* «Как нас найти»: схема района в цветах сайта (свою рисует build.py), по кнопке — живая карта Яндекса */
+.geo { display: grid; gap: 14px; margin-top: clamp(32px, 5vw, 56px); }
+.geo-map { position: relative; overflow: hidden; width: 100%; aspect-ratio: 12 / 5; min-height: 280px; border-radius: var(--r-lg, 24px);
+  background: var(--iron-2, #2e343b); isolation: isolate; }
+.geo-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.geo-bg { fill: var(--iron-2, #2e343b); }
+.geo-blk { fill: color-mix(in srgb, var(--on-iron, #fff) 7%, transparent); }
+.geo-park { fill: color-mix(in srgb, #5fae7a 22%, transparent); }
+.geo-st { stroke: color-mix(in srgb, var(--on-iron, #fff) 13%, transparent); stroke-width: 22; stroke-linecap: round; fill: none; }
+.geo-st-s { stroke-width: 14; }
+.geo-st-m { stroke: color-mix(in srgb, var(--on-iron, #fff) 22%, transparent); stroke-width: 30; }
+.geo-st-name { fill: var(--on-iron-2, #9aa4ae); font-size: 19px; font-weight: 500; letter-spacing: .02em; }
+.geo-route { fill: none; stroke: var(--key-hi, #8fa6ff); stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; stroke-linejoin: round;
+  animation: geo-walk 1.4s linear infinite; }
+.geo-from { fill: var(--on-iron, #fff); stroke: var(--iron-2, #2e343b); stroke-width: 4; }
+@keyframes geo-walk { to { stroke-dashoffset: -28; } }
+.geo-pin { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+  border-radius: 50%; background: var(--key, #2448b8); color: #fff; box-shadow: 0 0 0 6px color-mix(in srgb, var(--key, #2448b8) 30%, transparent), 0 10px 24px rgb(0 0 0 / .35); }
+.geo-pin b { font-family: var(--display); font-size: 1.05rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+.geo-ring { position: absolute; left: 50%; top: 50%; z-index: 1; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%;
+  border: 2px solid var(--key-hi, #8fa6ff); opacity: 0; animation: geo-pulse 2.6s ease-out infinite; }
+@keyframes geo-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+.geo-label { position: absolute; left: 50%; top: calc(50% + 40px); z-index: 2; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; white-space: nowrap;
+  background: var(--alloy-hi, #fff); color: var(--ink, #111); font-size: .875rem; font-weight: 600; box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+.geo-load { position: absolute; right: 16px; bottom: 16px; z-index: 3; padding: 11px 18px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--alloy-hi, #fff); color: var(--ink, #111); font: inherit; font-size: .9375rem; font-weight: 600; transition: transform .1s ease-out; }
+.geo-load:active { transform: scale(.97); }
+.geo-load:focus-visible { outline: 2px solid var(--key-hi, #8fa6ff); outline-offset: 3px; }
+.geo-load:disabled { cursor: progress; opacity: .75; }
+.geo-map iframe { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .45s ease; }
+.geo-map.is-on iframe { opacity: 1; }
+.geo-map.is-on .geo-load { display: none; }
+.geo-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.geo-go span { color: var(--on-iron-2, #9aa4ae); font-size: .9375rem; margin-right: 4px; }
+.geo-go a { padding: 8px 14px; border: 1px solid var(--line-iron, rgba(255,255,255,.14)); border-radius: 999px; color: var(--on-iron, #fff); text-decoration: none; font-size: .9375rem; font-weight: 500; }
+.geo-go a:hover { border-color: currentColor; }
+@media (max-width: 640px) { .geo-map { aspect-ratio: 4 / 3; min-height: 300px; } .geo-load { left: 16px; right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .geo-route, .geo-ring { animation: none; } .geo-map iframe { transition: none; } }

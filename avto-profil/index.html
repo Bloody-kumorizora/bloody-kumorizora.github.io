@@ -2,8 +2,8 @@
 <html lang="ru" data-site="avto-profil">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avto profil — автосервис в Астрахани</title>
 <meta name="description" content="Avto profil, Астрахань, улица Аксакова, 9. Ремонт автоматических и механических коробок передач, помощь в подборе машины.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=3b84c114">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -167,6 +167,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79033470507" target="_blank" rel="noopener">WhatsApp +7 903 347-05-07</a>, <a href="https://wa.me/79275601666" target="_blank" rel="noopener">WhatsApp +7 927 560-16-66</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.099649,46.405122" data-title="Avto profil на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="186" y="109" width="155" height="107" rx="6" transform="rotate(4 186 109)"/><rect class="geo-blk" x="719" y="375" width="115" height="76" rx="6" transform="rotate(1 719 375)"/><rect class="geo-blk" x="1167" y="229" width="133" height="117" rx="6" transform="rotate(-4 1167 229)"/><rect class="geo-blk" x="889" y="171" width="150" height="107" rx="6" transform="rotate(-4 889 171)"/><rect class="geo-blk" x="511" y="378" width="171" height="73" rx="6" transform="rotate(-7 511 378)"/><rect class="geo-blk" x="1039" y="66" width="185" height="83" rx="6" transform="rotate(1 1039 66)"/><rect class="geo-blk" x="213" y="435" width="107" height="88" rx="6" transform="rotate(1 213 435)"/><rect class="geo-blk" x="667" y="10" width="138" height="109" rx="6" transform="rotate(9 667 10)"/><rect class="geo-blk" x="427" y="233" width="108" height="88" rx="6" transform="rotate(-11 427 233)"/><rect class="geo-blk" x="26" y="-11" width="161" height="62" rx="6" transform="rotate(6 26 -11)"/><rect class="geo-blk" x="426" y="214" width="121" height="72" rx="6" transform="rotate(1 426 214)"/><rect class="geo-blk" x="301" y="264" width="165" height="69" rx="6" transform="rotate(2 301 264)"/><rect class="geo-blk" x="1159" y="289" width="128" height="117" rx="6" transform="rotate(-8 1159 289)"/><ellipse class="geo-park" cx="160" cy="400" rx="151" ry="66"/><path class="geo-st" d="M208 -619 L600 1139"/><path class="geo-st" d="M967 -635 L779 1155"/><path class="geo-st geo-st-s" d="M-300 94 L1500 86"/><path id="st-avto-profil" class="geo-st geo-st-m" d="M-289 437 L1489 151"/><text class="geo-st-name" dy="-24"><textPath href="#st-avto-profil" startOffset="27%" text-anchor="middle">улица Аксакова</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AP</b></span>
+          <span class="geo-label">Avto profil здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.405122%2C48.099649&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.099649%2C46.405122%3B70000001060172552" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.405122%2C48.099649" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -181,5 +194,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

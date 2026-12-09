@@ -2,8 +2,8 @@
 <html lang="ru" data-site="aeauto">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aeauto — автосервис в Северодвинске</title>
 <meta name="description" content="Aeauto, Северодвинск, Промышленный проезд, 2 ст5. Замена масла в двигателе, редукторе и АКПП, диагностика подвески и компьютерная диагностика. Шлифовка, расточка и гильзовка блока, вибростенд, тюнинг. Работаем в тёплом боксе.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=38a56f5f">
 <script src="/a/anim-init.js?v=1"></script>
@@ -214,6 +214,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/aeauto29" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.863251,64.557545" data-title="Aeauto на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="370" y="81" width="115" height="111" rx="6" transform="rotate(-12 370 81)"/><rect class="geo-blk" x="317" y="-30" width="168" height="103" rx="6" transform="rotate(-6 317 -30)"/><rect class="geo-blk" x="609" y="390" width="152" height="84" rx="6" transform="rotate(-12 609 390)"/><rect class="geo-blk" x="1074" y="385" width="126" height="81" rx="6" transform="rotate(-5 1074 385)"/><rect class="geo-blk" x="366" y="267" width="166" height="77" rx="6" transform="rotate(-3 366 267)"/><rect class="geo-blk" x="756" y="185" width="125" height="84" rx="6" transform="rotate(0 756 185)"/><rect class="geo-blk" x="1038" y="177" width="143" height="109" rx="6" transform="rotate(-13 1038 177)"/><rect class="geo-blk" x="1138" y="412" width="172" height="88" rx="6" transform="rotate(12 1138 412)"/><rect class="geo-blk" x="331" y="-11" width="160" height="105" rx="6" transform="rotate(2 331 -11)"/><rect class="geo-blk" x="1064" y="76" width="113" height="91" rx="6" transform="rotate(-7 1064 76)"/><rect class="geo-blk" x="12" y="342" width="104" height="76" rx="6" transform="rotate(-5 12 342)"/><rect class="geo-blk" x="479" y="374" width="153" height="77" rx="6" transform="rotate(-13 479 374)"/><rect class="geo-blk" x="348" y="494" width="157" height="61" rx="6" transform="rotate(14 348 494)"/><ellipse class="geo-park" cx="160" cy="400" rx="111" ry="68"/><path class="geo-st" d="M90 -577 L754 1097"/><path class="geo-st" d="M291 -489 L1289 1009"/><path class="geo-st geo-st-s" d="M-267 672 L1467 188"/><path id="st-aeauto" class="geo-st geo-st-m" d="M-262 552 L1462 36"/><text class="geo-st-name" dy="-24"><textPath href="#st-aeauto" startOffset="27%" text-anchor="middle">Промышленный проезд</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AE</b></span>
+          <span class="geo-label">Aeauto здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.557545%2C39.863251&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.863251%2C64.557545%3B70000001080325326" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.557545%2C39.863251" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -229,6 +242,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

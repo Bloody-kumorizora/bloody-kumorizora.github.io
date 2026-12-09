@@ -2,8 +2,8 @@
 <html lang="ru" data-site="diagnostic30">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diagnostic30 — автосервис в Астрахани</title>
 <meta name="description" content="Diagnostic30, Астрахань, улица Докучаева, 2/1. Компьютерная диагностика, ремонт электроники, стартеров и генераторов, тюнинг двигателя, изготовление ключей.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=c6640c35">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -169,6 +169,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79275829002" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/+79275829002" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="47.948252,46.290768" data-title="Diagnostic30 на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="155" y="288" width="145" height="66" rx="6" transform="rotate(4 155 288)"/><rect class="geo-blk" x="1021" y="481" width="150" height="92" rx="6" transform="rotate(-14 1021 481)"/><rect class="geo-blk" x="897" y="164" width="130" height="108" rx="6" transform="rotate(-12 897 164)"/><rect class="geo-blk" x="552" y="477" width="180" height="98" rx="6" transform="rotate(9 552 477)"/><rect class="geo-blk" x="31" y="10" width="159" height="82" rx="6" transform="rotate(7 31 10)"/><rect class="geo-blk" x="54" y="48" width="157" height="90" rx="6" transform="rotate(-2 54 48)"/><rect class="geo-blk" x="947" y="338" width="111" height="82" rx="6" transform="rotate(-5 947 338)"/><rect class="geo-blk" x="659" y="-29" width="152" height="66" rx="6" transform="rotate(4 659 -29)"/><rect class="geo-blk" x="1079" y="510" width="143" height="92" rx="6" transform="rotate(9 1079 510)"/><rect class="geo-blk" x="1071" y="208" width="145" height="125" rx="6" transform="rotate(2 1071 208)"/><rect class="geo-blk" x="794" y="266" width="151" height="79" rx="6" transform="rotate(-5 794 266)"/><rect class="geo-blk" x="109" y="371" width="175" height="130" rx="6" transform="rotate(9 109 371)"/><rect class="geo-blk" x="463" y="453" width="127" height="66" rx="6" transform="rotate(13 463 453)"/><ellipse class="geo-park" cx="170" cy="90" rx="150" ry="72"/><path class="geo-st" d="M758 -545 L-46 1065"/><path class="geo-st" d="M1431 -429 L273 949"/><path class="geo-st geo-st-s" d="M-234 -247 L1434 427"/><path id="st-diagnostic30" class="geo-st geo-st-m" d="M-235 -43 L1435 631"/><text class="geo-st-name" dy="-24"><textPath href="#st-diagnostic30" startOffset="27%" text-anchor="middle">улица Докучаева</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>D30</b></span>
+          <span class="geo-label">Diagnostic30 здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.290768%2C47.948252&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C47.948252%2C46.290768%3B70000001034624725" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.290768%2C47.948252" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -183,5 +196,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="garage-plus" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Garage+ — автосервис во Владимире</title>
 <meta name="description" content="Garage+, Владимир, улица Почаевский овраг, 1а. Ходовая и подвеска, шиномонтаж, механическая коробка и сцепление, замена масла и фильтров. Расскажите, что с машиной, и договоримся о дне.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=ef07ff4a">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -183,6 +183,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79005877647" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.402337,56.150607" data-title="Garage+ на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="769" y="344" width="156" height="73" rx="6" transform="rotate(7 769 344)"/><rect class="geo-blk" x="704" y="430" width="119" height="102" rx="6" transform="rotate(-7 704 430)"/><rect class="geo-blk" x="1175" y="166" width="150" height="120" rx="6" transform="rotate(3 1175 166)"/><rect class="geo-blk" x="584" y="472" width="180" height="121" rx="6" transform="rotate(6 584 472)"/><rect class="geo-blk" x="185" y="186" width="99" height="65" rx="6" transform="rotate(-9 185 186)"/><rect class="geo-blk" x="61" y="32" width="111" height="105" rx="6" transform="rotate(1 61 32)"/><rect class="geo-blk" x="762" y="374" width="107" height="84" rx="6" transform="rotate(8 762 374)"/><rect class="geo-blk" x="100" y="452" width="157" height="130" rx="6" transform="rotate(-2 100 452)"/><rect class="geo-blk" x="236" y="510" width="129" height="67" rx="6" transform="rotate(-13 236 510)"/><rect class="geo-blk" x="1025" y="261" width="149" height="62" rx="6" transform="rotate(-14 1025 261)"/><rect class="geo-blk" x="406" y="454" width="166" height="60" rx="6" transform="rotate(-10 406 454)"/><rect class="geo-blk" x="615" y="135" width="107" height="123" rx="6" transform="rotate(-4 615 135)"/><rect class="geo-blk" x="-15" y="283" width="99" height="120" rx="6" transform="rotate(-8 -15 283)"/><ellipse class="geo-park" cx="160" cy="400" rx="136" ry="71"/><path class="geo-st" d="M153 -604 L659 1124"/><path class="geo-st" d="M899 -638 L791 1158"/><path class="geo-st geo-st-s" d="M-251 382 L1451 -202"/><path id="st-garage-plus" class="geo-st geo-st-m" d="M-288 440 L1488 148"/><text class="geo-st-name" dy="-24"><textPath href="#st-garage-plus" startOffset="27%" text-anchor="middle">улица Почаевский овраг</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>GA</b></span>
+          <span class="geo-label">Garage+ здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.150607%2C40.402337&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.402337%2C56.150607%3B70000001034571812" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.150607%2C40.402337" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -198,6 +211,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

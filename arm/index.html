@@ -2,8 +2,8 @@
 <html lang="ru" data-site="arm" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arm — автосервис в Екатеринбурге</title>
 <meta name="description" content="Arm, Екатеринбург, улица Толедова, 49. Ходовая и подвеска, кузовной ремонт, тюнинг. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=7ca02b68">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -175,6 +175,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79122112233" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="60.540053,56.857899" data-title="Arm на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1083" y="269" width="149" height="81" rx="6" transform="rotate(-1 1083 269)"/><rect class="geo-blk" x="560" y="24" width="100" height="127" rx="6" transform="rotate(4 560 24)"/><rect class="geo-blk" x="710" y="370" width="156" height="115" rx="6" transform="rotate(8 710 370)"/><rect class="geo-blk" x="-6" y="247" width="172" height="118" rx="6" transform="rotate(7 -6 247)"/><rect class="geo-blk" x="380" y="11" width="171" height="60" rx="6" transform="rotate(-5 380 11)"/><rect class="geo-blk" x="1033" y="-24" width="109" height="94" rx="6" transform="rotate(-9 1033 -24)"/><rect class="geo-blk" x="-16" y="373" width="95" height="80" rx="6" transform="rotate(10 -16 373)"/><rect class="geo-blk" x="1193" y="380" width="162" height="99" rx="6" transform="rotate(11 1193 380)"/><rect class="geo-blk" x="256" y="223" width="174" height="100" rx="6" transform="rotate(4 256 223)"/><rect class="geo-blk" x="171" y="133" width="149" height="67" rx="6" transform="rotate(0 171 133)"/><rect class="geo-blk" x="342" y="240" width="170" height="95" rx="6" transform="rotate(-4 342 240)"/><rect class="geo-blk" x="1158" y="149" width="186" height="88" rx="6" transform="rotate(-13 1158 149)"/><rect class="geo-blk" x="368" y="158" width="125" height="77" rx="6" transform="rotate(-5 368 158)"/><ellipse class="geo-park" cx="1040" cy="420" rx="144" ry="84"/><path class="geo-st" d="M-85 -510 L847 1030"/><path class="geo-st" d="M270 -445 L1388 965"/><path class="geo-st geo-st-s" d="M-269 326 L1469 -146"/><path id="st-arm" class="geo-st geo-st-m" d="M-252 584 L1452 4"/><text class="geo-st-name" dy="-24"><textPath href="#st-arm" startOffset="27%" text-anchor="middle">улица Толедова</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AR</b></span>
+          <span class="geo-label">Arm здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.857899%2C60.540053&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C60.540053%2C56.857899%3B70000001087462879" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.857899%2C60.540053" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -190,6 +203,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

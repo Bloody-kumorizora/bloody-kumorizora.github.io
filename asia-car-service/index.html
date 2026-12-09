@@ -2,8 +2,8 @@
 <html lang="ru" data-site="asia-car-service">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Asia car service — автосервис в Екатеринбурге</title>
 <meta name="description" content="Asia car service, Екатеринбург, улица Академика Вонсовского, 1а лит Ж. Компьютерная диагностика, развал-схождение, ходовая и подвеска, дизельные двигатели. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=a8ca31e7">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -184,6 +184,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/club102155983" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="60.566759,56.775837" data-title="Asia car service на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="796" y="232" width="183" height="73" rx="6" transform="rotate(8 796 232)"/><rect class="geo-blk" x="293" y="385" width="104" height="113" rx="6" transform="rotate(-4 293 385)"/><rect class="geo-blk" x="1143" y="239" width="108" height="130" rx="6" transform="rotate(10 1143 239)"/><rect class="geo-blk" x="24" y="409" width="145" height="99" rx="6" transform="rotate(1 24 409)"/><rect class="geo-blk" x="880" y="161" width="140" height="126" rx="6" transform="rotate(8 880 161)"/><rect class="geo-blk" x="399" y="279" width="158" height="99" rx="6" transform="rotate(14 399 279)"/><rect class="geo-blk" x="346" y="300" width="100" height="78" rx="6" transform="rotate(-13 346 300)"/><rect class="geo-blk" x="321" y="186" width="96" height="76" rx="6" transform="rotate(-9 321 186)"/><rect class="geo-blk" x="630" y="4" width="124" height="127" rx="6" transform="rotate(0 630 4)"/><rect class="geo-blk" x="296" y="311" width="136" height="89" rx="6" transform="rotate(-8 296 311)"/><rect class="geo-blk" x="88" y="266" width="171" height="127" rx="6" transform="rotate(5 88 266)"/><ellipse class="geo-park" cx="170" cy="90" rx="169" ry="76"/><path class="geo-st" d="M808 -555 L42 1075"/><path class="geo-st" d="M1214 -570 L520 1090"/><path class="geo-st geo-st-s" d="M-260 164 L1460 696"/><path id="st-asia-car-service" class="geo-st geo-st-m" d="M-250 -0 L1450 588"/><text class="geo-st-name" dy="-24"><textPath href="#st-asia-car-service" startOffset="27%" text-anchor="middle">улица Академика Вонсовского</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AC</b></span>
+          <span class="geo-label">Asia car service здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.775837%2C60.566759&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C60.566759%2C56.775837%3B70000001020273702" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.775837%2C60.566759" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -199,6 +212,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

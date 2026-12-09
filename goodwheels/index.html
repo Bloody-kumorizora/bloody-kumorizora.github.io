@@ -2,8 +2,8 @@
 <html lang="ru" data-site="goodwheels">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Goodwheels — автосервис в Великом Новгороде</title>
 <meta name="description" content="Goodwheels, Великий Новгород, Большая Московская улица, 67 ст2. Шиномонтаж и ремонт порезов, ходовая, двигатели, кондиционеры, сварка, эвакуатор. Каждый день до 23:00.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=1a340ea7">
 <script src="/a/anim-init.js?v=1"></script>
@@ -208,6 +208,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79960672113" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="31.301771,58.54334" data-title="Goodwheels на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="41" y="409" width="140" height="86" rx="6" transform="rotate(8 41 409)"/><rect class="geo-blk" x="269" y="78" width="180" height="113" rx="6" transform="rotate(-14 269 78)"/><rect class="geo-blk" x="838" y="80" width="150" height="83" rx="6" transform="rotate(5 838 80)"/><rect class="geo-blk" x="179" y="166" width="117" height="65" rx="6" transform="rotate(-11 179 166)"/><rect class="geo-blk" x="1086" y="461" width="163" height="98" rx="6" transform="rotate(-11 1086 461)"/><rect class="geo-blk" x="409" y="144" width="166" height="113" rx="6" transform="rotate(11 409 144)"/><rect class="geo-blk" x="889" y="63" width="99" height="119" rx="6" transform="rotate(6 889 63)"/><rect class="geo-blk" x="548" y="45" width="100" height="89" rx="6" transform="rotate(11 548 45)"/><rect class="geo-blk" x="1122" y="134" width="179" height="68" rx="6" transform="rotate(-14 1122 134)"/><rect class="geo-blk" x="1130" y="337" width="160" height="105" rx="6" transform="rotate(-1 1130 337)"/><rect class="geo-blk" x="215" y="59" width="161" height="90" rx="6" transform="rotate(-11 215 59)"/><rect class="geo-blk" x="485" y="456" width="190" height="119" rx="6" transform="rotate(8 485 456)"/><ellipse class="geo-park" cx="170" cy="90" rx="118" ry="90"/><path class="geo-st" d="M13 -550 L799 1070"/><path class="geo-st" d="M329 -486 L1335 1006"/><path class="geo-st geo-st-s" d="M-260 696 L1460 164"/><path id="st-goodwheels" class="geo-st geo-st-m" d="M-257 570 L1457 18"/><text class="geo-st-name" dy="-24"><textPath href="#st-goodwheels" startOffset="27%" text-anchor="middle">Большая Московская улица</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>GW</b></span>
+          <span class="geo-label">Goodwheels здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~58.54334%2C31.301771&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C31.301771%2C58.54334%3B70000001055259658" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=58.54334%2C31.301771" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -223,6 +236,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

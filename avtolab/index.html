@@ -2,8 +2,8 @@
 <html lang="ru" data-site="avtolab" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>АвтоLab — автосервис в Архангельске</title>
 <meta name="description" content="АвтоLab, Архангельск, Соломбала. Кузовной ремонт, антикоррозийная обработка, шиномонтаж легковых и грузовых машин, хранение шин.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=930d4e05">
 <script src="/a/anim-init.js?v=1"></script>
@@ -195,6 +195,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/autolab_arh" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.520835,64.566984" data-title="АвтоLab на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1030" y="316" width="189" height="117" rx="6" transform="rotate(-9 1030 316)"/><rect class="geo-blk" x="625" y="457" width="117" height="79" rx="6" transform="rotate(10 625 457)"/><rect class="geo-blk" x="-26" y="373" width="188" height="129" rx="6" transform="rotate(-3 -26 373)"/><rect class="geo-blk" x="505" y="425" width="98" height="65" rx="6" transform="rotate(5 505 425)"/><rect class="geo-blk" x="853" y="102" width="95" height="78" rx="6" transform="rotate(-10 853 102)"/><rect class="geo-blk" x="758" y="396" width="181" height="78" rx="6" transform="rotate(13 758 396)"/><rect class="geo-blk" x="935" y="492" width="172" height="70" rx="6" transform="rotate(3 935 492)"/><rect class="geo-blk" x="839" y="325" width="99" height="126" rx="6" transform="rotate(-14 839 325)"/><rect class="geo-blk" x="505" y="445" width="175" height="121" rx="6" transform="rotate(-13 505 445)"/><rect class="geo-blk" x="-15" y="445" width="145" height="105" rx="6" transform="rotate(8 -15 445)"/><rect class="geo-blk" x="297" y="410" width="115" height="94" rx="6" transform="rotate(-5 297 410)"/><rect class="geo-blk" x="121" y="182" width="96" height="63" rx="6" transform="rotate(7 121 182)"/><rect class="geo-blk" x="118" y="221" width="167" height="102" rx="6" transform="rotate(0 118 221)"/><rect class="geo-blk" x="61" y="229" width="171" height="90" rx="6" transform="rotate(14 61 229)"/><ellipse class="geo-park" cx="160" cy="400" rx="165" ry="74"/><path class="geo-st" d="M-27 -538 L807 1058"/><path class="geo-st" d="M495 -557 L1251 1077"/><path class="geo-st geo-st-s" d="M-284 259 L1484 -79"/><path id="st-avtolab" class="geo-st geo-st-m" d="M-248 595 L1448 -7"/><text class="geo-st-name" dy="-24"><textPath href="#st-avtolab" startOffset="27%" text-anchor="middle">Соломбала</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AL</b></span>
+          <span class="geo-label">АвтоLab здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.566984%2C40.520835&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.520835%2C64.566984%3B70000001039004736" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.566984%2C40.520835" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +223,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

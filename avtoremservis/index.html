@@ -2,8 +2,8 @@
 <html lang="ru" data-site="avtoremservis" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>АвтоРемСервис — автосервис в Великом Новгороде</title>
 <meta name="description" content="АвтоРемСервис, Великий Новгород, Студенческая улица, 33а. Ремонт ходовой и бензиновых двигателей, развал-схождение, МКПП, стартеры и генераторы.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=ba49438c">
 <script src="/a/anim-init.js?v=1"></script>
@@ -195,6 +195,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79116050469" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="31.309201,58.534517" data-title="АвтоРемСервис на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="36" y="205" width="108" height="112" rx="6" transform="rotate(7 36 205)"/><rect class="geo-blk" x="628" y="112" width="180" height="129" rx="6" transform="rotate(-10 628 112)"/><rect class="geo-blk" x="270" y="131" width="167" height="105" rx="6" transform="rotate(-4 270 131)"/><rect class="geo-blk" x="104" y="-17" width="114" height="93" rx="6" transform="rotate(1 104 -17)"/><rect class="geo-blk" x="1128" y="158" width="153" height="115" rx="6" transform="rotate(12 1128 158)"/><rect class="geo-blk" x="1035" y="175" width="154" height="67" rx="6" transform="rotate(-3 1035 175)"/><rect class="geo-blk" x="1058" y="295" width="131" height="91" rx="6" transform="rotate(-14 1058 295)"/><rect class="geo-blk" x="918" y="168" width="121" height="64" rx="6" transform="rotate(-9 918 168)"/><rect class="geo-blk" x="821" y="218" width="133" height="85" rx="6" transform="rotate(12 821 218)"/><rect class="geo-blk" x="269" y="75" width="109" height="107" rx="6" transform="rotate(7 269 75)"/><rect class="geo-blk" x="784" y="363" width="169" height="116" rx="6" transform="rotate(-7 784 363)"/><rect class="geo-blk" x="1116" y="-17" width="94" height="86" rx="6" transform="rotate(14 1116 -17)"/><rect class="geo-blk" x="112" y="26" width="174" height="123" rx="6" transform="rotate(-4 112 26)"/><ellipse class="geo-park" cx="1040" cy="420" rx="144" ry="84"/><path class="geo-st" d="M434 -640 L398 1160"/><path class="geo-st" d="M1048 -603 L534 1123"/><path class="geo-st geo-st-s" d="M-297 500 L1497 360"/><path id="st-avtoremservis" class="geo-st geo-st-m" d="M-299 244 L1499 344"/><text class="geo-st-name" dy="-24"><textPath href="#st-avtoremservis" startOffset="27%" text-anchor="middle">Студенческая улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>АР</b></span>
+          <span class="geo-label">АвтоРемСервис здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~58.534517%2C31.309201&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C31.309201%2C58.534517%3B10837314884398399" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=58.534517%2C31.309201" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +223,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

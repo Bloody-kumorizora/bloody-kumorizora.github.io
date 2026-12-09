@@ -2,8 +2,8 @@
 <html lang="ru" data-site="ard" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ard — автосервис в Воронеже</title>
 <meta name="description" content="Ard, Воронеж, Ударная улица, 56/2. Ходовая и подвеска, замена масла и фильтров, ремонт двигателя, дизельные двигатели. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=6c1df271">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -177,6 +177,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/club238885142" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.148563,51.644387" data-title="Ard на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="853" y="203" width="101" height="84" rx="6" transform="rotate(1 853 203)"/><rect class="geo-blk" x="519" y="100" width="155" height="60" rx="6" transform="rotate(-12 519 100)"/><rect class="geo-blk" x="900" y="279" width="114" height="63" rx="6" transform="rotate(-1 900 279)"/><rect class="geo-blk" x="715" y="426" width="184" height="90" rx="6" transform="rotate(1 715 426)"/><rect class="geo-blk" x="1011" y="473" width="160" height="116" rx="6" transform="rotate(14 1011 473)"/><rect class="geo-blk" x="781" y="52" width="120" height="114" rx="6" transform="rotate(-1 781 52)"/><rect class="geo-blk" x="804" y="436" width="138" height="108" rx="6" transform="rotate(7 804 436)"/><rect class="geo-blk" x="776" y="265" width="98" height="62" rx="6" transform="rotate(14 776 265)"/><rect class="geo-blk" x="896" y="332" width="178" height="126" rx="6" transform="rotate(-13 896 332)"/><rect class="geo-blk" x="472" y="479" width="175" height="126" rx="6" transform="rotate(-8 472 479)"/><rect class="geo-blk" x="374" y="9" width="95" height="130" rx="6" transform="rotate(-14 374 9)"/><rect class="geo-blk" x="801" y="416" width="170" height="129" rx="6" transform="rotate(-9 801 416)"/><rect class="geo-blk" x="828" y="320" width="145" height="109" rx="6" transform="rotate(-13 828 320)"/><ellipse class="geo-park" cx="1040" cy="420" rx="139" ry="67"/><path class="geo-st" d="M-44 -525 L838 1045"/><path class="geo-st" d="M876 -639 L800 1159"/><path class="geo-st geo-st-s" d="M-282 611 L1482 249"/><path id="st-ard" class="geo-st geo-st-m" d="M-285 460 L1485 128"/><text class="geo-st-name" dy="-24"><textPath href="#st-ard" startOffset="27%" text-anchor="middle">Ударная улица</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AR</b></span>
+          <span class="geo-label">Ard здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.644387%2C39.148563&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.148563%2C51.644387%3B70000001100880745" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.644387%2C39.148563" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -192,6 +205,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

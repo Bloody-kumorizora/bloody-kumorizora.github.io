@@ -2,8 +2,8 @@
 <html lang="ru" data-site="4x4-vrn">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>4x4 vrn — автосервис в Новой Усмани</title>
 <meta name="description" content="4x4 vrn, с. Новая Усмань, Ольховый переулок, 1а. Ходовая и подвеска, дизельные двигатели, ремонт двигателя, тюнинг. Расскажите, что с машиной, и договоримся о дне. Запчасти можно подобрать у нас.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=fe4e8b5f">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -184,6 +184,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/public71950802" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.400999,51.662268" data-title="4x4 vrn на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="794" y="323" width="159" height="99" rx="6" transform="rotate(-14 794 323)"/><rect class="geo-blk" x="695" y="444" width="176" height="95" rx="6" transform="rotate(-4 695 444)"/><rect class="geo-blk" x="422" y="463" width="146" height="116" rx="6" transform="rotate(-3 422 463)"/><rect class="geo-blk" x="859" y="339" width="163" height="110" rx="6" transform="rotate(-11 859 339)"/><rect class="geo-blk" x="812" y="428" width="142" height="64" rx="6" transform="rotate(-10 812 428)"/><rect class="geo-blk" x="947" y="-21" width="97" height="118" rx="6" transform="rotate(2 947 -21)"/><rect class="geo-blk" x="-28" y="335" width="136" height="120" rx="6" transform="rotate(14 -28 335)"/><rect class="geo-blk" x="1174" y="180" width="91" height="63" rx="6" transform="rotate(5 1174 180)"/><rect class="geo-blk" x="670" y="43" width="118" height="85" rx="6" transform="rotate(4 670 43)"/><rect class="geo-blk" x="-20" y="426" width="167" height="80" rx="6" transform="rotate(-1 -20 426)"/><rect class="geo-blk" x="463" y="71" width="183" height="77" rx="6" transform="rotate(11 463 71)"/><rect class="geo-blk" x="710" y="502" width="139" height="108" rx="6" transform="rotate(-14 710 502)"/><ellipse class="geo-park" cx="1020" cy="110" rx="128" ry="86"/><path class="geo-st" d="M300 -639 L400 1159"/><path class="geo-st" d="M824 -640 L780 1160"/><path class="geo-st geo-st-s" d="M-300 62 L1500 118"/><path id="st-4x4-vrn" class="geo-st geo-st-m" d="M-298 236 L1498 352"/><text class="geo-st-name" dy="-24"><textPath href="#st-4x4-vrn" startOffset="27%" text-anchor="middle">Ольховый переулок</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>4</b></span>
+          <span class="geo-label">4x4 vrn здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.662268%2C39.400999&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.400999%2C51.662268%3B70000001025766805" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.662268%2C39.400999" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -199,6 +212,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

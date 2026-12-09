@@ -2,8 +2,8 @@
 <html lang="ru" data-site="as-center">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>As-center — автосервис в Астрахани</title>
 <meta name="description" content="As-center, Астрахань, 1-й Таманский переулок, 21/1. Автосервис в Таманском переулке, без выходных до 23:00. Расскажите, что с машиной, и договоримся о времени.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=ba49438c">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -167,6 +167,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79819045609" target="_blank" rel="noopener">WhatsApp +7 981 904-56-09</a>, <a href="https://wa.me/79882911444" target="_blank" rel="noopener">WhatsApp +7 988 291-14-44</a>, <a href="https://t.me/+79819045609" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.025016,46.327354" data-title="As-center на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="807" y="85" width="94" height="120" rx="6" transform="rotate(-3 807 85)"/><rect class="geo-blk" x="449" y="96" width="99" height="106" rx="6" transform="rotate(10 449 96)"/><rect class="geo-blk" x="1094" y="128" width="103" height="116" rx="6" transform="rotate(3 1094 128)"/><rect class="geo-blk" x="659" y="94" width="132" height="99" rx="6" transform="rotate(-14 659 94)"/><rect class="geo-blk" x="149" y="21" width="97" height="81" rx="6" transform="rotate(-12 149 21)"/><rect class="geo-blk" x="29" y="368" width="172" height="92" rx="6" transform="rotate(-7 29 368)"/><rect class="geo-blk" x="632" y="504" width="102" height="80" rx="6" transform="rotate(0 632 504)"/><rect class="geo-blk" x="69" y="294" width="168" height="95" rx="6" transform="rotate(-4 69 294)"/><rect class="geo-blk" x="157" y="287" width="150" height="115" rx="6" transform="rotate(4 157 287)"/><rect class="geo-blk" x="272" y="273" width="177" height="62" rx="6" transform="rotate(4 272 273)"/><rect class="geo-blk" x="733" y="150" width="188" height="113" rx="6" transform="rotate(11 733 150)"/><ellipse class="geo-park" cx="170" cy="90" rx="138" ry="90"/><path class="geo-st" d="M719 -576 L53 1096"/><path class="geo-st" d="M681 -635 L877 1155"/><path class="geo-st geo-st-s" d="M-300 87 L1500 93"/><path id="st-as-center" class="geo-st geo-st-m" d="M-299 244 L1499 344"/><text class="geo-st-name" dy="-24"><textPath href="#st-as-center" startOffset="27%" text-anchor="middle">1-й Таманский переулок</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AS</b></span>
+          <span class="geo-label">As-center здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.327354%2C48.025016&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.025016%2C46.327354%3B70000001099161898" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.327354%2C48.025016" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -181,5 +194,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

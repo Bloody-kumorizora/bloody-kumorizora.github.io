@@ -2,8 +2,8 @@
 <html lang="ru" data-site="auto-time">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auto-time — автосервис во Владимире</title>
 <meta name="description" content="Auto-time, Владимир, Северная улица, 100 к1. Шиномонтаж, ходовая и подвеска, ремонт двигателя, замена масла и фильтров. Расскажите, что с машиной, и договоримся о дне.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=0c0e646d">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -182,6 +182,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79040327929" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.395864,56.144155" data-title="Auto-time на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="60" y="412" width="116" height="95" rx="6" transform="rotate(8 60 412)"/><rect class="geo-blk" x="52" y="373" width="129" height="100" rx="6" transform="rotate(10 52 373)"/><rect class="geo-blk" x="210" y="284" width="166" height="80" rx="6" transform="rotate(5 210 284)"/><rect class="geo-blk" x="249" y="451" width="116" height="63" rx="6" transform="rotate(-11 249 451)"/><rect class="geo-blk" x="25" y="96" width="169" height="85" rx="6" transform="rotate(-11 25 96)"/><rect class="geo-blk" x="945" y="142" width="105" height="127" rx="6" transform="rotate(-3 945 142)"/><rect class="geo-blk" x="521" y="-21" width="111" height="128" rx="6" transform="rotate(-1 521 -21)"/><rect class="geo-blk" x="168" y="214" width="103" height="63" rx="6" transform="rotate(8 168 214)"/><rect class="geo-blk" x="39" y="45" width="181" height="84" rx="6" transform="rotate(-3 39 45)"/><rect class="geo-blk" x="119" y="36" width="96" height="114" rx="6" transform="rotate(-5 119 36)"/><rect class="geo-blk" x="1195" y="36" width="163" height="91" rx="6" transform="rotate(-8 1195 36)"/><rect class="geo-blk" x="976" y="191" width="184" height="119" rx="6" transform="rotate(-6 976 191)"/><rect class="geo-blk" x="425" y="-22" width="99" height="81" rx="6" transform="rotate(-7 425 -22)"/><ellipse class="geo-park" cx="1020" cy="110" rx="132" ry="89"/><path class="geo-st" d="M-45 -528 L825 1048"/><path class="geo-st" d="M597 -614 L1025 1134"/><path class="geo-st geo-st-s" d="M-281 613 L1481 247"/><path id="st-auto-time" class="geo-st geo-st-m" d="M-258 566 L1458 22"/><text class="geo-st-name" dy="-24"><textPath href="#st-auto-time" startOffset="27%" text-anchor="middle">Северная улица</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AT</b></span>
+          <span class="geo-label">Auto-time здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.144155%2C40.395864&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.395864%2C56.144155%3B8304040094103020" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.144155%2C40.395864" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -197,6 +210,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="dr-motor" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dr.Мотор — автосервис в Астрахани</title>
 <meta name="description" content="Dr.Мотор, Астрахань, 5-я Керченская улица, 4/7. Ремонт турбин, дизельных и бензиновых двигателей: шлифовка, расточка, гильзовка, опрессовка. Компьютерная диагностика.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=0959503b">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -168,6 +168,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79371312935" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="47.970087,46.344399" data-title="Dr.Мотор на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="611" y="389" width="118" height="100" rx="6" transform="rotate(13 611 389)"/><rect class="geo-blk" x="399" y="37" width="147" height="103" rx="6" transform="rotate(-6 399 37)"/><rect class="geo-blk" x="439" y="344" width="116" height="113" rx="6" transform="rotate(8 439 344)"/><rect class="geo-blk" x="1154" y="329" width="167" height="80" rx="6" transform="rotate(-6 1154 329)"/><rect class="geo-blk" x="1056" y="306" width="105" height="77" rx="6" transform="rotate(10 1056 306)"/><rect class="geo-blk" x="73" y="57" width="96" height="65" rx="6" transform="rotate(-8 73 57)"/><rect class="geo-blk" x="64" y="158" width="181" height="130" rx="6" transform="rotate(-8 64 158)"/><rect class="geo-blk" x="1107" y="193" width="113" height="99" rx="6" transform="rotate(1 1107 193)"/><rect class="geo-blk" x="283" y="247" width="138" height="121" rx="6" transform="rotate(-2 283 247)"/><rect class="geo-blk" x="367" y="-38" width="168" height="124" rx="6" transform="rotate(-12 367 -38)"/><rect class="geo-blk" x="831" y="80" width="145" height="81" rx="6" transform="rotate(-12 831 80)"/><rect class="geo-blk" x="107" y="45" width="97" height="62" rx="6" transform="rotate(-8 107 45)"/><rect class="geo-blk" x="504" y="374" width="166" height="111" rx="6" transform="rotate(3 504 374)"/><ellipse class="geo-park" cx="1040" cy="420" rx="142" ry="88"/><path class="geo-st" d="M545 -620 L165 1140"/><path class="geo-st" d="M969 -631 L711 1151"/><path class="geo-st geo-st-s" d="M-300 401 L1500 459"/><path id="st-dr-motor" class="geo-st geo-st-m" d="M-291 168 L1491 420"/><text class="geo-st-name" dy="-24"><textPath href="#st-dr-motor" startOffset="27%" text-anchor="middle">5-я Керченская улица</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>DM</b></span>
+          <span class="geo-label">Dr.Мотор здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.344399%2C47.970087&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C47.970087%2C46.344399%3B70000001078718016" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.344399%2C47.970087" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -182,5 +195,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

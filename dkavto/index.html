@@ -2,8 +2,8 @@
 <html lang="ru" data-site="dkavto" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dkavto — автосервис в Архангельске</title>
 <meta name="description" content="Dkavto, Архангельск, Талажское шоссе, 10 ст7. Автосервис на Талажском шоссе. Расскажите, что с машиной, и договоримся о дне.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=dbcf7a2a">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -167,6 +167,19 @@
           <div><dt>Написать</dt><dd><a href="https://t.me/dkavto29" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.57525,64.570757" data-title="Dkavto на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="950" y="240" width="111" height="63" rx="6" transform="rotate(-1 950 240)"/><rect class="geo-blk" x="1164" y="125" width="185" height="68" rx="6" transform="rotate(10 1164 125)"/><rect class="geo-blk" x="646" y="119" width="143" height="118" rx="6" transform="rotate(9 646 119)"/><rect class="geo-blk" x="848" y="257" width="117" height="128" rx="6" transform="rotate(-13 848 257)"/><rect class="geo-blk" x="1047" y="143" width="151" height="93" rx="6" transform="rotate(-9 1047 143)"/><rect class="geo-blk" x="12" y="432" width="164" height="129" rx="6" transform="rotate(14 12 432)"/><rect class="geo-blk" x="109" y="43" width="135" height="102" rx="6" transform="rotate(14 109 43)"/><rect class="geo-blk" x="537" y="-34" width="159" height="91" rx="6" transform="rotate(-6 537 -34)"/><rect class="geo-blk" x="1199" y="437" width="116" height="124" rx="6" transform="rotate(-11 1199 437)"/><rect class="geo-blk" x="61" y="385" width="168" height="101" rx="6" transform="rotate(4 61 385)"/><rect class="geo-blk" x="1028" y="79" width="171" height="75" rx="6" transform="rotate(1 1028 79)"/><rect class="geo-blk" x="646" y="507" width="133" height="72" rx="6" transform="rotate(9 646 507)"/><ellipse class="geo-park" cx="1040" cy="420" rx="167" ry="82"/><path class="geo-st" d="M583 -616 L169 1136"/><path class="geo-st" d="M798 -639 L870 1159"/><path class="geo-st geo-st-s" d="M-295 331 L1495 529"/><path id="st-dkavto" class="geo-st geo-st-m" d="M-274 81 L1474 507"/><text class="geo-st-name" dy="-24"><textPath href="#st-dkavto" startOffset="27%" text-anchor="middle">Талажское шоссе</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>DK</b></span>
+          <span class="geo-label">Dkavto здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.570757%2C40.57525&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.57525%2C64.570757%3B70000001118598867" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.570757%2C40.57525" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -181,5 +194,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

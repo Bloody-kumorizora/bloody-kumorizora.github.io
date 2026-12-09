@@ -2,8 +2,8 @@
 <html lang="ru" data-site="ams">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ams — автосервис в Северодвинске</title>
 <meta name="description" content="Ams, Северодвинск, Окружная улица, 38 ст18. Замена масла, в том числе аппаратная, и шиномонтаж.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=a8ca31e7">
 <script src="/a/anim-init.js?v=1"></script>
@@ -191,6 +191,19 @@
           <div><dt>Телефон</dt><dd><a href="tel:+79115500700">+7 911 550-07-00</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.858353,64.54745" data-title="Ams на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="798" y="354" width="149" height="84" rx="6" transform="rotate(-10 798 354)"/><rect class="geo-blk" x="222" y="476" width="122" height="86" rx="6" transform="rotate(-2 222 476)"/><rect class="geo-blk" x="495" y="466" width="102" height="103" rx="6" transform="rotate(14 495 466)"/><rect class="geo-blk" x="1000" y="0" width="98" height="76" rx="6" transform="rotate(-1 1000 0)"/><rect class="geo-blk" x="600" y="59" width="101" height="76" rx="6" transform="rotate(9 600 59)"/><rect class="geo-blk" x="11" y="390" width="127" height="105" rx="6" transform="rotate(12 11 390)"/><rect class="geo-blk" x="847" y="145" width="91" height="64" rx="6" transform="rotate(10 847 145)"/><rect class="geo-blk" x="426" y="520" width="136" height="94" rx="6" transform="rotate(-6 426 520)"/><rect class="geo-blk" x="1028" y="391" width="133" height="82" rx="6" transform="rotate(-12 1028 391)"/><rect class="geo-blk" x="-16" y="366" width="159" height="124" rx="6" transform="rotate(2 -16 366)"/><rect class="geo-blk" x="537" y="-21" width="97" height="109" rx="6" transform="rotate(6 537 -21)"/><rect class="geo-blk" x="1117" y="447" width="161" height="66" rx="6" transform="rotate(-13 1117 447)"/><ellipse class="geo-park" cx="1020" cy="110" rx="121" ry="79"/><path class="geo-st" d="M64 -583 L694 1103"/><path class="geo-st" d="M877 -638 L743 1158"/><path class="geo-st geo-st-s" d="M-278 629 L1478 231"/><path id="st-ams" class="geo-st geo-st-m" d="M-294 400 L1494 188"/><text class="geo-st-name" dy="-24"><textPath href="#st-ams" startOffset="27%" text-anchor="middle">Окружная улица</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AMS</b></span>
+          <span class="geo-label">Ams здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.54745%2C39.858353&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.858353%2C64.54745%3B70000001025237756" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.54745%2C39.858353" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -206,6 +219,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

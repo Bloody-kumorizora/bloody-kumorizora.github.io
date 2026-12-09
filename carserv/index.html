@@ -2,8 +2,8 @@
 <html lang="ru" data-site="carserv" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carserv — автосервис в Астрахани</title>
 <meta name="description" content="Carserv, Астрахань, улица Рождественского, 23а/3. Замена масла, ремонт ходовой, АКПП и бензиновых двигателей, шиномонтаж, диагностика и кондиционеры.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=6d986574">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -170,6 +170,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79171839868" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/+79171839868" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.062908,46.31282" data-title="Carserv на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1137" y="61" width="174" height="78" rx="6" transform="rotate(-8 1137 61)"/><rect class="geo-blk" x="758" y="90" width="133" height="87" rx="6" transform="rotate(-13 758 90)"/><rect class="geo-blk" x="1019" y="159" width="181" height="111" rx="6" transform="rotate(-11 1019 159)"/><rect class="geo-blk" x="523" y="81" width="187" height="80" rx="6" transform="rotate(7 523 81)"/><rect class="geo-blk" x="862" y="389" width="151" height="96" rx="6" transform="rotate(-2 862 389)"/><rect class="geo-blk" x="1065" y="61" width="119" height="80" rx="6" transform="rotate(-2 1065 61)"/><rect class="geo-blk" x="811" y="336" width="174" height="93" rx="6" transform="rotate(3 811 336)"/><rect class="geo-blk" x="1125" y="1" width="126" height="110" rx="6" transform="rotate(14 1125 1)"/><rect class="geo-blk" x="205" y="147" width="111" height="75" rx="6" transform="rotate(0 205 147)"/><rect class="geo-blk" x="964" y="181" width="154" height="67" rx="6" transform="rotate(-11 964 181)"/><rect class="geo-blk" x="740" y="466" width="103" height="120" rx="6" transform="rotate(13 740 466)"/><ellipse class="geo-park" cx="1020" cy="110" rx="166" ry="87"/><path class="geo-st" d="M845 -491 L-147 1011"/><path class="geo-st" d="M945 -633 L717 1153"/><path class="geo-st geo-st-s" d="M-231 85 L1431 775"/><path id="st-carserv" class="geo-st geo-st-m" d="M-237 -37 L1437 625"/><text class="geo-st-name" dy="-24"><textPath href="#st-carserv" startOffset="27%" text-anchor="middle">улица Рождественского</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>CS</b></span>
+          <span class="geo-label">Carserv здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.31282%2C48.062908&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.062908%2C46.31282%3B70000001062083181" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.31282%2C48.062908" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -184,5 +197,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

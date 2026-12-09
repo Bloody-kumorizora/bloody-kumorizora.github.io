@@ -2,8 +2,8 @@
 <html lang="ru" data-site="30-region" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30 регион — автосервис в Астрахани</title>
 <meta name="description" content="30 регион, Астрахань, Звёздная улица, 61Б. Кузовщик-маляр, автоэлектрик и слесари в одном боксе. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=7e46a916">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -181,6 +181,19 @@
           <div><dt>Написать</dt><dd><a href="https://t.me/+79086117145" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.07447,46.342444" data-title="30 регион на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="15" y="309" width="165" height="118" rx="6" transform="rotate(12 15 309)"/><rect class="geo-blk" x="165" y="185" width="142" height="130" rx="6" transform="rotate(-6 165 185)"/><rect class="geo-blk" x="1138" y="137" width="135" height="124" rx="6" transform="rotate(-3 1138 137)"/><rect class="geo-blk" x="680" y="448" width="168" height="90" rx="6" transform="rotate(-10 680 448)"/><rect class="geo-blk" x="395" y="510" width="139" height="78" rx="6" transform="rotate(-14 395 510)"/><rect class="geo-blk" x="1098" y="262" width="177" height="87" rx="6" transform="rotate(2 1098 262)"/><rect class="geo-blk" x="1075" y="318" width="111" height="72" rx="6" transform="rotate(-7 1075 318)"/><rect class="geo-blk" x="1106" y="347" width="90" height="100" rx="6" transform="rotate(-1 1106 347)"/><rect class="geo-blk" x="756" y="-36" width="118" height="119" rx="6" transform="rotate(0 756 -36)"/><rect class="geo-blk" x="689" y="465" width="144" height="102" rx="6" transform="rotate(9 689 465)"/><rect class="geo-blk" x="504" y="439" width="161" height="99" rx="6" transform="rotate(2 504 439)"/><rect class="geo-blk" x="601" y="425" width="171" height="107" rx="6" transform="rotate(9 601 425)"/><ellipse class="geo-park" cx="1040" cy="420" rx="111" ry="76"/><path class="geo-st" d="M-18 -563 L708 1083"/><path class="geo-st" d="M301 -502 L1261 1022"/><path class="geo-st geo-st-s" d="M-285 255 L1485 -75"/><path id="st-30-region" class="geo-st geo-st-m" d="M-266 540 L1466 48"/><text class="geo-st-name" dy="-24"><textPath href="#st-30-region" startOffset="27%" text-anchor="middle">Звёздная улица</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>30</b></span>
+          <span class="geo-label">30 регион здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.342444%2C48.07447&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.07447%2C46.342444%3B1126428187834402" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.342444%2C48.07447" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -196,6 +209,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

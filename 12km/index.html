@@ -2,8 +2,8 @@
 <html lang="ru" data-site="12km">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>12км — автосервис в Верхней Пышме</title>
 <meta name="description" content="12км, Верхняя Пышма, Строителей, 48а. Ремонт двигателя, ходовая и подвеска, стартеры и генераторы, механическая коробка и сцепление. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=34552c3e">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -176,6 +176,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79221775151" target="_blank" rel="noopener">WhatsApp +7 922 177-51-51</a>, <a href="https://wa.me/79505532510" target="_blank" rel="noopener">WhatsApp +7 950 553-25-10</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="60.607143,56.963627" data-title="12км на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="813" y="55" width="190" height="87" rx="6" transform="rotate(-14 813 55)"/><rect class="geo-blk" x="958" y="433" width="111" height="62" rx="6" transform="rotate(8 958 433)"/><rect class="geo-blk" x="5" y="377" width="150" height="69" rx="6" transform="rotate(-2 5 377)"/><rect class="geo-blk" x="690" y="77" width="140" height="92" rx="6" transform="rotate(14 690 77)"/><rect class="geo-blk" x="1006" y="299" width="120" height="125" rx="6" transform="rotate(-4 1006 299)"/><rect class="geo-blk" x="1040" y="60" width="186" height="89" rx="6" transform="rotate(-12 1040 60)"/><rect class="geo-blk" x="90" y="0" width="146" height="90" rx="6" transform="rotate(-7 90 0)"/><rect class="geo-blk" x="57" y="60" width="120" height="104" rx="6" transform="rotate(-14 57 60)"/><rect class="geo-blk" x="1060" y="378" width="113" height="77" rx="6" transform="rotate(2 1060 378)"/><rect class="geo-blk" x="776" y="195" width="134" height="120" rx="6" transform="rotate(-2 776 195)"/><rect class="geo-blk" x="486" y="441" width="130" height="89" rx="6" transform="rotate(-9 486 441)"/><rect class="geo-blk" x="1018" y="390" width="161" height="129" rx="6" transform="rotate(13 1018 390)"/><ellipse class="geo-park" cx="1020" cy="110" rx="113" ry="90"/><path class="geo-st" d="M-202 -428 L958 948"/><path class="geo-st" d="M426 -556 L1184 1076"/><path class="geo-st geo-st-s" d="M-244 401 L1444 -221"/><path id="st-12km" class="geo-st geo-st-m" d="M-234 631 L1434 -43"/><text class="geo-st-name" dy="-24"><textPath href="#st-12km" startOffset="27%" text-anchor="middle">Строителей</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>12</b></span>
+          <span class="geo-label">12км здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.963627%2C60.607143&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C60.607143%2C56.963627%3B70000001037189379" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.963627%2C60.607143" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -191,6 +204,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

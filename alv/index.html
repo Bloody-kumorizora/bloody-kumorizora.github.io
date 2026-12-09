@@ -2,8 +2,8 @@
 <html lang="ru" data-site="alv" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alv — автосервис в Воронеже</title>
 <meta name="description" content="Alv, Воронеж, улица Матросова, 207/2. Кузовной ремонт, ходовая и подвеска, автоэлектрика, ремонт двигателя. Расскажите, что с машиной, и договоримся о дне.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=1d34f117">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -183,6 +183,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79304090085" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.149389,51.644686" data-title="Alv на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1127" y="110" width="129" height="115" rx="6" transform="rotate(-8 1127 110)"/><rect class="geo-blk" x="625" y="-3" width="149" height="81" rx="6" transform="rotate(1 625 -3)"/><rect class="geo-blk" x="503" y="127" width="130" height="90" rx="6" transform="rotate(-10 503 127)"/><rect class="geo-blk" x="-29" y="99" width="98" height="122" rx="6" transform="rotate(-2 -29 99)"/><rect class="geo-blk" x="437" y="359" width="120" height="61" rx="6" transform="rotate(5 437 359)"/><rect class="geo-blk" x="995" y="476" width="110" height="74" rx="6" transform="rotate(-7 995 476)"/><rect class="geo-blk" x="602" y="463" width="97" height="99" rx="6" transform="rotate(8 602 463)"/><rect class="geo-blk" x="1128" y="271" width="170" height="84" rx="6" transform="rotate(-9 1128 271)"/><rect class="geo-blk" x="831" y="358" width="143" height="94" rx="6" transform="rotate(0 831 358)"/><rect class="geo-blk" x="686" y="117" width="91" height="129" rx="6" transform="rotate(-1 686 117)"/><rect class="geo-blk" x="820" y="36" width="131" height="118" rx="6" transform="rotate(12 820 36)"/><rect class="geo-blk" x="281" y="-40" width="143" height="105" rx="6" transform="rotate(-6 281 -40)"/><rect class="geo-blk" x="221" y="514" width="90" height="92" rx="6" transform="rotate(10 221 514)"/><ellipse class="geo-park" cx="1040" cy="420" rx="168" ry="75"/><path class="geo-st" d="M336 -640 L382 1160"/><path class="geo-st" d="M752 -637 L904 1157"/><path class="geo-st geo-st-s" d="M-248 731 L1448 129"/><path id="st-alv" class="geo-st geo-st-m" d="M-279 486 L1479 102"/><text class="geo-st-name" dy="-24"><textPath href="#st-alv" startOffset="27%" text-anchor="middle">улица Матросова</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AL</b></span>
+          <span class="geo-label">Alv здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~51.644686%2C39.149389&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.149389%2C51.644686%3B70000001057432688" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51.644686%2C39.149389" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -198,6 +211,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

@@ -9,7 +9,7 @@
   if (!SITE || !window.fetch) return;
   const PREFIX = "/" + SITE + "/api/";
   const KEY = "demo-leads:" + SITE;
-  const UTC = { "Europe/Astrakhan": 4, "Asia/Yekaterinburg": 5 }[html.dataset.tz] || 3;
+  const UTC = { "Europe/Kaliningrad": 2, "Europe/Astrakhan": 4, "Asia/Yekaterinburg": 5 }[html.dataset.tz] || 3;
   const STATUSES = ["new", "work", "done", "cancelled"];
   const PAGE = 50;
   const OWNER = { email: "demo@example.ru", name: "Владелец" };

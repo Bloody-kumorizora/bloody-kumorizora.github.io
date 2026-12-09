@@ -2,8 +2,8 @@
 <html lang="ru" data-site="avtosfera" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Avtosfera — автосервис в Астрахани</title>
 <meta name="description" content="Avtosfera, Астрахань, Звёздная улица, 35в. Шиномонтаж легковых и грузовых машин, выездной шиномонтаж, шины и диски. Датчики давления в шинах проверяем бесплатно.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=33e90ef2">
 <script src="/a/anim-init.js?v=1"></script>
@@ -194,6 +194,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79091991141" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/+79091991141" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.060271,46.330667" data-title="Avtosfera на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="-37" y="498" width="186" height="123" rx="6" transform="rotate(-14 -37 498)"/><rect class="geo-blk" x="62" y="378" width="126" height="121" rx="6" transform="rotate(-9 62 378)"/><rect class="geo-blk" x="418" y="-39" width="116" height="89" rx="6" transform="rotate(13 418 -39)"/><rect class="geo-blk" x="426" y="70" width="114" height="65" rx="6" transform="rotate(0 426 70)"/><rect class="geo-blk" x="899" y="468" width="173" height="99" rx="6" transform="rotate(13 899 468)"/><rect class="geo-blk" x="720" y="466" width="186" height="128" rx="6" transform="rotate(-14 720 466)"/><rect class="geo-blk" x="907" y="271" width="92" height="97" rx="6" transform="rotate(6 907 271)"/><rect class="geo-blk" x="1067" y="-30" width="170" height="89" rx="6" transform="rotate(3 1067 -30)"/><rect class="geo-blk" x="1044" y="338" width="129" height="80" rx="6" transform="rotate(-11 1044 338)"/><rect class="geo-blk" x="189" y="5" width="160" height="82" rx="6" transform="rotate(8 189 5)"/><rect class="geo-blk" x="254" y="497" width="127" height="73" rx="6" transform="rotate(12 254 497)"/><rect class="geo-blk" x="374" y="348" width="179" height="70" rx="6" transform="rotate(5 374 348)"/><ellipse class="geo-park" cx="160" cy="400" rx="158" ry="68"/><path class="geo-st" d="M117 -583 L749 1103"/><path class="geo-st" d="M920 -638 L788 1158"/><path class="geo-st geo-st-s" d="M-295 180 L1495 -0"/><path id="st-avtosfera" class="geo-st geo-st-m" d="M-287 446 L1487 142"/><text class="geo-st-name" dy="-24"><textPath href="#st-avtosfera" startOffset="27%" text-anchor="middle">Звёздная улица</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AS</b></span>
+          <span class="geo-label">Avtosfera здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.330667%2C48.060271&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.060271%2C46.330667%3B70000001054216516" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.330667%2C48.060271" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -209,6 +222,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

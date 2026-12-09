@@ -2,8 +2,8 @@
 <html lang="ru" data-site="car-vector">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Car-vector — автосервис во Владимире</title>
 <meta name="description" content="Car-vector, Владимир, улица Диктора Левитана, 59 ст2. Ходовая и подвеска, ремонт двигателя, дизельные двигатели, шиномонтаж. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=6c1df271">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -175,6 +175,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/carvector_33" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.372608,56.10568" data-title="Car-vector на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="690" y="415" width="188" height="97" rx="6" transform="rotate(12 690 415)"/><rect class="geo-blk" x="779" y="160" width="113" height="117" rx="6" transform="rotate(-4 779 160)"/><rect class="geo-blk" x="22" y="9" width="173" height="108" rx="6" transform="rotate(14 22 9)"/><rect class="geo-blk" x="1173" y="198" width="119" height="100" rx="6" transform="rotate(13 1173 198)"/><rect class="geo-blk" x="672" y="419" width="144" height="70" rx="6" transform="rotate(6 672 419)"/><rect class="geo-blk" x="1180" y="424" width="189" height="111" rx="6" transform="rotate(-3 1180 424)"/><rect class="geo-blk" x="463" y="478" width="131" height="103" rx="6" transform="rotate(10 463 478)"/><rect class="geo-blk" x="707" y="56" width="133" height="105" rx="6" transform="rotate(14 707 56)"/><rect class="geo-blk" x="621" y="61" width="135" height="82" rx="6" transform="rotate(-6 621 61)"/><rect class="geo-blk" x="918" y="270" width="159" height="69" rx="6" transform="rotate(-10 918 270)"/><rect class="geo-blk" x="625" y="15" width="157" height="106" rx="6" transform="rotate(-6 625 15)"/><rect class="geo-blk" x="63" y="317" width="90" height="129" rx="6" transform="rotate(-6 63 317)"/><rect class="geo-blk" x="786" y="223" width="142" height="74" rx="6" transform="rotate(-6 786 223)"/><ellipse class="geo-park" cx="160" cy="400" rx="120" ry="90"/><path class="geo-st" d="M382 -640 L338 1160"/><path class="geo-st" d="M731 -636 L895 1156"/><path class="geo-st geo-st-s" d="M-284 257 L1484 -77"/><path id="st-car-vector" class="geo-st geo-st-m" d="M-258 565 L1458 23"/><text class="geo-st-name" dy="-24"><textPath href="#st-car-vector" startOffset="27%" text-anchor="middle">улица Диктора Левитана</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>CV</b></span>
+          <span class="geo-label">Car-vector здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.10568%2C40.372608&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.372608%2C56.10568%3B70000001040434498" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.10568%2C40.372608" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -190,6 +203,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

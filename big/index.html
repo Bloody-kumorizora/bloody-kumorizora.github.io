@@ -2,8 +2,8 @@
 <html lang="ru" data-site="big">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Big — автосервис в Кулаковке</title>
 <meta name="description" content="Big, с. Кулаковка, шоссе Энергетиков, 15. Замена масла и фильтров, механическая коробка и сцепление, ремонт двигателя, шиномонтаж. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=56a0306d">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -176,6 +176,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79969131104" target="_blank" rel="noopener">WhatsApp +7 996 913-11-04</a>, <a href="https://wa.me/79275543990" target="_blank" rel="noopener">WhatsApp +7 927 554-39-90</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.080189,46.326855" data-title="Big на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1117" y="74" width="115" height="64" rx="6" transform="rotate(14 1117 74)"/><rect class="geo-blk" x="821" y="434" width="151" height="87" rx="6" transform="rotate(-6 821 434)"/><rect class="geo-blk" x="180" y="211" width="106" height="72" rx="6" transform="rotate(-12 180 211)"/><rect class="geo-blk" x="955" y="219" width="186" height="71" rx="6" transform="rotate(-8 955 219)"/><rect class="geo-blk" x="827" y="408" width="178" height="129" rx="6" transform="rotate(-12 827 408)"/><rect class="geo-blk" x="1129" y="58" width="169" height="84" rx="6" transform="rotate(-8 1129 58)"/><rect class="geo-blk" x="804" y="405" width="92" height="85" rx="6" transform="rotate(11 804 405)"/><rect class="geo-blk" x="224" y="199" width="173" height="67" rx="6" transform="rotate(-1 224 199)"/><rect class="geo-blk" x="825" y="27" width="172" height="105" rx="6" transform="rotate(13 825 27)"/><rect class="geo-blk" x="376" y="159" width="180" height="103" rx="6" transform="rotate(9 376 159)"/><rect class="geo-blk" x="584" y="86" width="169" height="100" rx="6" transform="rotate(0 584 86)"/><ellipse class="geo-park" cx="1040" cy="420" rx="111" ry="76"/><path class="geo-st" d="M346 -640 L386 1160"/><path class="geo-st" d="M856 -639 L772 1159"/><path class="geo-st geo-st-s" d="M-298 489 L1498 371"/><path id="st-big" class="geo-st geo-st-m" d="M-292 413 L1492 175"/><text class="geo-st-name" dy="-24"><textPath href="#st-big" startOffset="27%" text-anchor="middle">шоссе Энергетиков</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>BI</b></span>
+          <span class="geo-label">Big здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.326855%2C48.080189&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.080189%2C46.326855%3B70000001064329972" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.326855%2C48.080189" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -191,6 +204,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

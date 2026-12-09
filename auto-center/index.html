@@ -2,8 +2,8 @@
 <html lang="ru" data-site="auto-center" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auto Center — автосервис в Северодвинске</title>
 <meta name="description" content="Auto Center, Северодвинск, Советская улица, 27а ст3. Ремонт легковых машин и спецтехники, тюнинг, установка фаркопа. Работаем по записи.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=0b097137">
 <script src="/a/anim-init.js?v=1"></script>
@@ -195,6 +195,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/a.center29" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.837924,64.565196" data-title="Auto Center на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="156" y="128" width="146" height="89" rx="6" transform="rotate(1 156 128)"/><rect class="geo-blk" x="798" y="109" width="126" height="72" rx="6" transform="rotate(-8 798 109)"/><rect class="geo-blk" x="52" y="6" width="125" height="93" rx="6" transform="rotate(12 52 6)"/><rect class="geo-blk" x="6" y="438" width="184" height="82" rx="6" transform="rotate(-12 6 438)"/><rect class="geo-blk" x="-19" y="422" width="96" height="87" rx="6" transform="rotate(-3 -19 422)"/><rect class="geo-blk" x="-19" y="198" width="119" height="119" rx="6" transform="rotate(11 -19 198)"/><rect class="geo-blk" x="273" y="307" width="113" height="81" rx="6" transform="rotate(8 273 307)"/><rect class="geo-blk" x="255" y="466" width="115" height="61" rx="6" transform="rotate(-10 255 466)"/><rect class="geo-blk" x="-37" y="-37" width="112" height="112" rx="6" transform="rotate(-5 -37 -37)"/><rect class="geo-blk" x="421" y="257" width="96" height="69" rx="6" transform="rotate(-6 421 257)"/><rect class="geo-blk" x="359" y="172" width="170" height="115" rx="6" transform="rotate(-1 359 172)"/><rect class="geo-blk" x="308" y="143" width="132" height="64" rx="6" transform="rotate(-13 308 143)"/><rect class="geo-blk" x="1184" y="131" width="154" height="84" rx="6" transform="rotate(14 1184 131)"/><rect class="geo-blk" x="976" y="208" width="111" height="117" rx="6" transform="rotate(13 976 208)"/><ellipse class="geo-park" cx="1020" cy="110" rx="112" ry="62"/><path class="geo-st" d="M293 -638 L405 1158"/><path class="geo-st" d="M474 -560 L1214 1080"/><path class="geo-st geo-st-s" d="M-221 459 L1421 -279"/><path id="st-auto-center" class="geo-st geo-st-m" d="M-262 553 L1462 35"/><text class="geo-st-name" dy="-24"><textPath href="#st-auto-center" startOffset="27%" text-anchor="middle">Советская улица</textPath></text><path class="geo-route" d="M860 105 L860 294 L600 294 L600 266"/><circle class="geo-from" cx="860" cy="105" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AC</b></span>
+          <span class="geo-label">Auto Center здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.565196%2C39.837924&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.837924%2C64.565196%3B70000001080376757" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.565196%2C39.837924" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -210,6 +223,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

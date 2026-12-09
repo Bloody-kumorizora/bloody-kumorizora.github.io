@@ -2,8 +2,8 @@
 <html lang="ru" data-site="autoswap">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AutoSwap — автосервис в Северодвинске</title>
 <meta name="description" content="AutoSwap, Северодвинск, Архангельское шоссе, 114 ст18. Заправка и ремонт кондиционеров, компьютерная диагностика, замена масла, ремонт выхлопа и сварка.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=e8b388c0">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -170,6 +170,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/autoswapcenter" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.765129,64.558574" data-title="AutoSwap на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="345" y="346" width="183" height="97" rx="6" transform="rotate(14 345 346)"/><rect class="geo-blk" x="24" y="265" width="125" height="87" rx="6" transform="rotate(2 24 265)"/><rect class="geo-blk" x="731" y="496" width="92" height="66" rx="6" transform="rotate(-3 731 496)"/><rect class="geo-blk" x="95" y="176" width="154" height="111" rx="6" transform="rotate(2 95 176)"/><rect class="geo-blk" x="836" y="228" width="128" height="86" rx="6" transform="rotate(-1 836 228)"/><rect class="geo-blk" x="522" y="497" width="116" height="103" rx="6" transform="rotate(-7 522 497)"/><rect class="geo-blk" x="790" y="230" width="104" height="62" rx="6" transform="rotate(-5 790 230)"/><rect class="geo-blk" x="207" y="403" width="145" height="98" rx="6" transform="rotate(12 207 403)"/><rect class="geo-blk" x="147" y="374" width="154" height="100" rx="6" transform="rotate(-3 147 374)"/><rect class="geo-blk" x="50" y="380" width="132" height="107" rx="6" transform="rotate(8 50 380)"/><rect class="geo-blk" x="580" y="467" width="179" height="72" rx="6" transform="rotate(-3 580 467)"/><rect class="geo-blk" x="1160" y="155" width="122" height="86" rx="6" transform="rotate(-7 1160 155)"/><rect class="geo-blk" x="-26" y="57" width="182" height="72" rx="6" transform="rotate(-10 -26 57)"/><ellipse class="geo-park" cx="1020" cy="110" rx="169" ry="67"/><path class="geo-st" d="M323 -640 L357 1160"/><path class="geo-st" d="M563 -605 L1061 1125"/><path class="geo-st geo-st-s" d="M-299 53 L1499 127"/><path id="st-autoswap" class="geo-st geo-st-m" d="M-299 243 L1499 345"/><text class="geo-st-name" dy="-24"><textPath href="#st-autoswap" startOffset="27%" text-anchor="middle">Архангельское шоссе</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AS</b></span>
+          <span class="geo-label">AutoSwap здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.558574%2C39.765129&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.765129%2C64.558574%3B70000001102236090" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.558574%2C39.765129" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -184,5 +197,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="100avto">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>100авто — автосервис в Первоуральске</title>
 <meta name="description" content="100авто, Первоуральск, Лесничество, 30. Ходовая и подвеска, ремонт двигателя, дизельные двигатели, шиномонтаж. Цену и срок называем до начала работ.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=a420cc41">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -176,6 +176,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79030827235" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="59.967351,56.917608" data-title="100авто на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="733" y="109" width="169" height="125" rx="6" transform="rotate(-14 733 109)"/><rect class="geo-blk" x="681" y="504" width="118" height="105" rx="6" transform="rotate(-12 681 504)"/><rect class="geo-blk" x="1024" y="89" width="160" height="89" rx="6" transform="rotate(8 1024 89)"/><rect class="geo-blk" x="1156" y="388" width="110" height="84" rx="6" transform="rotate(-1 1156 388)"/><rect class="geo-blk" x="524" y="449" width="190" height="102" rx="6" transform="rotate(-13 524 449)"/><rect class="geo-blk" x="344" y="3" width="118" height="89" rx="6" transform="rotate(4 344 3)"/><rect class="geo-blk" x="132" y="205" width="150" height="124" rx="6" transform="rotate(-9 132 205)"/><rect class="geo-blk" x="1042" y="290" width="137" height="69" rx="6" transform="rotate(6 1042 290)"/><rect class="geo-blk" x="644" y="64" width="92" height="102" rx="6" transform="rotate(5 644 64)"/><rect class="geo-blk" x="191" y="293" width="147" height="120" rx="6" transform="rotate(-10 191 293)"/><rect class="geo-blk" x="301" y="341" width="133" height="120" rx="6" transform="rotate(4 301 341)"/><rect class="geo-blk" x="541" y="-15" width="154" height="73" rx="6" transform="rotate(-5 541 -15)"/><rect class="geo-blk" x="878" y="150" width="128" height="93" rx="6" transform="rotate(9 878 150)"/><ellipse class="geo-park" cx="1040" cy="420" rx="135" ry="85"/><path class="geo-st" d="M416 -638 L296 1158"/><path class="geo-st" d="M956 -622 L598 1142"/><path class="geo-st geo-st-s" d="M-289 227 L1489 -47"/><path id="st-100avto" class="geo-st geo-st-m" d="M-298 358 L1498 230"/><text class="geo-st-name" dy="-24"><textPath href="#st-100avto" startOffset="27%" text-anchor="middle">Лесничество</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>100</b></span>
+          <span class="geo-label">100авто здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~56.917608%2C59.967351&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C59.967351%2C56.917608%3B70000001007008361" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=56.917608%2C59.967351" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -191,6 +204,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

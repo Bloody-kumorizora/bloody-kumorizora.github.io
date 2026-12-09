@@ -2,8 +2,8 @@
 <html lang="ru" data-site="awd">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AWD авто — автосервис в Архангельске</title>
 <meta name="description" content="AWD авто, Архангельск, Смольный Буян, 20 к4. Развал-схождение, ремонт ходовой части, замена масла.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=d103d34d">
 <script src="/a/anim-init.js?v=1"></script>
@@ -194,6 +194,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/club157330512" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="40.571055,64.53168" data-title="AWD авто на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="113" y="145" width="98" height="125" rx="6" transform="rotate(-13 113 145)"/><rect class="geo-blk" x="18" y="-2" width="119" height="98" rx="6" transform="rotate(7 18 -2)"/><rect class="geo-blk" x="365" y="488" width="164" height="130" rx="6" transform="rotate(-12 365 488)"/><rect class="geo-blk" x="1171" y="483" width="178" height="95" rx="6" transform="rotate(-4 1171 483)"/><rect class="geo-blk" x="1093" y="77" width="115" height="93" rx="6" transform="rotate(2 1093 77)"/><rect class="geo-blk" x="1013" y="-16" width="128" height="69" rx="6" transform="rotate(0 1013 -16)"/><rect class="geo-blk" x="1105" y="257" width="161" height="87" rx="6" transform="rotate(6 1105 257)"/><rect class="geo-blk" x="493" y="92" width="171" height="74" rx="6" transform="rotate(6 493 92)"/><rect class="geo-blk" x="1159" y="26" width="128" height="128" rx="6" transform="rotate(7 1159 26)"/><ellipse class="geo-park" cx="160" cy="400" rx="110" ry="63"/><path class="geo-st" d="M-100 -505 L846 1025"/><path class="geo-st" d="M528 -602 L1048 1122"/><path class="geo-st geo-st-s" d="M-263 344 L1463 -164"/><path id="st-awd" class="geo-st geo-st-m" d="M-253 581 L1453 7"/><text class="geo-st-name" dy="-24"><textPath href="#st-awd" startOffset="27%" text-anchor="middle">Смольный Буян</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AWD</b></span>
+          <span class="geo-label">AWD авто здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.53168%2C40.571055&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C40.571055%2C64.53168%3B70000001025838881" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.53168%2C40.571055" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -209,6 +222,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

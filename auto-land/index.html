@@ -2,8 +2,8 @@
 <html lang="ru" data-site="auto-land" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Auto land — автосервис в Волгограде</title>
 <meta name="description" content="Auto land, Волгоград, Уссурийская улица, 45. Замена масла и фильтров, ремонт двигателя, механическая коробка и сцепление, компьютерная диагностика. Сначала смотрим машину и называем цену, потом чиним.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=735a7c2b">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -174,6 +174,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79026519191" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://t.me/takashi_momoto" target="_blank" rel="noopener">Telegram</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="44.547343,48.759" data-title="Auto land на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1093" y="229" width="185" height="80" rx="6" transform="rotate(-14 1093 229)"/><rect class="geo-blk" x="1011" y="82" width="113" height="91" rx="6" transform="rotate(11 1011 82)"/><rect class="geo-blk" x="309" y="48" width="183" height="100" rx="6" transform="rotate(2 309 48)"/><rect class="geo-blk" x="781" y="226" width="163" height="97" rx="6" transform="rotate(2 781 226)"/><rect class="geo-blk" x="864" y="23" width="172" height="91" rx="6" transform="rotate(-4 864 23)"/><rect class="geo-blk" x="331" y="317" width="160" height="77" rx="6" transform="rotate(10 331 317)"/><rect class="geo-blk" x="1148" y="214" width="121" height="88" rx="6" transform="rotate(-11 1148 214)"/><rect class="geo-blk" x="319" y="205" width="184" height="101" rx="6" transform="rotate(-9 319 205)"/><rect class="geo-blk" x="442" y="479" width="160" height="90" rx="6" transform="rotate(-12 442 479)"/><rect class="geo-blk" x="890" y="486" width="180" height="103" rx="6" transform="rotate(-9 890 486)"/><rect class="geo-blk" x="937" y="516" width="107" height="105" rx="6" transform="rotate(13 937 516)"/><rect class="geo-blk" x="288" y="352" width="119" height="80" rx="6" transform="rotate(8 288 352)"/><rect class="geo-blk" x="1032" y="391" width="171" height="99" rx="6" transform="rotate(0 1032 391)"/><ellipse class="geo-park" cx="170" cy="90" rx="169" ry="86"/><path class="geo-st" d="M487 -632 L251 1152"/><path class="geo-st" d="M648 -627 L948 1147"/><path class="geo-st geo-st-s" d="M-299 387 L1499 473"/><path id="st-auto-land" class="geo-st geo-st-m" d="M-295 385 L1495 203"/><text class="geo-st-name" dy="-24"><textPath href="#st-auto-land" startOffset="27%" text-anchor="middle">Уссурийская улица</textPath></text><path class="geo-route" d="M350 425 L350 294 L600 294 L600 266"/><circle class="geo-from" cx="350" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AL</b></span>
+          <span class="geo-label">Auto land здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~48.759%2C44.547343&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C44.547343%2C48.759%3B70000001114326342" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.759%2C44.547343" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -189,6 +202,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

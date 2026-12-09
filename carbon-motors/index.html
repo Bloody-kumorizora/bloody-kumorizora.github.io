@@ -2,8 +2,8 @@
 <html lang="ru" data-site="carbon-motors">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carbon motors — автосервис в Астрахани</title>
 <meta name="description" content="Carbon motors, Астрахань, Ереванская улица, 1 к21. Восстановление геометрии кузова, покраска, полировка и сварка.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
 <link rel="stylesheet" href="theme.css?v=bfeefbc5">
 <script src="/a/anim-init.js?v=1"></script>
@@ -194,6 +194,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79678296609" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="48.084083,46.373515" data-title="Carbon motors на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="1100" y="317" width="151" height="110" rx="6" transform="rotate(2 1100 317)"/><rect class="geo-blk" x="1043" y="423" width="143" height="100" rx="6" transform="rotate(-12 1043 423)"/><rect class="geo-blk" x="137" y="425" width="137" height="119" rx="6" transform="rotate(-8 137 425)"/><rect class="geo-blk" x="486" y="18" width="124" height="83" rx="6" transform="rotate(12 486 18)"/><rect class="geo-blk" x="1031" y="504" width="113" height="87" rx="6" transform="rotate(-10 1031 504)"/><rect class="geo-blk" x="251" y="38" width="98" height="76" rx="6" transform="rotate(-8 251 38)"/><rect class="geo-blk" x="107" y="267" width="129" height="127" rx="6" transform="rotate(-6 107 267)"/><rect class="geo-blk" x="2" y="458" width="180" height="83" rx="6" transform="rotate(5 2 458)"/><rect class="geo-blk" x="361" y="88" width="152" height="106" rx="6" transform="rotate(-9 361 88)"/><rect class="geo-blk" x="678" y="133" width="132" height="80" rx="6" transform="rotate(14 678 133)"/><rect class="geo-blk" x="874" y="46" width="151" height="101" rx="6" transform="rotate(-5 874 46)"/><ellipse class="geo-park" cx="170" cy="90" rx="166" ry="63"/><path class="geo-st" d="M78 -573 L760 1093"/><path class="geo-st" d="M461 -542 L1277 1062"/><path class="geo-st geo-st-s" d="M-216 469 L1416 -289"/><path id="st-carbon-motors" class="geo-st geo-st-m" d="M-265 541 L1465 47"/><text class="geo-st-name" dy="-24"><textPath href="#st-carbon-motors" startOffset="27%" text-anchor="middle">Ереванская улица</textPath></text><path class="geo-route" d="M870 425 L870 294 L600 294 L600 266"/><circle class="geo-from" cx="870" cy="425" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>CM</b></span>
+          <span class="geo-label">Carbon motors здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.373515%2C48.084083&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C48.084083%2C46.373515%3B70000001023224523" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.373515%2C48.084083" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -209,6 +222,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="artservice" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Artservice — автосервис в Великом Новгороде</title>
 <meta name="description" content="Artservice, Великий Новгород, Северная улица, 2а. Ремонт ходовой и стоек, сварочные работы, компьютерная диагностика, заправка и ремонт кондиционеров.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=e9e9d3d7">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -169,6 +169,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/artservicevn" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="31.277599,58.567223" data-title="Artservice на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="322" y="152" width="107" height="68" rx="6" transform="rotate(-1 322 152)"/><rect class="geo-blk" x="1126" y="231" width="161" height="129" rx="6" transform="rotate(-10 1126 231)"/><rect class="geo-blk" x="1076" y="-23" width="102" height="101" rx="6" transform="rotate(9 1076 -23)"/><rect class="geo-blk" x="443" y="-28" width="131" height="128" rx="6" transform="rotate(6 443 -28)"/><rect class="geo-blk" x="1030" y="-13" width="125" height="92" rx="6" transform="rotate(-6 1030 -13)"/><rect class="geo-blk" x="1088" y="356" width="177" height="104" rx="6" transform="rotate(-9 1088 356)"/><rect class="geo-blk" x="351" y="197" width="101" height="74" rx="6" transform="rotate(-6 351 197)"/><rect class="geo-blk" x="946" y="386" width="174" height="93" rx="6" transform="rotate(0 946 386)"/><rect class="geo-blk" x="1102" y="223" width="94" height="111" rx="6" transform="rotate(-8 1102 223)"/><rect class="geo-blk" x="1005" y="439" width="139" height="65" rx="6" transform="rotate(3 1005 439)"/><rect class="geo-blk" x="805" y="272" width="129" height="89" rx="6" transform="rotate(12 805 272)"/><rect class="geo-blk" x="1034" y="175" width="130" height="77" rx="6" transform="rotate(-13 1034 175)"/><rect class="geo-blk" x="247" y="167" width="118" height="89" rx="6" transform="rotate(-3 247 167)"/><ellipse class="geo-park" cx="1020" cy="110" rx="121" ry="64"/><path class="geo-st" d="M671 -601 L145 1121"/><path class="geo-st" d="M839 -638 L721 1158"/><path class="geo-st geo-st-s" d="M-295 -2 L1495 182"/><path id="st-artservice" class="geo-st geo-st-m" d="M-279 100 L1479 488"/><text class="geo-st-name" dy="-24"><textPath href="#st-artservice" startOffset="27%" text-anchor="middle">Северная улица</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>AS</b></span>
+          <span class="geo-label">Artservice здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~58.567223%2C31.277599&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C31.277599%2C58.567223%3B70000001063046742" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=58.567223%2C31.277599" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -183,5 +196,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

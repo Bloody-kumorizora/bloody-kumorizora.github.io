@@ -2,8 +2,8 @@
 <html lang="ru" data-site="777" data-flip>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>777 — автосервис в Астрахани</title>
 <meta name="description" content="777, Астрахань, Заводская площадь, 82а. Автосервис на Заводской площади. Расскажите, что с машиной, и договоримся о дне.">
@@ -11,7 +11,7 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="theme.css?v=a420cc41">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -167,6 +167,19 @@
           <div><dt>Написать</dt><dd><a href="https://wa.me/79371208893" target="_blank" rel="noopener">WhatsApp</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="47.978341,46.333259" data-title="777 на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="-11" y="489" width="107" height="129" rx="6" transform="rotate(4 -11 489)"/><rect class="geo-blk" x="-18" y="389" width="189" height="88" rx="6" transform="rotate(13 -18 389)"/><rect class="geo-blk" x="444" y="186" width="125" height="106" rx="6" transform="rotate(6 444 186)"/><rect class="geo-blk" x="891" y="421" width="121" height="102" rx="6" transform="rotate(-3 891 421)"/><rect class="geo-blk" x="881" y="456" width="149" height="108" rx="6" transform="rotate(0 881 456)"/><rect class="geo-blk" x="153" y="140" width="125" height="63" rx="6" transform="rotate(-2 153 140)"/><rect class="geo-blk" x="963" y="322" width="95" height="109" rx="6" transform="rotate(-5 963 322)"/><rect class="geo-blk" x="940" y="381" width="181" height="90" rx="6" transform="rotate(12 940 381)"/><rect class="geo-blk" x="1020" y="9" width="120" height="94" rx="6" transform="rotate(-2 1020 9)"/><rect class="geo-blk" x="809" y="451" width="108" height="118" rx="6" transform="rotate(-14 809 451)"/><rect class="geo-blk" x="139" y="62" width="186" height="120" rx="6" transform="rotate(6 139 62)"/><rect class="geo-blk" x="197" y="340" width="167" height="74" rx="6" transform="rotate(-14 197 340)"/><rect class="geo-blk" x="274" y="168" width="107" height="66" rx="6" transform="rotate(-9 274 168)"/><rect class="geo-blk" x="1026" y="52" width="117" height="63" rx="6" transform="rotate(0 1026 52)"/><ellipse class="geo-park" cx="1020" cy="110" rx="138" ry="89"/><path class="geo-st" d="M523 -633 L299 1153"/><path class="geo-st" d="M960 -622 L604 1142"/><path class="geo-st geo-st-s" d="M-270 -139 L1470 319"/><path id="st-777" class="geo-st geo-st-m" d="M-292 176 L1492 412"/><text class="geo-st-name" dy="-24"><textPath href="#st-777" startOffset="27%" text-anchor="middle">Заводская площадь</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>777</b></span>
+          <span class="geo-label">777 здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~46.333259%2C47.978341&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C47.978341%2C46.333259%3B70000001034927767" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=46.333259%2C47.978341" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -181,5 +194,6 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 <html lang="ru" data-site="dan-auto">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
-<script src="/a/demo-api.js?v=2"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob: data:; frame-src https://yandex.ru; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests">
+<script src="/a/demo-api.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dan auto — автосервис в Северодвинске</title>
 <meta name="description" content="Dan auto, Северодвинск, улица Тургенева, 1. Развал-схождение, выхлопная система, кондиционер, стартеры и генераторы. Сначала смотрим машину и называем цену, потом чиним. Запчасти можно подобрать у нас.">
@@ -11,9 +11,9 @@
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="preload" href="/a/fonts/golos-text-ab08444f.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/a/fonts/fonts.css">
-<link rel="stylesheet" href="/a/style.css?v=8">
+<link rel="stylesheet" href="/a/style.css?v=10">
 <link rel="stylesheet" href="/a/car/garage.css?v=4">
-<link rel="stylesheet" href="/a/stage.css?v=9">
+<link rel="stylesheet" href="/a/stage.css?v=11">
 <link rel="stylesheet" href="theme.css?v=4f762972">
 <script src="/a/anim-init.js?v=1"></script>
 </head>
@@ -184,6 +184,19 @@
           <div><dt>Группа</dt><dd><a href="https://vk.com/danauto29" target="_blank" rel="noopener">ВКонтакте</a></dd></div>
         </dl>
       </div>
+      <div class="geo">
+        <div class="geo-map" data-ll="39.822531,64.554265" data-title="Dan auto на карте">
+          <svg class="geo-svg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="geo-bg" width="1200" height="520"/><rect class="geo-blk" x="188" y="113" width="104" height="92" rx="6" transform="rotate(8 188 113)"/><rect class="geo-blk" x="422" y="86" width="181" height="88" rx="6" transform="rotate(7 422 86)"/><rect class="geo-blk" x="-23" y="515" width="165" height="65" rx="6" transform="rotate(-3 -23 515)"/><rect class="geo-blk" x="878" y="325" width="159" height="106" rx="6" transform="rotate(-6 878 325)"/><rect class="geo-blk" x="227" y="9" width="190" height="75" rx="6" transform="rotate(8 227 9)"/><rect class="geo-blk" x="1154" y="127" width="109" height="128" rx="6" transform="rotate(-8 1154 127)"/><rect class="geo-blk" x="445" y="482" width="145" height="105" rx="6" transform="rotate(6 445 482)"/><rect class="geo-blk" x="178" y="52" width="105" height="83" rx="6" transform="rotate(6 178 52)"/><rect class="geo-blk" x="905" y="34" width="108" height="97" rx="6" transform="rotate(-8 905 34)"/><rect class="geo-blk" x="218" y="163" width="165" height="63" rx="6" transform="rotate(8 218 163)"/><rect class="geo-blk" x="989" y="229" width="129" height="66" rx="6" transform="rotate(-6 989 229)"/><rect class="geo-blk" x="1099" y="471" width="139" height="115" rx="6" transform="rotate(0 1099 471)"/><rect class="geo-blk" x="484" y="371" width="161" height="90" rx="6" transform="rotate(4 484 371)"/><rect class="geo-blk" x="1122" y="229" width="176" height="117" rx="6" transform="rotate(7 1122 229)"/><ellipse class="geo-park" cx="170" cy="90" rx="131" ry="68"/><path class="geo-st" d="M504 -636 L346 1156"/><path class="geo-st" d="M714 -625 L1042 1145"/><path class="geo-st geo-st-s" d="M-297 12 L1497 168"/><path id="st-dan-auto" class="geo-st geo-st-m" d="M-289 154 L1489 434"/><text class="geo-st-name" dy="-24"><textPath href="#st-dan-auto" startOffset="27%" text-anchor="middle">улица Тургенева</textPath></text><path class="geo-route" d="M340 110 L340 294 L600 294 L600 266"/><circle class="geo-from" cx="340" cy="110" r="9"/></svg>
+          <span class="geo-ring" aria-hidden="true"></span><span class="geo-pin" aria-hidden="true"><b>DA</b></span>
+          <span class="geo-label">Dan auto здесь</span>
+          <button type="button" class="geo-load">Показать на настоящей карте</button>
+        </div>
+        <div class="geo-go"><span>Проложить маршрут:</span>
+          <a href="https://yandex.ru/maps/?rtext=~64.554265%2C39.822531&amp;rtt=auto" target="_blank" rel="noopener">Яндекс Карты</a>
+          <a href="https://2gis.ru/directions/points/%7C39.822531%2C64.554265%3B70000001047071438" target="_blank" rel="noopener">2ГИС</a>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=64.554265%2C39.822531" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -199,6 +212,7 @@
 
 <script src="/a/lead.js?v=2"></script>
 <script src="/a/page.js?v=5"></script>
+<script src="/a/map.js?v=2" defer></script>
 <script type="module" src="/a/car/boot.js?v=22"></script>
 <script src="/a/stage.js?v=6"></script>
 </body>

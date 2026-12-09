@@ -201,3 +201,6 @@
 .sv-credit a { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 2px; }
 .sv-credit a:hover { opacity: 1; color: var(--on-iron, inherit); }
 
+
+/* длинные часы работы («пн–пт …, сб …, вс …») на телефоне переносятся, а не растягивают страницу вбок */
+@media (max-width: 560px) { .nw { white-space: normal; } }
